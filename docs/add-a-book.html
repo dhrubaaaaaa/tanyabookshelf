@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Add a Book · Tanya's Shelf</title>
+<style>
+  body{font:14px/1.5 system-ui,sans-serif;background:#0e0e10;color:#e5e2dc;max-width:880px;margin:32px auto;padding:0 20px}
+  h1{font-size:20px;margin:0 0 4px}h1+p{color:#999;margin:0 0 24px}
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:s}
+  .step{background:#18181b;border-top:3px solid #EE1B3E;border-radius:6px;padding:12px;counter-increment:s}
+  .step b::before{content:counter(s) ". ";color:#EE1B3E}
+  .step small{display:block;color:#aaa;margin-top:6px}
+  code,pre{font:12px ui-monospace,monospace;color:#f4c27a}
+  pre{background:#18181b;border-radius:6px;padding:12px;overflow:auto;margin:10px 0}
+  .note{border-left:3px solid #00B4FF;padding:6px 12px;margin:16px 0;color:#ccc}
+  .warn{border-color:#FF2E93}
+</style>
+
+<h1>Adding a book to the shelf</h1>
+<p>No code changes. A book is 1 entry in <code>books.json</code>, 1 text file, and some images.</p>
+
+<div class="flow">
+  <div class="step"><b>Images</b><small>Put them in <code>covers/</code>:<br><code>&lt;id&gt;.jpg</code> front<br><code>&lt;id&gt;-back.jpg</code><br><code>&lt;id&gt;-spine.jpg</code></small></div>
+  <div class="step"><b>Text JSON</b><small>Turn the PDF into <code>book-data/&lt;id&gt;-book.json</code>. Page images go in <code>book-data/&lt;id&gt;-imgs/</code> as WebP (<code>cwebp -q 90</code>)</small></div>
+  <div class="step"><b>Catalog</b><small>Add an object to <code>books.json</code>. Visitors see it on their next visit</small></div>
+</div>
+
+<pre>// books.json (array; order = shelf order)
+{
+  "id": "ward-d", "title": "Ward D", "author": "Freida McFadden",
+  "series": "…", "year": 2023, "pages": 340, "publisher": "…", "isbn13": "…", "genre": "…",
+  "readable": true,                               // false = preview only, can't be opened
+  "bookDataUrl": "./book-data/ward-d-book.json",
+  "coverUrl": "./covers/ward-d.jpg", "backUrl": "./covers/ward-d-back.jpg",
+  "spineUrl": "./covers/ward-d-spine.jpg",
+  "spineAspect": 0.0944,                          // spine image width ÷ height (85/900)
+  "edgesUrl": "", "foreEdgeUrl": "",              // optional sprayed-edge texture
+  "spineBg": "#0e0e10", "spineText": "#f4f0e9", "spineAccent": "#EE1B3E",
+  "sourceUrl": "https://openlibrary.org/works/…", "synopsis": "…"
+}</pre>
+
+<pre>// book-data/&lt;id&gt;-book.json
+{ "sourceFilename": "Ward_D.pdf", "extractedPages": 340,
+  "chapters": [{ "title": "Chapter 1", "pageIndex": 6 }],
+  "pages": [
+    { "index": 0, "pdfPage": 2, "chapter": "Front Matter", "isArtwork": false,
+      "html": "&lt;p&gt;…&lt;/p&gt;", "plainText": "…" },        // plainText is used by the TTS reader
+    { "index": 1, "isArtwork": true, "plainText": "[Exhibit Page 3]",
+      "html": "&lt;div class=\"art-page art-photo\"&gt;&lt;img src=\"./book-data/&lt;id&gt;-imgs/…webp\"&gt;&lt;/div&gt;" }
+  ] }</pre>
+
+<p class="note">Covers stay full resolution. The shelf only loads images for books near the screen, so a big catalog doesn't slow the first load.</p>
+<p class="note">Quick option: the <b>＋ Add Book</b> button in the nav. Books added there are saved only in that browser (details in localStorage, uploaded covers in IndexedDB) and are always <code>readable:false</code> (cover and details only, no reader).</p>
+<p class="note">The PDF → JSON extraction script is not in this repo. Copy the format of an existing <code>book-data/*-book.json</code> file.</p>
+</html>
