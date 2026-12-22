@@ -1444,12 +1444,235 @@
 
     els.viewPage.classList.add('is-open');
     els.viewPage.setAttribute('aria-hidden', 'false');
+    showBook3d(book);
   }
 
   function closeViewPage() {
     viewOpen = false;
+    hideBook3d();
     els.viewPage.classList.remove('is-open');
     els.viewPage.setAttribute('aria-hidden', 'true');
+  }
+
+  /* ---------------- 3D Book on the View Page (three.js) ---------------- */
+  // three.js loads the first time a book view opens. The flat card shows until the 3D book is ready,
+  // and stays as the fallback when WebGL isn't available.
+  let THREE = null;
+  let book3d = null; // one renderer, reused for every book
+  let book3dFailed = false;
+  let book3dToken = 0;
+  const BOOK3D_YAW = 0.42; // resting turn that shows the spine next to the cover
+  const BOOK3D_PITCH = 0.08; // slight tilt that shows the top of the page block
+
+  // Stacked-paper strata for the page edges: fine warm-white lines, darker where they meet the covers.
+  function pageEdgeTexture(vertical) {
+    const n = 256;
+    const c = document.createElement('canvas');
+    c.width = vertical ? n : 4;
+    c.height = vertical ? 4 : n;
+    const ctx = c.getContext('2d');
+    for (let i = 0; i < n; i++) {
+      const v = 0.86 + Math.random() * 0.12 - (Math.min(i, n - 1 - i) < 6 ? 0.1 : 0);
+      ctx.fillStyle = `rgb(${Math.round(246 * v)}, ${Math.round(240 * v)}, ${Math.round(228 * v)})`;
+      if (vertical) ctx.fillRect(i, 0, 1, 4);
+      else ctx.fillRect(0, i, 4, 1);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  // The book as a box: 1 unit tall, width from the cover's aspect, thickness from the spine's.
+  // Front on +z, back on -z, spine on -x; the other three sides are the page block.
+  function createBook3D({ front, back, spine, spineColor, foreEdge, thickness }) {
+    const aspect = front.image.width / front.image.height;
+    const mat = (opts) => new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0, ...opts });
+    const pagesFlat = foreEdge ? null : pageEdgeTexture(false);
+    const top = foreEdge ? mat({ color: '#141416' }) : mat({ map: pagesFlat, roughness: 0.9 });
+    // BoxGeometry material order: +x, -x, +y, -y, +z, -z
+    return new THREE.Mesh(new THREE.BoxGeometry(aspect, 1, thickness), [
+      mat({ map: foreEdge || pageEdgeTexture(true), roughness: 0.9 }),
+      spine ? mat({ map: spine }) : mat({ color: spineColor }),
+      top,
+      top,
+      mat({ map: front }),
+      mat({ map: back }),
+    ]);
+  }
+
+  async function ensureBook3d() {
+    if (book3d || book3dFailed) return book3d;
+    try {
+      THREE = THREE || await import('./vendor/three-book.min.js');
+      const canvas = document.createElement('canvas');
+      canvas.className = 'view-book-3d';
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const scene = new THREE.Scene();
+      scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+      const key = new THREE.DirectionalLight(0xffffff, 1.9);
+      key.position.set(-1.2, 1.6, 3);
+      scene.add(key);
+      // The canvas overhangs the card by 10% top and bottom, so 1.2 units fill its height.
+      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 20);
+      camera.position.z = 0.6 / Math.tan((15 * Math.PI) / 180);
+      book3d = {
+        renderer, scene, camera, canvas, mesh: null, raf: 0, last: 0,
+        yaw: 0, pitch: 0, tYaw: 0, tPitch: 0, baseYaw: BOOK3D_YAW, drag: null, dragged: false
+      };
+      wireBook3d(book3d);
+    } catch (_) {
+      book3dFailed = true;
+    }
+    return book3d;
+  }
+
+  function sizeBook3d(b) {
+    const w = b.canvas.clientWidth;
+    const h = b.canvas.clientHeight;
+    if (!w || !h) return;
+    b.renderer.setSize(w, h, false);
+    b.camera.aspect = w / h;
+    b.camera.updateProjectionMatrix();
+  }
+
+  function wireBook3d(b) {
+    const { canvas } = b;
+    new ResizeObserver(() => {
+      sizeBook3d(b);
+      if (b.mesh) b.renderer.render(b.scene, b.camera);
+    }).observe(canvas);
+
+    canvas.addEventListener('pointerdown', (e) => {
+      b.drag = { x: e.clientX, yaw: b.yaw };
+      b.dragged = false;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      if (b.drag) {
+        const dx = e.clientX - b.drag.x;
+        if (Math.abs(dx) > 4) b.dragged = true;
+        b.tYaw = b.drag.yaw + dx * 0.012;
+      } else {
+        // Lean gently toward the pointer.
+        b.tYaw = b.baseYaw + ((e.clientX - r.left) / r.width - 0.5) * 0.44;
+      }
+      b.tPitch = BOOK3D_PITCH + ((e.clientY - r.top) / r.height - 0.5) * 0.2;
+      kickBook3d();
+    });
+    const endDrag = () => {
+      if (!b.drag) return;
+      b.drag = null;
+      // Settle on whichever cover ended up facing the viewer.
+      setBook3dSide(Math.cos(b.yaw) >= 0 ? 'front' : 'back');
+    };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('pointerleave', () => {
+      if (b.drag) return;
+      b.tYaw = b.baseYaw;
+      b.tPitch = BOOK3D_PITCH;
+      kickBook3d();
+    });
+
+    // The canvas sits inside the "open book" button: a drag, or a click beside the book, shouldn't open it.
+    const ray = new THREE.Raycaster();
+    els.btnOpenBookFromView.addEventListener('click', (e) => {
+      if (!b.mesh || !els.viewBookCard.classList.contains('is-3d')) return;
+      const r = canvas.getBoundingClientRect();
+      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), b.camera);
+      const missed = e.detail > 0 && !ray.intersectObject(b.mesh).length; // detail 0 = keyboard
+      if (b.dragged || missed) e.stopImmediatePropagation();
+      b.dragged = false;
+    }, true);
+  }
+
+  function setBook3dSide(side) {
+    if (!book3d) return;
+    const base = side === 'back' ? Math.PI - BOOK3D_YAW : BOOK3D_YAW;
+    // Same pose, nearest full turn, so the book never spins the long way round.
+    book3d.baseYaw = base + Math.round((book3d.yaw - base) / (2 * Math.PI)) * 2 * Math.PI;
+    book3d.tYaw = book3d.baseYaw;
+    book3d.tPitch = BOOK3D_PITCH;
+    els.viewBookCard.dataset.side = side;
+    els.viewSideTabs.querySelectorAll('.sym-btn').forEach((t) => t.classList.toggle('active', t.dataset.side === side));
+    kickBook3d();
+  }
+
+  // Draws only while the book is moving.
+  function kickBook3d() {
+    if (!book3d || book3d.raf) return;
+    book3d.last = performance.now();
+    book3d.raf = requestAnimationFrame(frameBook3d);
+  }
+
+  function frameBook3d(now) {
+    const b = book3d;
+    const dt = Math.min(0.05, (now - b.last) / 1000);
+    b.last = now;
+    const rate = REDUCED_MOTION ? 1 : 1 - Math.exp(-(b.drag ? 28 : 6.5) * dt);
+    b.yaw = ease(b.yaw, b.tYaw, rate, 1e-4);
+    b.pitch = ease(b.pitch, b.tPitch, rate, 1e-4);
+    if (b.mesh) b.mesh.rotation.set(b.pitch, b.yaw, 0);
+    b.renderer.render(b.scene, b.camera);
+    b.raf = b.yaw !== b.tYaw || b.pitch !== b.tPitch ? requestAnimationFrame(frameBook3d) : 0;
+  }
+
+  async function showBook3d(book) {
+    hideBook3d();
+    const token = ++book3dToken;
+    const b = await ensureBook3d();
+    if (!b) return;
+    const loader = new THREE.TextureLoader();
+    const load = (url) => (url ? loader.loadAsync(url).catch(() => null) : null);
+    const maps = await Promise.all([
+      load(book.coverUrl), load(book.backUrl || book.coverUrl), load(book.spineUrl), load(book.foreEdgeUrl || book.edgesUrl)
+    ]);
+    const [front, back, spine, foreEdge] = maps;
+    if (token !== book3dToken || !viewOpen || !front) {
+      maps.forEach((t) => t?.dispose());
+      return;
+    }
+    const aniso = b.renderer.capabilities.getMaxAnisotropy();
+    maps.forEach((t) => {
+      if (!t) return;
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = aniso;
+    });
+    const thickness = Number(book.spineAspect) || (spine ? spine.image.width / spine.image.height : 0)
+      || Math.min(0.2, Math.max(0.05, (Number(book.pages) || 320) / 2800));
+
+    disposeBook3dMesh();
+    b.mesh = createBook3D({ front, back: back || front, spine, spineColor: book.spineBg || '#111113', foreEdge, thickness });
+    b.scene.add(b.mesh);
+    if (b.canvas.parentNode !== els.viewBookCard) els.viewBookCard.appendChild(b.canvas);
+    els.viewBookCard.classList.add('is-3d');
+    sizeBook3d(b);
+    // Start square-on, matching the flat card it replaces, then turn to the resting pose.
+    b.yaw = 0;
+    b.pitch = 0;
+    setBook3dSide(els.viewBookCard.dataset.side || 'front');
+  }
+
+  function disposeBook3dMesh() {
+    const m = book3d?.mesh;
+    if (!m) return;
+    book3d.scene.remove(m);
+    m.geometry.dispose();
+    new Set(m.material.map((x) => x.map).filter(Boolean)).forEach((t) => t.dispose());
+    m.material.forEach((x) => x.dispose());
+    book3d.mesh = null;
+  }
+
+  function hideBook3d() {
+    book3dToken++;
+    els.viewBookCard.classList.remove('is-3d');
+    if (!book3d) return;
+    cancelAnimationFrame(book3d.raf);
+    book3d.raf = 0;
+    book3d.drag = null;
+    disposeBook3dMesh();
   }
 
   /* ---------------- Slow Burn-Open Portal into Reader ---------------- */
@@ -3473,6 +3696,7 @@
       if (!btn) return;
       els.viewBookCard.dataset.side = btn.dataset.side;
       els.viewSideTabs.querySelectorAll('.sym-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      setBook3dSide(btn.dataset.side);
       playHardcoverHoverSound();
     });
 
