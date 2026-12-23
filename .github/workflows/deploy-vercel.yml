@@ -43,20 +43,17 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
-      - name: Pull Vercel production environment
+      - name: Pull Vercel project link
         run: vercel pull --yes --environment=production
 
-      - name: Build production output
-        run: vercel build --prod
-
-      - name: Deploy prebuilt output to Vercel
+      - name: Deploy to Vercel production
         id: deploy
         run: |
           FORCE_FLAG=""
           if [ "${{ inputs.force }}" = "true" ]; then
             FORCE_FLAG="--force"
           fi
-          DEPLOY_URL=$(vercel deploy --prebuilt --prod --yes $FORCE_FLAG)
+          DEPLOY_URL=$(vercel deploy --prod --yes $FORCE_FLAG)
           echo "url=${DEPLOY_URL}" >> "$GITHUB_OUTPUT"
           echo "### Deployed to Vercel" >> "$GITHUB_STEP_SUMMARY"
           echo "Production URL: ${DEPLOY_URL}" >> "$GITHUB_STEP_SUMMARY"
