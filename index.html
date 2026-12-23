@@ -121,7 +121,7 @@
     </div>
     <div class="cap-rule" aria-hidden="true"></div>
     <div class="mask-line cap-meta-wrap" id="capMetaWrap">
-      <span class="mask-item cap-meta">8 VOLUMES</span>
+      <span class="mask-item cap-meta">9 VOLUMES</span>
     </div>
   </section>
 
@@ -177,10 +177,10 @@
 
     <div class="view-grid">
       <div class="view-book-stage">
-        <button type="button" class="view-book-btn" id="btnOpenBookFromView" title="Click book to burn open &amp; read"
-          aria-label="Open book to read">
-          <div class="view-book-card" id="viewBookCard" data-side="front">
-            <div class="view-face">
+        <button type="button" class="view-book-btn" id="btnOpenBookFromView" title="Drag to rotate 360° · Click to open"
+          aria-label="Inspect 3D book or open to read">
+          <div class="view-book-card" id="viewBookCard">
+            <div class="view-face view-face-front">
               <img id="vFrontImg" src="" alt="">
               <div class="cv-cardboard"></div>
             </div>
@@ -188,21 +188,22 @@
               <img id="vBackImg" src="" alt="">
               <div class="cv-cardboard"></div>
             </div>
+            <div class="view-face view-face-spine" id="vSpineFace">
+              <img id="vSpineImg" src="" alt="">
+              <div class="cv-cardboard"></div>
+            </div>
+            <div class="view-face view-face-fore" id="vViewFore" aria-hidden="true"></div>
+            <div class="view-face view-face-top" aria-hidden="true"></div>
+            <div class="view-face view-face-bottom" aria-hidden="true"></div>
           </div>
         </button>
-        <div class="view-side-tabs" id="viewSideTabs">
-          <button type="button" class="sym-btn active" data-side="front" title="Front Cover" aria-label="Front cover">
-            <svg viewBox="0 0 16 16">
-              <rect x="3" y="2" width="10" height="12" rx="1" />
-            </svg>
-          </button>
-          <button type="button" class="sym-btn" data-side="back" title="Back Cover" aria-label="Back cover">
-            <svg viewBox="0 0 16 16">
-              <rect x="3" y="2" width="10" height="12" rx="1" />
-              <path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3" />
-            </svg>
-          </button>
-        </div>
+        <button type="button" class="sym-btn" id="btnFlipViewCover" title="Switch Front / Back Cover"
+          aria-label="Switch between front and back cover">
+          <svg viewBox="0 0 16 16">
+            <path d="M3 6.5a5 5 0 0 1 8.8-2.8M13 9.5a5 5 0 0 1-8.8 2.8" />
+            <path d="M11.8 1.8v2.2H9.6M4.2 14.2V12h2.2" />
+          </svg>
+        </button>
       </div>
 
       <div class="view-info">
@@ -320,9 +321,16 @@
             <path d="M2.5 12L6.5 4l4 8M4 9.5h5M11.5 7h3M13 5.5v3" />
           </svg>
         </button>
-        <button type="button" class="sym-btn" id="rBookmark" title="Bookmark Page" aria-label="Bookmark page">
+        <button type="button" class="sym-btn" id="rBookmark" title="Bookmark Page (B)" aria-label="Bookmark page">
           <svg viewBox="0 0 16 16">
             <path d="M4 2h8v12l-4-3-4 3V2z" />
+          </svg>
+        </button>
+        <button type="button" class="sym-btn" id="rShortcuts" title="Keyboard Shortcuts (?)"
+          aria-label="Keyboard shortcuts">
+          <svg viewBox="0 0 16 16">
+            <rect x="1.5" y="3.5" width="13" height="9" rx="1.2" />
+            <path d="M4 6.5h1M7 6.5h1M10 6.5h2M5 9.5h6" />
           </svg>
         </button>
         <button type="button" class="sym-btn" id="rFullscreen" title="Fullscreen (F)" aria-label="Fullscreen">
@@ -461,7 +469,39 @@
     </div>
   </div>
 
-  <!-- Voice Reader Popover (4 Neural Human Voices + Optional ElevenLabs) -->
+  <!-- Compact Keyboard Shortcut Reference Modal (?) -->
+  <div class="shortcut-modal" id="shortcutModal" role="dialog" aria-modal="true" aria-label="Reader keyboard shortcuts">
+    <div class="shortcut-head">
+      <div>
+        <span class="lbl" style="color:var(--rose-red);">READER CONTROLS</span>
+        <h3 class="shortcut-title">Keyboard Shortcuts</h3>
+      </div>
+      <button type="button" class="sym-btn" id="scClose" title="Close (Esc)" aria-label="Close shortcuts">
+        <svg viewBox="0 0 16 16">
+          <path d="M4 4l8 8M12 4l-8 8" />
+        </svg>
+      </button>
+    </div>
+    <div class="shortcut-grid">
+      <div class="sc-row"><kbd>Space</kbd><span>Play / Pause voice</span></div>
+      <div class="sc-row"><kbd>S</kbd><span>Stop voice narration</span></div>
+      <div class="sc-row"><kbd>M</kbd><span>Mute / Unmute book SFX</span></div>
+      <div class="sc-row"><kbd>Z</kbd><span>Toggle magnifier</span></div>
+      <div class="sc-row"><kbd>+</kbd> / <kbd>=</kbd><span>Increase zoom</span></div>
+      <div class="sc-row"><kbd>-</kbd><span>Decrease zoom</span></div>
+      <div class="sc-row"><kbd>&larr;</kbd><span>Previous page</span></div>
+      <div class="sc-row"><kbd>&rarr;</kbd><span>Next page</span></div>
+      <div class="sc-row"><kbd>F</kbd><span>Toggle fullscreen</span></div>
+      <div class="sc-row"><kbd>B</kbd><span>Bookmark page</span></div>
+      <div class="sc-row"><kbd>C</kbd><span>Open chapters</span></div>
+      <div class="sc-row"><kbd>N</kbd><span>Notes &amp; highlights</span></div>
+      <div class="sc-row"><kbd>V</kbd><span>Voice settings</span></div>
+      <div class="sc-row"><kbd>?</kbd><span>Shortcut guide</span></div>
+      <div class="sc-row"><kbd>Esc</kbd><span>Close active panel</span></div>
+    </div>
+  </div>
+
+  <!-- Neural Voice Reader Popover -->
   <div class="voice-pop" id="voicePop" role="dialog" aria-label="Voice reader controls">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <span class="lbl" style="color:var(--rose-red);">NEURAL VOICE READER</span>

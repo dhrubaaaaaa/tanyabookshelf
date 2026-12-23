@@ -190,5 +190,29 @@
     "spineText": "#d9ec35",
     "spineAccent": "#EE1B3E",
     "synopsis": "New nurse practitioner Brooke Sullivan knows the three strict rules at a men’s maximum-security prison—except nobody knows she already broke them, or her dark past with notorious inmate Shane Nelson."
+  },
+  {
+    "id": "what-lies-in-the-woods",
+    "title": "What Lies in the Woods",
+    "author": "Kate Alice Marshall",
+    "series": "Standalone Psychological Thriller",
+    "year": 2023,
+    "pages": 289,
+    "publisher": "Flatiron Books",
+    "isbn13": "9781250859426",
+    "genre": "Psychological Thriller",
+    "readable": true,
+    "bookDataUrl": "./book-data/woods-book.json",
+    "coverUrl": "./covers/what-lies-in-the-woods.jpg",
+    "backUrl": "./covers/what-lies-in-the-woods-back.jpg",
+    "spineUrl": "./covers/what-lies-in-the-woods-spine.jpg",
+    "spineAspect": 0.1145,
+    "edgesUrl": "",
+    "foreEdgeUrl": "",
+    "sourceUrl": "https://openlibrary.org/works/OL28687059W",
+    "spineBg": "#101216",
+    "spineText": "#e62336",
+    "spineAccent": "#e62336",
+    "synopsis": "They were eleven when they sent a killer to prison. Twenty-two years after Naomi Shaw survived a brutal attack in the woods, fresh tragedy forces her back to Chester to uncover the truth they swore to hide."
   }
 ]

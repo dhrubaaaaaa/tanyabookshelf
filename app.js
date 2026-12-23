@@ -41,10 +41,13 @@
     btnCloseView: $('btnCloseView'),
     btnViewFullscreen: $('btnViewFullscreen'),
     btnOpenBookFromView: $('btnOpenBookFromView'),
+    btnFlipViewCover: $('btnFlipViewCover'),
     viewBookCard: $('viewBookCard'),
-    viewSideTabs: $('viewSideTabs'),
     vFrontImg: $('vFrontImg'),
     vBackImg: $('vBackImg'),
+    vSpineFace: $('vSpineFace'),
+    vSpineImg: $('vSpineImg'),
+    vViewFore: $('vViewFore'),
     vAuthor: $('vAuthor'),
     vTitle: $('vTitle'),
     vMeta: $('vMeta'),
@@ -89,7 +92,10 @@
     rFontDec: $('rFontDec'),
     rFontInc: $('rFontInc'),
     rBookmark: $('rBookmark'),
+    rShortcuts: $('rShortcuts'),
     rFullscreen: $('rFullscreen'),
+    shortcutModal: $('shortcutModal'),
+    scClose: $('scClose'),
     rPrevPage: $('rPrevPage'),
     rNextPage: $('rNextPage'),
     rRange: $('rRange'),
@@ -1397,12 +1403,38 @@
     els.magViewport.style.transform = `translate3d(${(loupeR - localX * zoom).toFixed(1)}px, ${(loupeR - localY * zoom).toFixed(1)}px, 0) scale(${zoom})`;
   }
 
-  /* ---------------- Step 1: Book View Page ---------------- */
+  /* ---------------- Step 1: 360° Rotatable + Hover-Reactive Book View ---------------- */
+  let viewRotX = -3;
+  let viewRotY = -12;
+  let viewDragging = false;
+  let viewDragMoved = false;
+  let viewUserRotated = false;
+  let viewSideFront = true;
+
+  function baseViewYaw() {
+    return viewSideFront ? -12 : 168;
+  }
+
+  function nearestYawFor(targetBase) {
+    return Math.round((viewRotY - targetBase) / 360) * 360 + targetBase;
+  }
+
+  function applyViewRotation(rx = viewRotX, ry = viewRotY) {
+    viewRotX = Math.max(-42, Math.min(42, rx));
+    viewRotY = ry;
+    if (!els.viewBookCard) return;
+    els.viewBookCard.style.setProperty('--v-rx', `${viewRotX.toFixed(2)}deg`);
+    els.viewBookCard.style.setProperty('--v-ry', `${viewRotY.toFixed(2)}deg`);
+  }
+
   function openViewPage(idx) {
     const book = books[idx];
     if (!book) return;
     viewBookIdx = idx;
     viewOpen = true;
+    viewUserRotated = false;
+    viewSideFront = true;
+    if (els.btnFlipViewCover) els.btnFlipViewCover.classList.remove('active');
     pinnedIdx = idx;
     hoveredIdx = idx;
 
@@ -1410,10 +1442,32 @@
     els.vFrontImg.alt = book.title;
     els.vBackImg.src = book.backUrl || book.coverUrl;
 
-    els.viewBookCard.dataset.side = 'front';
-    els.viewSideTabs.querySelectorAll('.sym-btn').forEach((b) => {
-      b.classList.toggle('active', b.dataset.side === 'front');
-    });
+    if (els.vSpineImg) {
+      if (book.spineUrl) {
+        els.vSpineImg.src = book.spineUrl;
+        els.vSpineImg.style.display = 'block';
+        els.vSpineFace.style.backgroundColor = book.spineBg || '#101012';
+      } else {
+        els.vSpineImg.removeAttribute('src');
+        els.vSpineImg.style.display = 'none';
+        els.vSpineFace.style.backgroundColor = book.spineBg || '#101012';
+      }
+    }
+
+    if (els.vViewFore) {
+      if (book.foreEdgeUrl || book.edgesUrl) {
+        els.vViewFore.classList.add('is-sprayed');
+        els.vViewFore.style.backgroundImage = `url("${book.foreEdgeUrl || book.edgesUrl}")`;
+      } else {
+        els.vViewFore.classList.remove('is-sprayed');
+        els.vViewFore.style.backgroundImage = '';
+      }
+    }
+
+    const cardH = (els.viewBookCard.offsetHeight || Math.min(window.innerWidth * 0.72, 310) * 1.5);
+    const spRatio = Math.max(0.085, Math.min(0.20, Number(book.spineAspect || book._naturalSpineAspect || 0.13)));
+    els.viewBookCard.style.setProperty('--v-depth', `${(cardH * spRatio).toFixed(1)}px`);
+    applyViewRotation(-3, -12);
 
     els.vAuthor.textContent = `${book.author.toUpperCase()} · ${book.series || book.genre}`;
     els.vTitle.textContent = book.title;
@@ -1431,248 +1485,27 @@
       els.vProgressFill.style.width = `${pct}%`;
       els.btnStartRead.style.display = 'inline-flex';
       els.btnRestartRead.style.display = pct > 0 ? 'inline-flex' : 'none';
-      els.btnOpenBookFromView.title = 'Click book to burn open & read';
+      els.btnOpenBookFromView.title = 'Drag to rotate 360° · Click to open';
     } else {
       els.vProgressBox.style.display = 'grid';
       els.vProgressLabel.textContent = 'PREVIEW ONLY';
-      els.vProgressSub.textContent = 'FULL READER ACTIVE ON HAUNTING ADELINE';
+      els.vProgressSub.textContent = 'FULL READER ACTIVE ON READABLE VOLUMES';
       els.vProgressFill.style.width = '0%';
       els.btnStartRead.style.display = 'none';
       els.btnRestartRead.style.display = 'none';
-      els.btnOpenBookFromView.title = 'Preview only';
+      els.btnOpenBookFromView.title = 'Drag to rotate 360°';
     }
 
     els.viewPage.classList.add('is-open');
     els.viewPage.setAttribute('aria-hidden', 'false');
-    showBook3d(book);
   }
 
   function closeViewPage() {
     viewOpen = false;
-    hideBook3d();
+    viewDragging = false;
+    els.btnOpenBookFromView?.classList.remove('is-dragging');
     els.viewPage.classList.remove('is-open');
     els.viewPage.setAttribute('aria-hidden', 'true');
-  }
-
-  /* ---------------- 3D Book on the View Page (three.js) ---------------- */
-  // three.js loads the first time a book view opens. The flat card shows until the 3D book is ready,
-  // and stays as the fallback when WebGL isn't available.
-  let THREE = null;
-  let book3d = null; // one renderer, reused for every book
-  let book3dFailed = false;
-  let book3dToken = 0;
-  const BOOK3D_YAW = 0.42; // resting turn that shows the spine next to the cover
-  const BOOK3D_PITCH = 0.08; // slight tilt that shows the top of the page block
-
-  // Stacked-paper strata for the page edges: fine warm-white lines, darker where they meet the covers.
-  function pageEdgeTexture(vertical) {
-    const n = 256;
-    const c = document.createElement('canvas');
-    c.width = vertical ? n : 4;
-    c.height = vertical ? 4 : n;
-    const ctx = c.getContext('2d');
-    for (let i = 0; i < n; i++) {
-      const v = 0.86 + Math.random() * 0.12 - (Math.min(i, n - 1 - i) < 6 ? 0.1 : 0);
-      ctx.fillStyle = `rgb(${Math.round(246 * v)}, ${Math.round(240 * v)}, ${Math.round(228 * v)})`;
-      if (vertical) ctx.fillRect(i, 0, 1, 4);
-      else ctx.fillRect(0, i, 4, 1);
-    }
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
-  }
-
-  // The book as a box: 1 unit tall, width from the cover's aspect, thickness from the spine's.
-  // Front on +z, back on -z, spine on -x; the other three sides are the page block.
-  function createBook3D({ front, back, spine, spineColor, foreEdge, thickness }) {
-    const aspect = front.image.width / front.image.height;
-    const mat = (opts) => new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0, ...opts });
-    const pagesFlat = foreEdge ? null : pageEdgeTexture(false);
-    const top = foreEdge ? mat({ color: '#141416' }) : mat({ map: pagesFlat, roughness: 0.9 });
-    // BoxGeometry material order: +x, -x, +y, -y, +z, -z
-    return new THREE.Mesh(new THREE.BoxGeometry(aspect, 1, thickness), [
-      mat({ map: foreEdge || pageEdgeTexture(true), roughness: 0.9 }),
-      spine ? mat({ map: spine }) : mat({ color: spineColor }),
-      top,
-      top,
-      mat({ map: front }),
-      mat({ map: back }),
-    ]);
-  }
-
-  async function ensureBook3d() {
-    if (book3d || book3dFailed) return book3d;
-    try {
-      THREE = THREE || await import('./vendor/three-book.min.js');
-      const canvas = document.createElement('canvas');
-      canvas.className = 'view-book-3d';
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      const scene = new THREE.Scene();
-      scene.add(new THREE.AmbientLight(0xffffff, 1.5));
-      const key = new THREE.DirectionalLight(0xffffff, 1.9);
-      key.position.set(-1.2, 1.6, 3);
-      scene.add(key);
-      // The canvas overhangs the card by 10% top and bottom, so 1.2 units fill its height.
-      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 20);
-      camera.position.z = 0.6 / Math.tan((15 * Math.PI) / 180);
-      book3d = {
-        renderer, scene, camera, canvas, mesh: null, raf: 0, last: 0,
-        yaw: 0, pitch: 0, tYaw: 0, tPitch: 0, baseYaw: BOOK3D_YAW, drag: null, dragged: false
-      };
-      wireBook3d(book3d);
-    } catch (_) {
-      book3dFailed = true;
-    }
-    return book3d;
-  }
-
-  function sizeBook3d(b) {
-    const w = b.canvas.clientWidth;
-    const h = b.canvas.clientHeight;
-    if (!w || !h) return;
-    b.renderer.setSize(w, h, false);
-    b.camera.aspect = w / h;
-    b.camera.updateProjectionMatrix();
-  }
-
-  function wireBook3d(b) {
-    const { canvas } = b;
-    new ResizeObserver(() => {
-      sizeBook3d(b);
-      if (b.mesh) b.renderer.render(b.scene, b.camera);
-    }).observe(canvas);
-
-    canvas.addEventListener('pointerdown', (e) => {
-      b.drag = { x: e.clientX, yaw: b.yaw };
-      b.dragged = false;
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointermove', (e) => {
-      const r = canvas.getBoundingClientRect();
-      if (b.drag) {
-        const dx = e.clientX - b.drag.x;
-        if (Math.abs(dx) > 4) b.dragged = true;
-        b.tYaw = b.drag.yaw + dx * 0.012;
-      } else {
-        // Lean gently toward the pointer.
-        b.tYaw = b.baseYaw + ((e.clientX - r.left) / r.width - 0.5) * 0.44;
-      }
-      b.tPitch = BOOK3D_PITCH + ((e.clientY - r.top) / r.height - 0.5) * 0.2;
-      kickBook3d();
-    });
-    const endDrag = () => {
-      if (!b.drag) return;
-      b.drag = null;
-      // Settle on whichever cover ended up facing the viewer.
-      setBook3dSide(Math.cos(b.yaw) >= 0 ? 'front' : 'back');
-    };
-    canvas.addEventListener('pointerup', endDrag);
-    canvas.addEventListener('pointercancel', endDrag);
-    canvas.addEventListener('pointerleave', () => {
-      if (b.drag) return;
-      b.tYaw = b.baseYaw;
-      b.tPitch = BOOK3D_PITCH;
-      kickBook3d();
-    });
-
-    // The canvas sits inside the "open book" button: a drag, or a click beside the book, shouldn't open it.
-    const ray = new THREE.Raycaster();
-    els.btnOpenBookFromView.addEventListener('click', (e) => {
-      if (!b.mesh || !els.viewBookCard.classList.contains('is-3d')) return;
-      const r = canvas.getBoundingClientRect();
-      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), b.camera);
-      const missed = e.detail > 0 && !ray.intersectObject(b.mesh).length; // detail 0 = keyboard
-      if (b.dragged || missed) e.stopImmediatePropagation();
-      b.dragged = false;
-    }, true);
-  }
-
-  function setBook3dSide(side) {
-    if (!book3d) return;
-    const base = side === 'back' ? Math.PI - BOOK3D_YAW : BOOK3D_YAW;
-    // Same pose, nearest full turn, so the book never spins the long way round.
-    book3d.baseYaw = base + Math.round((book3d.yaw - base) / (2 * Math.PI)) * 2 * Math.PI;
-    book3d.tYaw = book3d.baseYaw;
-    book3d.tPitch = BOOK3D_PITCH;
-    els.viewBookCard.dataset.side = side;
-    els.viewSideTabs.querySelectorAll('.sym-btn').forEach((t) => t.classList.toggle('active', t.dataset.side === side));
-    kickBook3d();
-  }
-
-  // Draws only while the book is moving.
-  function kickBook3d() {
-    if (!book3d || book3d.raf) return;
-    book3d.last = performance.now();
-    book3d.raf = requestAnimationFrame(frameBook3d);
-  }
-
-  function frameBook3d(now) {
-    const b = book3d;
-    const dt = Math.min(0.05, (now - b.last) / 1000);
-    b.last = now;
-    const rate = REDUCED_MOTION ? 1 : 1 - Math.exp(-(b.drag ? 28 : 6.5) * dt);
-    b.yaw = ease(b.yaw, b.tYaw, rate, 1e-4);
-    b.pitch = ease(b.pitch, b.tPitch, rate, 1e-4);
-    if (b.mesh) b.mesh.rotation.set(b.pitch, b.yaw, 0);
-    b.renderer.render(b.scene, b.camera);
-    b.raf = b.yaw !== b.tYaw || b.pitch !== b.tPitch ? requestAnimationFrame(frameBook3d) : 0;
-  }
-
-  async function showBook3d(book) {
-    hideBook3d();
-    const token = ++book3dToken;
-    const b = await ensureBook3d();
-    if (!b) return;
-    const loader = new THREE.TextureLoader();
-    const load = (url) => (url ? loader.loadAsync(url).catch(() => null) : null);
-    const maps = await Promise.all([
-      load(book.coverUrl), load(book.backUrl || book.coverUrl), load(book.spineUrl), load(book.foreEdgeUrl || book.edgesUrl)
-    ]);
-    const [front, back, spine, foreEdge] = maps;
-    if (token !== book3dToken || !viewOpen || !front) {
-      maps.forEach((t) => t?.dispose());
-      return;
-    }
-    const aniso = b.renderer.capabilities.getMaxAnisotropy();
-    maps.forEach((t) => {
-      if (!t) return;
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = aniso;
-    });
-    const thickness = Number(book.spineAspect) || (spine ? spine.image.width / spine.image.height : 0)
-      || Math.min(0.2, Math.max(0.05, (Number(book.pages) || 320) / 2800));
-
-    disposeBook3dMesh();
-    b.mesh = createBook3D({ front, back: back || front, spine, spineColor: book.spineBg || '#111113', foreEdge, thickness });
-    b.scene.add(b.mesh);
-    if (b.canvas.parentNode !== els.viewBookCard) els.viewBookCard.appendChild(b.canvas);
-    els.viewBookCard.classList.add('is-3d');
-    sizeBook3d(b);
-    // Start square-on, matching the flat card it replaces, then turn to the resting pose.
-    b.yaw = 0;
-    b.pitch = 0;
-    setBook3dSide(els.viewBookCard.dataset.side || 'front');
-  }
-
-  function disposeBook3dMesh() {
-    const m = book3d?.mesh;
-    if (!m) return;
-    book3d.scene.remove(m);
-    m.geometry.dispose();
-    new Set(m.material.map((x) => x.map).filter(Boolean)).forEach((t) => t.dispose());
-    m.material.forEach((x) => x.dispose());
-    book3d.mesh = null;
-  }
-
-  function hideBook3d() {
-    book3dToken++;
-    els.viewBookCard.classList.remove('is-3d');
-    if (!book3d) return;
-    cancelAnimationFrame(book3d.raf);
-    book3d.raf = 0;
-    book3d.drag = null;
-    disposeBook3dMesh();
   }
 
   /* ---------------- Slow Burn-Open Portal into Reader ---------------- */
@@ -2016,17 +1849,18 @@
     return clone;
   }
 
-  function makeSliceFace(leafTemplateNode, isBack, sliceOffsetPct) {
-    const face = document.createElement('div');
-    face.className = `fold-face ${isBack ? 'fold-face-back' : 'fold-face-front'}`;
-    const slice = document.createElement('div');
-    slice.className = 'fold-slice';
-    slice.style.left = `${sliceOffsetPct}%`;
-    slice.appendChild(leafTemplateNode.cloneNode(true));
-    const shade = document.createElement('div');
-    shade.className = 'fold-shade';
-    face.append(slice, shade);
-    return { face, shade };
+  let cachedSpreadRect = null;
+  if (typeof ResizeObserver !== 'undefined' && els.bookSpread) {
+    new ResizeObserver(() => {
+      cachedSpreadRect = els.bookSpread.getBoundingClientRect();
+    }).observe(els.bookSpread);
+  }
+
+  function getSpreadRect() {
+    if (!cachedSpreadRect || cachedSpreadRect.width === 0) {
+      cachedSpreadRect = els.bookSpread.getBoundingClientRect();
+    }
+    return cachedSpreadRect;
   }
 
   function buildFlipSheet(frontLeafNode, backLeafNode, spineOnLeft) {
@@ -2052,7 +1886,7 @@
     return { sheet, frontFace, backFace, frontShade, backShade };
   }
 
-  /* ---- Glitch-Free 60fps FlipHTML5 3D Page Turn Engine (Desktop & Mobile) ---- */
+  /* ---- Clean, Glitch-Free 60fps FlipHTML5 Turn Engine (Desktop & Phone) ---- */
   let flipState = null;
 
   function cancelActiveFlip() {
@@ -2080,68 +1914,55 @@
     if (state.spread) {
       const arch = Math.sin(p * Math.PI);
       const angle = spineOnLeft ? (-180 * p) : (180 * p);
-      const rx = cornerOffset * 3.4 * arch;
-      const rz = (spineOnLeft ? -1 : 1) * cornerOffset * 1.9 * arch;
-      const loftZ = 16 * arch;
+      const dirSign = spineOnLeft ? -1 : 1;
+      const rx = cornerOffset * 1.4 * arch;
+      const rz = dirSign * cornerOffset * 1.2 * arch;
 
-      // Exact half-turn visibility toggle eliminates 90-deg Chrome/WebKit Z-fighting flicker
+      // Exact half-turn culling guarantees crisp text and zero 90-deg Z-fighting
       const showBack = p >= 0.5;
       state.frontFace.style.visibility = showBack ? 'hidden' : 'visible';
-      state.frontFace.style.zIndex = showBack ? '1' : '3';
       state.backFace.style.visibility = showBack ? 'visible' : 'hidden';
-      state.backFace.style.zIndex = showBack ? '3' : '1';
 
-      const sXf = `translate3d(0, 0, 0) rotateY(${angle.toFixed(3)}deg)`;
+      const sXf = `rotateX(${rx.toFixed(2)}deg) rotateY(${angle.toFixed(3)}deg) rotateZ(${rz.toFixed(2)}deg)`;
       state.sheet.style.webkitTransform = sXf;
       state.sheet.style.transform = sXf;
 
-      const shadeOp = (0.62 * arch).toFixed(3);
+      const shadeOp = (0.58 * arch).toFixed(3);
       state.frontShade.style.opacity = shadeOp;
       state.backShade.style.opacity = shadeOp;
-
-      const pXf = `translate3d(0, 0, ${loftZ.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateZ(${rz.toFixed(3)}deg)`;
       els.flipPair.style.opacity = '1';
-      els.flipPair.style.webkitTransform = pXf;
-      els.flipPair.style.transform = pXf;
 
       if (els.foldCast) {
         const isRev = !spineOnLeft;
         els.foldCast.classList.toggle('is-reverse', isRev);
-        // Spread spans 2 pages: foldCast is 44% of spread, tracks swept spine edge cleanly inside clip box
         const edgePct = spineOnLeft ? (1 - p) * 100 : p * 100;
-        const leftTarget = spineOnLeft ? (edgePct - 44) : edgePct;
-        const shiftX = (leftTarget / 44) * 100;
-        els.foldCast.style.opacity = (0.55 * arch).toFixed(3);
+        const leftTarget = spineOnLeft ? (edgePct - 42) : edgePct;
+        const shiftX = (leftTarget / 42) * 100;
+        els.foldCast.style.opacity = (0.48 * arch).toFixed(3);
         els.foldCast.style.transform = `translate3d(${shiftX.toFixed(1)}%, 0, 0)`;
       }
     } else {
-      // FlipHTML5 adaptive single-page curl + slide on mobile viewports (zero flicker or hard cut)
+      // Crisp mobile single-page FlipHTML5 curl + slide (never clips or drops frames)
       const visP = state.dir > 0 ? p : (1 - p);
       const arch = Math.sin(visP * Math.PI);
       const angle = -22 * visP;
-      const slidePct = -102 * visP;
-      const rx = cornerOffset * 1.6 * arch;
-      const loftZ = 10 * arch;
+      const slidePct = -100 * visP;
       const fade = visP > 0.82 ? Math.max(0, 1 - (visP - 0.82) / 0.18) : 1;
 
       state.frontFace.style.visibility = 'visible';
-      state.frontFace.style.zIndex = '3';
       state.backFace.style.visibility = 'hidden';
 
       const sXf = `translate3d(${slidePct.toFixed(2)}%, 0, 0) rotateY(${angle.toFixed(3)}deg)`;
       state.sheet.style.webkitTransform = sXf;
       state.sheet.style.transform = sXf;
 
-      state.frontShade.style.opacity = (0.58 * arch).toFixed(3);
-      const pXf = `translate3d(0, 0, ${loftZ.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg)`;
+      state.frontShade.style.opacity = (0.52 * arch).toFixed(3);
       els.flipPair.style.opacity = fade.toFixed(3);
-      els.flipPair.style.webkitTransform = pXf;
-      els.flipPair.style.transform = pXf;
 
       if (els.foldCast) {
         els.foldCast.classList.remove('is-reverse');
-        const castX = ((1 - visP) * 90) / 44 * 100;
-        els.foldCast.style.opacity = (0.48 * (1 - visP * 0.65)).toFixed(3);
+        const castX = ((1 - visP) * 90) / 42 * 100;
+        els.foldCast.style.opacity = (0.42 * (1 - visP * 0.65)).toFixed(3);
         els.foldCast.style.transform = `translate3d(${castX.toFixed(1)}%, 0, 0)`;
       }
     }
@@ -3687,18 +3508,98 @@
     els.rFullscreen.addEventListener('click', toggleFullscreen);
 
     els.btnCloseView.addEventListener('click', closeViewPage);
-    els.btnOpenBookFromView.addEventListener('click', () => burnOpenBookToReader(viewBookIdx, false));
-    els.btnStartRead.addEventListener('click', () => burnOpenBookToReader(viewBookIdx, false));
-    els.btnRestartRead.addEventListener('click', () => burnOpenBookToReader(viewBookIdx, true));
 
-    els.viewSideTabs.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-side]');
-      if (!btn) return;
-      els.viewBookCard.dataset.side = btn.dataset.side;
-      els.viewSideTabs.querySelectorAll('.sym-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      setBook3dSide(btn.dataset.side);
+    let vDownX = 0;
+    let vDownY = 0;
+    let vStartRx = 0;
+    let vStartRy = 0;
+    let vCaptureId = null;
+
+    const resetViewToSide = () => {
+      if (!viewOpen || viewDragging) return;
+      viewUserRotated = false;
+      applyViewRotation(-3, nearestYawFor(baseViewYaw()));
+    };
+
+    els.btnFlipViewCover?.addEventListener('click', () => {
+      if (!viewOpen) return;
+      viewSideFront = !viewSideFront;
+      viewUserRotated = false;
+      applyViewRotation(-3, nearestYawFor(baseViewYaw()));
+      els.btnFlipViewCover.classList.toggle('active', !viewSideFront);
       playHardcoverHoverSound();
     });
+
+    els.btnOpenBookFromView.addEventListener('pointerdown', (e) => {
+      if (!viewOpen) return;
+      viewDragging = true;
+      viewDragMoved = false;
+      vDownX = e.clientX;
+      vDownY = e.clientY;
+      vStartRx = viewRotX;
+      vStartRy = viewRotY;
+      els.btnOpenBookFromView.classList.add('is-dragging');
+      try {
+        els.btnOpenBookFromView.setPointerCapture?.(e.pointerId);
+        vCaptureId = e.pointerId;
+      } catch (_) { vCaptureId = null; }
+    });
+
+    els.btnOpenBookFromView.addEventListener('pointermove', (e) => {
+      if (!viewOpen) return;
+      if (viewDragging) {
+        const dx = e.clientX - vDownX;
+        const dy = e.clientY - vDownY;
+        if (Math.hypot(dx, dy) > 6) {
+          viewDragMoved = true;
+          viewUserRotated = true;
+        }
+        if (viewDragMoved) {
+          const w = Math.max(220, els.viewBookCard.offsetWidth || 280);
+          applyViewRotation(vStartRx - (dy / w) * 75, vStartRy + (dx / w) * 180);
+        }
+      } else if (!viewUserRotated && IS_FINE_POINTER) {
+        const rect = els.btnOpenBookFromView.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          applyViewRotation(-3 - ny * 9, baseViewYaw() + nx * 16);
+        }
+      }
+    });
+
+    const endViewDrag = (e) => {
+      if (!viewDragging) return;
+      viewDragging = false;
+      els.btnOpenBookFromView.classList.remove('is-dragging');
+      if (vCaptureId !== null) {
+        try { els.btnOpenBookFromView.releasePointerCapture?.(vCaptureId); } catch (_) { }
+        vCaptureId = null;
+      }
+      if (viewDragMoved && e) {
+        const r = els.btnOpenBookFromView.getBoundingClientRect();
+        const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        if (outside || e.pointerType === 'touch') resetViewToSide();
+      }
+    };
+    window.addEventListener('pointerup', endViewDrag);
+    window.addEventListener('pointercancel', () => endViewDrag());
+
+    els.btnOpenBookFromView.addEventListener('pointerleave', () => {
+      if (!viewDragging) resetViewToSide();
+    });
+
+    els.btnOpenBookFromView.addEventListener('click', (e) => {
+      if (viewDragMoved) {
+        viewDragMoved = false;
+        e.preventDefault();
+        return;
+      }
+      burnOpenBookToReader(viewBookIdx, false);
+    });
+
+    els.btnStartRead.addEventListener('click', () => burnOpenBookToReader(viewBookIdx, false));
+    els.btnRestartRead.addEventListener('click', () => burnOpenBookToReader(viewBookIdx, true));
 
     els.rBack.addEventListener('click', closeReaderToView);
     els.rPrevPage.addEventListener('click', () => flipToPage(-1, true, 0.5));
@@ -3738,6 +3639,13 @@
       saveJSON(PROGRESS_KEY, progressMap);
       showToast(`Bookmarked Page ${currentPage + 1}`);
     });
+    const toggleShortcutModal = (force) => {
+      if (!els.shortcutModal) return;
+      const open = typeof force === 'boolean' ? force : !els.shortcutModal.classList.contains('show');
+      els.shortcutModal.classList.toggle('show', open);
+    };
+    els.rShortcuts?.addEventListener('click', () => toggleShortcutModal());
+    els.scClose?.addEventListener('click', () => toggleShortcutModal(false));
 
     // Global first-gesture audio unlock so hover, cover rub, select & page-flip SFX always play audibly
     const unlockAudio = () => { ensureAudio(); };
@@ -3771,7 +3679,7 @@
       interactiveFlipActive = false;
       interactiveFlipDir = 0;
 
-      const spreadRect = els.bookSpread.getBoundingClientRect();
+      const spreadRect = getSpreadRect();
       const relX = (e.clientX - spreadRect.left) / spreadRect.width;
       const relY = (e.clientY - spreadRect.top) / spreadRect.height;
       const downOnWord = Boolean(e.target.closest?.('.rw'));
@@ -3805,7 +3713,7 @@
 
       const dx = e.clientX - pageDownX;
       const dy = e.clientY - pageDownY;
-      const spreadRect = els.bookSpread.getBoundingClientRect();
+      const spreadRect = getSpreadRect();
       const vy = Math.max(0.04, Math.min(0.96, (e.clientY - spreadRect.top) / spreadRect.height));
 
       if (!interactiveFlipActive) {
@@ -3920,7 +3828,7 @@
           const dx = e.clientX - pageDownX;
           const dy = e.clientY - pageDownY;
           const dt = performance.now() - pageDownTime;
-          const spreadRect = els.bookSpread.getBoundingClientRect();
+          const spreadRect = getSpreadRect();
           const vy = Math.max(0.04, Math.min(0.96, (e.clientY - spreadRect.top) / spreadRect.height));
 
           // Click any word while Voice assistant is open or playing -> read from that exact word forward!
@@ -4027,23 +3935,72 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.target.matches('input, textarea, select')) {
-        if (e.key === 'Escape') closeDrawer();
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target;
+      if (t && (t.matches?.('input, textarea, select') || t.isContentEditable)) {
+        if (e.key === 'Escape') {
+          if (els.noteModal.classList.contains('show')) els.noteModal.classList.remove('show');
+          else closeDrawer();
+        }
         return;
       }
+
+      const key = e.key.toLowerCase();
       if (e.key === 'Escape') {
-        if (els.noteModal.classList.contains('show')) els.noteModal.classList.remove('show');
+        if (els.shortcutModal?.classList.contains('show')) toggleShortcutModal(false);
+        else if (els.noteModal.classList.contains('show')) els.noteModal.classList.remove('show');
+        else if (els.voicePop.classList.contains('show')) { els.voicePop.classList.remove('show'); updateVoiceReadyState(); }
         else if (activeDrawer) closeDrawer();
         else if (readerOpen) closeReaderToView();
         else if (viewOpen) closeViewPage();
         else { pinnedIdx = null; hoveredIdx = null; }
-      } else if (e.key.toLowerCase() === 'f') {
+        return;
+      }
+
+      if (key === 'f' && !e.repeat) {
+        e.preventDefault();
         toggleFullscreen();
-      } else if (readerOpen) {
-        if (e.key === 'ArrowLeft') flipToPage(-1, true);
-        if (e.key === 'ArrowRight') flipToPage(1, true);
-        if (e.key === '=' || e.key === '+') adjustMagZoom(0.2);
-        if (e.key === '-' || e.key === '_') adjustMagZoom(-0.2);
+        return;
+      }
+
+      if (readerOpen) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); flipToPage(-1, true); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); flipToPage(1, true); }
+        else if (e.key === '=' || e.key === '+' || e.code === 'NumpadAdd') { e.preventDefault(); adjustMagZoom(0.2); }
+        else if (e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract') { e.preventDefault(); adjustMagZoom(-0.2); }
+        else if (e.code === 'Space' && !e.repeat) {
+          e.preventDefault();
+          togglePauseSpeech();
+        } else if (key === 's' && !e.repeat) {
+          e.preventDefault();
+          stopSpeech(true);
+          showToast('Voice stopped');
+        } else if (key === 'm' && !e.repeat) {
+          e.preventDefault();
+          els.rSoundToggle?.click();
+          showToast(soundEnabled ? 'Book SFX unmuted' : 'Book SFX muted');
+        } else if (key === 'z' && !e.repeat) {
+          e.preventDefault();
+          els.rMagToggle?.click();
+          showToast(magEnabled ? 'Magnifier enabled' : 'Magnifier off');
+        } else if (key === 'b' && !e.repeat) {
+          e.preventDefault();
+          els.rBookmark?.click();
+        } else if (key === 'c' && !e.repeat) {
+          e.preventDefault();
+          if (activeDrawer === els.drawerChapters) closeDrawer();
+          else openDrawer(els.drawerChapters);
+        } else if (key === 'n' && !e.repeat) {
+          e.preventDefault();
+          if (activeDrawer === els.drawerAnnotations) closeDrawer();
+          else { renderAnnotationsDrawer(); openDrawer(els.drawerAnnotations); }
+        } else if (key === 'v' && !e.repeat) {
+          e.preventDefault();
+          els.rVoiceToggle?.click();
+        } else if ((e.key === '?' || (e.key === '/' && e.shiftKey)) && !e.repeat) {
+          e.preventDefault();
+          toggleShortcutModal();
+        }
       } else if (!viewOpen && !activeDrawer) {
         if (e.key === 'ArrowLeft') stepShelf(-1);
         if (e.key === 'ArrowRight') stepShelf(1);
