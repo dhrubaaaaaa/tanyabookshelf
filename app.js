@@ -17,6 +17,8 @@
   const P = 1400;
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const IS_FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
+  const IS_SAFARI = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+  if (IS_SAFARI) document.documentElement.classList.add('is-safari');
   const $ = (id) => document.getElementById(id);
 
   const els = {
@@ -3229,6 +3231,21 @@
         cursorVisible = true;
       });
     }
+
+    // Reveal subtle overlay-style scrollbars while scrolling on desktop Chrome/Firefox.
+    const scrollTimers = new WeakMap();
+    document.addEventListener('scroll', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      if (!target.matches('.page-body, .view-page, .drawer-body')) return;
+      target.classList.add('is-scrolling');
+      const prev = scrollTimers.get(target);
+      if (prev) clearTimeout(prev);
+      scrollTimers.set(target, setTimeout(() => {
+        target.classList.remove('is-scrolling');
+        scrollTimers.delete(target);
+      }, 900));
+    }, { capture: true, passive: true });
 
     els.shelfWrap.addEventListener('pointerleave', (e) => {
       if (e.relatedTarget?.closest?.('.open-ring')) return;
