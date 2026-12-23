@@ -13,6 +13,7 @@
 }
 
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #000000;
   --surface: #0b0b0c;
   --fg: #FFFFFF;
@@ -43,9 +44,13 @@ html[data-theme="dark"] {
   --note-border: rgba(255, 255, 255, 0.72);
   --fold-sheen: rgba(255, 255, 255, 0.08);
   --fold-shade: rgba(0, 0, 0, 0.45);
+  --scrollbar-thumb-idle: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.24);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.40);
 }
 
 html[data-theme="light"] {
+  color-scheme: light;
   --bg: #FFFFFF;
   --surface: #F7F7F7;
   --fg: #000000;
@@ -76,6 +81,9 @@ html[data-theme="light"] {
   --note-border: #141414;
   --fold-sheen: rgba(255, 252, 245, 0.18);
   --fold-shade: rgba(20, 14, 8, 1);
+  --scrollbar-thumb-idle: rgba(20, 14, 8, 0.14);
+  --scrollbar-thumb: rgba(20, 14, 8, 0.24);
+  --scrollbar-thumb-hover: rgba(20, 14, 8, 0.40);
 }
 
 *,
@@ -97,6 +105,80 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   user-select: none;
+}
+
+/* Subtle Safari-style scrollbars on desktop Chrome/Edge & Firefox.
+   Mobile (coarse pointer) and desktop Safari keep native overlay scrollbars. */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.is-safari) .page-body::-webkit-scrollbar,
+  html:not(.is-safari) .view-page::-webkit-scrollbar,
+  html:not(.is-safari) .drawer-body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background: transparent;
+  }
+
+  html:not(.is-safari) .page-body::-webkit-scrollbar-button,
+  html:not(.is-safari) .view-page::-webkit-scrollbar-button,
+  html:not(.is-safari) .drawer-body::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  html:not(.is-safari) .page-body::-webkit-scrollbar-track,
+  html:not(.is-safari) .view-page::-webkit-scrollbar-track,
+  html:not(.is-safari) .drawer-body::-webkit-scrollbar-track,
+  html:not(.is-safari) .page-body::-webkit-scrollbar-corner,
+  html:not(.is-safari) .view-page::-webkit-scrollbar-corner,
+  html:not(.is-safari) .drawer-body::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  html:not(.is-safari) .page-body::-webkit-scrollbar-thumb,
+  html:not(.is-safari) .view-page::-webkit-scrollbar-thumb,
+  html:not(.is-safari) .drawer-body::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    background-clip: content-box;
+  }
+
+  html:not(.is-safari) .page-body.is-scrolling::-webkit-scrollbar-thumb,
+  html:not(.is-safari) .view-page.is-scrolling::-webkit-scrollbar-thumb,
+  html:not(.is-safari) .drawer-body.is-scrolling::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+  }
+
+  html:not(.is-safari) .page-body::-webkit-scrollbar-thumb:hover,
+  html:not(.is-safari) .view-page::-webkit-scrollbar-thumb:hover,
+  html:not(.is-safari) .drawer-body::-webkit-scrollbar-thumb:hover,
+  html:not(.is-safari) .page-body::-webkit-scrollbar-thumb:active,
+  html:not(.is-safari) .view-page::-webkit-scrollbar-thumb:active,
+  html:not(.is-safari) .drawer-body::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .page-body,
+    .view-page,
+    .drawer-body {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+
+    .page-body:hover,
+    .view-page:hover,
+    .drawer-body:hover {
+      scrollbar-color: var(--scrollbar-thumb-idle) transparent;
+    }
+
+    .page-body.is-scrolling,
+    .view-page.is-scrolling,
+    .drawer-body.is-scrolling {
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
 }
 
 @media (pointer: fine) {
