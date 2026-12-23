@@ -999,6 +999,30 @@ a {
   transform: rotateY(180deg);
 }
 
+/* 3D book (three.js): overhangs the card so the turning book isn't clipped */
+.view-book-3d {
+  position: absolute;
+  top: -10%;
+  left: -30%;
+  width: 160%;
+  height: 120%;
+  display: none;
+  touch-action: pan-y;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.55));
+}
+
+.view-book-card.is-3d {
+  transform: none !important;
+}
+
+.view-book-card.is-3d .view-face {
+  visibility: hidden;
+}
+
+.view-book-card.is-3d .view-book-3d {
+  display: block;
+}
+
 .view-side-tabs {
   display: flex;
   gap: 8px;

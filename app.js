@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const SHELF_KEY = 'tanya_meghna_shelf_v10';
+  const SHELF_KEY = 'tanya_meghna_shelf_edits_v1';
+  const LEGACY_SHELF_KEY = 'tanya_meghna_shelf_v10';
   const PROGRESS_KEY = 'tanya_meghna_progress_v1';
   const NOTES_KEY = 'tanya_meghna_annotations_v1';
   const THEME_KEY = 'tanya_meghna_theme_v1';
@@ -172,7 +173,8 @@
     red: '#EE1B3E'
   };
 
-  let books = loadJSON(SHELF_KEY, window.DEFAULT_BOOKS);
+  let defaultBooks = [];
+  let books = [];
   let progressMap = loadJSON(PROGRESS_KEY, {});
   let annotations = loadJSON(NOTES_KEY, {});
   let orders = loadJSON(ORDER_KEY, []);
@@ -222,7 +224,7 @@
   let geom = { W: 1440, H: 400, cyPx: 360, wsBase: 68, d: 210, gap: 14, U: 520, XS: [] };
   let activeDrawer = null;
   let toastTimer = null;
-  let uploadedCoverDataUrl = '';
+  let uploadedCoverBlob = null;
   let pendingSelection = null;
 
   /* ---------------- Realistic Foley Book Audio Engine ---------------- */
@@ -620,6 +622,86 @@
     } catch (_) { /* ignore */ }
   }
 
+  /* ---------------- Shelf: books.json + this browser's edits ---------------- */
+  // Only books added or edited here are stored; everything else always comes from books.json.
+  function bookForStorage(b) {
+    const out = {};
+    for (const [k, v] of Object.entries(b)) if (!k.startsWith('_')) out[k] = v;
+    if (b._coverKey) out.coverUrl = b._coverKey;
+    return out;
+  }
+
+  function saveShelf() {
+    const base = new Map(defaultBooks.map((b) => [b.id, JSON.stringify(b)]));
+    saveJSON(SHELF_KEY, books.map(bookForStorage).filter((b) => base.get(b.id) !== JSON.stringify(b)));
+  }
+
+  function mergeShelf(edits) {
+    const byId = new Map(edits.map((b) => [b.id, b]));
+    const ids = new Set(defaultBooks.map((b) => b.id));
+    return defaultBooks.map((b) => byId.get(b.id) || structuredClone(b)).concat(edits.filter((b) => !ids.has(b.id)));
+  }
+
+  async function loadShelf() {
+    try {
+      defaultBooks = await (await fetch('./books.json')).json();
+    } catch (_) { defaultBooks = []; }
+    const legacy = loadJSON(LEGACY_SHELF_KEY, null);
+    books = mergeShelf(loadJSON(SHELF_KEY, legacy || []));
+    await hydrateCovers(books);
+    if (legacy) {
+      saveShelf();
+      localStorage.removeItem(LEGACY_SHELF_KEY);
+    }
+    s = (books.length - 1) / 2;
+    T = s;
+  }
+
+  // Uploaded covers live in IndexedDB (localStorage caps out near 5 MB); records keep an 'idb:<id>' key.
+  function coverDb(mode, op) {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('tanya_meghna_covers', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('covers');
+      req.onerror = () => reject(req.error);
+      req.onsuccess = () => {
+        const tx = req.result.transaction('covers', mode);
+        const r = op(tx.objectStore('covers'));
+        tx.oncomplete = () => { req.result.close(); resolve(r.result); };
+        tx.onerror = () => reject(tx.error);
+      };
+    });
+  }
+
+  function storeCover(book, blob) {
+    book._coverKey = `idb:${book.id}`;
+    book.coverUrl = URL.createObjectURL(blob);
+    return coverDb('readwrite', (st) => st.put(blob, book._coverKey));
+  }
+
+  // idb: keys -> blob URLs; inline data: covers (older saves, imports) -> IndexedDB.
+  async function hydrateCovers(list) {
+    for (const b of list) {
+      try {
+        if (b.coverUrl?.startsWith('idb:')) {
+          const blob = await coverDb('readonly', (st) => st.get(b.coverUrl));
+          b._coverKey = b.coverUrl;
+          b.coverUrl = blob ? URL.createObjectURL(blob) : './covers/that-sik-luv.jpg';
+        } else if (b.coverUrl?.startsWith('data:')) {
+          await storeCover(b, await (await fetch(b.coverUrl)).blob());
+        }
+        if (b.backUrl?.startsWith('data:')) b.backUrl = '';
+      } catch (_) { /* keep the URL we have */ }
+    }
+  }
+
+  function blobToDataUrl(blob) {
+    return new Promise((resolve) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.readAsDataURL(blob);
+    });
+  }
+
   function showToast(msg) {
     els.statusToast.textContent = msg;
     els.statusToast.classList.add('show');
@@ -768,6 +850,7 @@
     }
 
     geom = { W, H, cyPx, wsBase, d, gap, U, XS };
+    shelfRendered = false;
   }
 
   function scl(u) {
@@ -805,21 +888,20 @@
       sp.className = 'face sp';
       sp.style.backgroundColor = book.spineBg || '#111113';
       sp.style.color = book.spineText || '#ebe8e0';
+      const lazy = [];
 
       if (book.spineUrl) {
         sp.classList.add('has-img');
         const spImg = document.createElement('img');
         spImg.className = 'sp-img';
-        spImg.src = book.spineUrl;
+        lazy.push([spImg, book.spineUrl, FACES_SPINE]);
         spImg.alt = `${book.title} spine`;
         spImg.addEventListener('load', () => {
-          if (spImg.naturalWidth > 0 && spImg.naturalHeight > 0) {
+          if (spImg.naturalWidth > 0 && spImg.naturalHeight > 0 && !book._naturalSpineAspect) {
             book._naturalSpineAspect = spImg.naturalWidth / spImg.naturalHeight;
+            shelfRendered = false;
           }
         });
-        if (spImg.complete && spImg.naturalWidth > 0 && spImg.naturalHeight > 0) {
-          book._naturalSpineAspect = spImg.naturalWidth / spImg.naturalHeight;
-        }
         const spCard = document.createElement('div');
         spCard.className = 'cv-cardboard';
         sp.append(spImg, spCard);
@@ -842,11 +924,11 @@
       cv.className = 'face cv';
       const cvGray = document.createElement('img');
       cvGray.className = 'cv-gray';
-      cvGray.src = book.coverUrl;
+      lazy.push([cvGray, book.coverUrl, FACES_ALL]);
       cvGray.alt = '';
       const cvColor = document.createElement('img');
       cvColor.className = 'cv-color';
-      cvColor.src = book.coverUrl;
+      lazy.push([cvColor, book.coverUrl, FACES_ALL]);
       cvColor.alt = `${book.title} by ${book.author}`;
       const cvEmber = document.createElement('div');
       cvEmber.className = 'cv-ember';
@@ -857,7 +939,7 @@
       const bk = document.createElement('div');
       bk.className = 'face bk';
       const bkImg = document.createElement('img');
-      bkImg.src = book.backUrl || book.coverUrl;
+      lazy.push([bkImg, book.backUrl || book.coverUrl, FACES_ALL]);
       bkImg.alt = '';
       const bkCardboard = document.createElement('div');
       bkCardboard.className = 'cv-cardboard';
@@ -867,7 +949,6 @@
       edgeFore.className = 'face edge-fore';
       if (book.foreEdgeUrl || book.edgesUrl) {
         edgeFore.classList.add('is-sprayed');
-        edgeFore.style.backgroundImage = `url("${book.foreEdgeUrl || book.edgesUrl}")`;
       }
 
       const edgeTop = document.createElement('div');
@@ -905,8 +986,12 @@
         openViewPage(idx);
       });
 
-      bookNodes.push({ el, bookShadow, sp, cv, bk, cvColor, cvEmber, edgeFore, edgeTop, edgeBottom, burnVal: 0 });
+      bookNodes.push({
+        el, bookShadow, sp, cv, bk, cvColor, cvEmber, edgeFore, edgeTop, edgeBottom, burnVal: 0,
+        lazy, edgeUrl: book.foreEdgeUrl || book.edgesUrl || '', loaded: FACES_NONE, shown: true, burnStr: ''
+      });
     });
+    shelfRendered = false;
 
     openVals = books.map((_, i) => (openVals[i] ?? 0));
     liftVals = books.map((_, i) => (liftVals[i] ?? 0));
@@ -916,6 +1001,22 @@
       const span = els.capMetaWrap.querySelector('.cap-meta');
       if (span) span.textContent = `${books.length} ${books.length === 1 ? 'VOLUME' : 'VOLUMES'}`;
     }
+  }
+
+  // Faces stay full-resolution; they're only attached while the book is near the viewport
+  // so the browser can drop the decoded bitmaps of books scrolled far away.
+  const FACES_NONE = 0;
+  const FACES_SPINE = 1; // light spine strip only, for books the shelf is gliding past
+  const FACES_ALL = 2;
+
+  function setFacesLoaded(node, level) {
+    if (node.loaded === level) return;
+    node.loaded = level;
+    node.lazy.forEach(([img, url, minLevel]) => {
+      if (level < minLevel) img.removeAttribute('src');
+      else if (img.getAttribute('src') !== url) img.src = url;
+    });
+    node.edgeFore.style.backgroundImage = level >= FACES_ALL && node.edgeUrl ? `url("${node.edgeUrl}")` : '';
   }
 
   /* ---------------- Caption Swap ---------------- */
@@ -968,14 +1069,23 @@
 
   /* ---------------- Main rAF Loop ---------------- */
   let lastTime = performance.now();
+  // Once everything has eased onto its target and been drawn, the shelf skips its per-book style writes.
+  let shelfRendered = false;
+  let lastDrawerOpen = false;
+
+  function ease(val, target, rate, eps) {
+    const next = val + (target - val) * rate;
+    return Math.abs(target - next) < eps ? target : next;
+  }
 
   function tick(now) {
     const dt = REDUCED_MOTION ? 0.05 : Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
 
     if (!readerOpen && !viewOpen) {
+      let moving = false;
       const springK = REDUCED_MOTION ? 100 : (dragging ? 18 : 5.8);
-      s += (T - s) * (1 - Math.exp(-springK * dt));
+      s = ease(s, T, 1 - Math.exp(-springK * dt), 1e-4);
 
       const targetOpenIdx = getEffectiveOpenIdx();
       const openSpeed = REDUCED_MOTION ? 100 : 10.5;
@@ -984,17 +1094,21 @@
       for (let i = 0; i < books.length; i++) {
         const targetO = i === targetOpenIdx ? 1 : 0;
         const targetL = i === hoveredIdx && i !== targetOpenIdx ? 1 : 0;
-        openVals[i] += (targetO - openVals[i]) * (1 - Math.exp(-openSpeed * dt));
-        liftVals[i] += (targetL - liftVals[i]) * (1 - Math.exp(-liftSpeed * dt));
+        openVals[i] = ease(openVals[i], targetO, 1 - Math.exp(-openSpeed * dt), 1e-3);
+        liftVals[i] = ease(liftVals[i], targetL, 1 - Math.exp(-liftSpeed * dt), 1e-3);
 
         const targetBurn = i === targetOpenIdx && openVals[i] > 0.35 ? 145 : 0;
         const burnRate = REDUCED_MOTION ? 100 : (targetBurn > 0 ? 1.65 : 4.2);
         const node = bookNodes[i];
-        node.burnVal += (targetBurn - node.burnVal) * (1 - Math.exp(-burnRate * dt));
+        node.burnVal = ease(node.burnVal, targetBurn, 1 - Math.exp(-burnRate * dt), 0.05);
         const pctStr = `${node.burnVal.toFixed(1)}%`;
-        node.cvColor.style.setProperty('--burn-pct', pctStr);
-        node.cvEmber.style.setProperty('--burn-pct', pctStr);
-        node.el.classList.toggle('is-burning', node.burnVal > 4 && node.burnVal < 130);
+        if (pctStr !== node.burnStr) {
+          node.burnStr = pctStr;
+          node.cvColor.style.setProperty('--burn-pct', pctStr);
+          node.cvEmber.style.setProperty('--burn-pct', pctStr);
+          node.el.classList.toggle('is-burning', node.burnVal > 4 && node.burnVal < 130);
+        }
+        if (openVals[i] !== targetO || liftVals[i] !== targetL || node.burnVal !== targetBurn) moving = true;
       }
 
       if (targetOpenIdx !== activeCaptionIdx) {
@@ -1022,137 +1136,167 @@
       }
 
       const tiltAlpha = 1 - Math.exp(-7 * dt);
-      tiltY += (tYTarget - tiltY) * tiltAlpha;
-      tiltX += (tXTarget - tiltX) * tiltAlpha;
+      tiltY = ease(tiltY, tYTarget, tiltAlpha, 0.01);
+      tiltX = ease(tiltX, tXTarget, tiltAlpha, 0.01);
 
-      const wsArr = books.map((b) => spineWidthForBook(b, geom.H));
-      const centers = new Float64Array(wsArr.length);
-      for (let i = 1; i < wsArr.length; i++) {
-        centers[i] = centers[i - 1] + (wsArr[i - 1] + wsArr[i]) * 0.5 + geom.gap;
+      const drawerOpen = Boolean(activeDrawer);
+      // Tilt only shows on an opened book, so it doesn't count as motion otherwise.
+      const tiltMoving = targetOpenIdx >= 0 && (tiltY !== tYTarget || tiltX !== tXTarget);
+      if (moving || tiltMoving || s !== T || dragging || drawerOpen !== lastDrawerOpen) shelfRendered = false;
+      lastDrawerOpen = drawerOpen;
+      if (!shelfRendered) {
+        shelfRendered = true;
+        layoutShelf(targetOpenIdx, coverRect);
       }
-      let centerAtS = 0;
-      if (wsArr.length > 0) {
-        const clamped = Math.max(0, Math.min(wsArr.length - 1, s));
-        const i0 = Math.floor(clamped);
-        const i1 = Math.min(wsArr.length - 1, i0 + 1);
-        centerAtS = centers[i0] + (centers[i1] - centers[i0]) * (clamped - i0);
-        if (s < 0) centerAtS += s * (wsArr[0] + geom.gap);
-        else if (s > wsArr.length - 1) centerAtS += (s - (wsArr.length - 1)) * (wsArr[wsArr.length - 1] + geom.gap);
-      }
-
-      for (let i = 0; i < books.length; i++) {
-        const node = bookNodes[i];
-        const ws = wsArr[i];
-        const o = smoothstep(openVals[i]);
-        const lift = liftVals[i];
-
-        let neighborShift = 0;
-        for (let j = 0; j < books.length; j++) {
-          if (j === i) continue;
-          const oj = smoothstep(openVals[j]);
-          if (oj < 0.001) continue;
-          const extra = (geom.d - wsArr[j] + geom.gap * 1.45) * 0.5 * oj;
-          neighborShift += i > j ? extra : -extra;
-        }
-
-        const u = (centers[i] - centerAtS) + neighborShift;
-        if (Math.abs(u) > geom.U * 2.15) {
-          node.el.style.display = 'none';
-          continue;
-        }
-        node.el.style.display = '';
-
-        const sc = scl(u);
-        const k = 1 / sc;
-        const z = P * (1 - k) + o * (geom.H * 0.13);
-        const x = xsc(u) * k;
-        const y = (geom.H * 0.5 * (1 - sc) * 0.42 + o * geom.H * 0.012 - lift * geom.H * 0.05) * k;
-
-        const rotY = (u < 0 ? -1 : 1) * Math.min(1, Math.abs(u) / geom.U) * 24 * (1 - o) - 90 * o + tiltY * o;
-        const rotX = tiltX * o;
-
-        node.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-        node.el.style.zIndex = String(Math.round(3000 + z));
-
-        // 6-sided physical book geometry (recessed paper block inside matte cover boards)
-        const blockInset = 2.5;
-        const edgeWs = Math.max(8, ws - blockInset * 2);
-        const edgeD = Math.max(20, geom.d - blockInset);
-
-        node.sp.style.width = `${ws.toFixed(2)}px`;
-        node.sp.style.left = `${(-ws / 2).toFixed(2)}px`;
-        node.sp.style.transform = `translateZ(${(geom.d / 2).toFixed(2)}px)`;
-
-        node.cv.style.width = `${geom.d.toFixed(2)}px`;
-        node.cv.style.left = `${(-geom.d / 2).toFixed(2)}px`;
-        node.cv.style.transform = `rotateY(90deg) translateZ(${(ws / 2).toFixed(2)}px)`;
-
-        node.bk.style.width = `${geom.d.toFixed(2)}px`;
-        node.bk.style.left = `${(-geom.d / 2).toFixed(2)}px`;
-        node.bk.style.transform = `rotateY(-90deg) translateZ(${(ws / 2).toFixed(2)}px)`;
-
-        node.edgeFore.style.width = `${edgeWs.toFixed(2)}px`;
-        node.edgeFore.style.height = `${(geom.H - blockInset * 2).toFixed(2)}px`;
-        node.edgeFore.style.top = `${(-geom.H / 2 + blockInset).toFixed(2)}px`;
-        node.edgeFore.style.left = `${(-edgeWs / 2).toFixed(2)}px`;
-        node.edgeFore.style.transform = `rotateY(180deg) translateZ(${(geom.d / 2 - blockInset).toFixed(2)}px)`;
-
-        node.edgeTop.style.width = `${edgeWs.toFixed(2)}px`;
-        node.edgeTop.style.height = `${edgeD.toFixed(2)}px`;
-        node.edgeTop.style.left = `${(-edgeWs / 2).toFixed(2)}px`;
-        node.edgeTop.style.top = `${(-edgeD / 2).toFixed(2)}px`;
-        node.edgeTop.style.transform = `rotateX(90deg) translateZ(${(geom.H / 2 - blockInset).toFixed(2)}px)`;
-
-        node.edgeBottom.style.width = `${edgeWs.toFixed(2)}px`;
-        node.edgeBottom.style.height = `${edgeD.toFixed(2)}px`;
-        node.edgeBottom.style.left = `${(-edgeWs / 2).toFixed(2)}px`;
-        node.edgeBottom.style.top = `${(-edgeD / 2).toFixed(2)}px`;
-        node.edgeBottom.style.transform = `rotateX(-90deg) translateZ(${(geom.H / 2 - blockInset).toFixed(2)}px)`;
-
-        // Grounded 3D floor contact + soft ambient shadow directly underneath book base
-        const shW = ws * 2.25 + 28 + o * 22;
-        const shD = geom.d * 1.44;
-        const groundY = geom.H * 0.5 + lift * geom.H * 0.05 + 1.5;
-        node.bookShadow.style.width = `${shW.toFixed(1)}px`;
-        node.bookShadow.style.height = `${shD.toFixed(1)}px`;
-        node.bookShadow.style.left = `${(-shW / 2).toFixed(1)}px`;
-        node.bookShadow.style.top = `${(-shD / 2).toFixed(1)}px`;
-        node.bookShadow.style.opacity = Math.max(0.18, (0.92 - (1 - sc) * 0.36 - lift * 0.28)).toFixed(3);
-        node.bookShadow.style.transform = `translateY(${groundY.toFixed(2)}px) rotateX(90deg)`;
-
-        const spShade = Math.min(0.58, o * 0.52 + (1 - sc) * 0.32);
-        const cvShade = (1 - o) * 0.82;
-        node.sp.style.setProperty('--shade', spShade.toFixed(3));
-        node.cv.style.setProperty('--shade', cvShade.toFixed(3));
-        node.bk.style.setProperty('--shade', '0.78');
-        node.edgeFore.style.setProperty('--shade', spShade.toFixed(3));
-        node.edgeTop.style.setProperty('--shade', spShade.toFixed(3));
-        node.edgeBottom.style.setProperty('--shade', spShade.toFixed(3));
-      }
-
-      if (coverRect && !activeDrawer && openVals[targetOpenIdx] > 0.5) {
-        const ringScale = smoothstep((openVals[targetOpenIdx] - 0.5) * 2);
-        els.openRing.style.left = `${(coverRect.left + 8).toFixed(1)}px`;
-        els.openRing.style.top = `${(coverRect.bottom - 14).toFixed(1)}px`;
-        els.openRing.style.transform = `translate(-50%, -50%) scale(${ringScale.toFixed(3)})`;
-        els.openRing.style.pointerEvents = ringScale > 0.3 ? 'auto' : 'none';
-      } else {
-        els.openRing.style.transform = 'translate(-50%, -50%) scale(0)';
-        els.openRing.style.pointerEvents = 'none';
-      }
+    } else {
+      shelfRendered = false;
     }
 
     updateCursorAndLoupe(dt);
     requestAnimationFrame(tick);
   }
 
+  function layoutShelf(targetOpenIdx, coverRect) {
+    const wsArr = books.map((b) => spineWidthForBook(b, geom.H));
+    const centers = new Float64Array(wsArr.length);
+    for (let i = 1; i < wsArr.length; i++) {
+      centers[i] = centers[i - 1] + (wsArr[i - 1] + wsArr[i]) * 0.5 + geom.gap;
+    }
+    let centerAtS = 0;
+    if (wsArr.length > 0) {
+      const clamped = Math.max(0, Math.min(wsArr.length - 1, s));
+      const i0 = Math.floor(clamped);
+      const i1 = Math.min(wsArr.length - 1, i0 + 1);
+      centerAtS = centers[i0] + (centers[i1] - centers[i0]) * (clamped - i0);
+      if (s < 0) centerAtS += s * (wsArr[0] + geom.gap);
+      else if (s > wsArr.length - 1) centerAtS += (s - (wsArr.length - 1)) * (wsArr[wsArr.length - 1] + geom.gap);
+    }
+
+    // On long glides (index jumps, flicks) books in transit only get their spines.
+    const gliding = Math.abs(T - s) > 3;
+
+    // Only books that are (partly) open push their neighbours apart.
+    const openShifts = [];
+    for (let j = 0; j < books.length; j++) {
+      const oj = smoothstep(openVals[j]);
+      if (oj >= 0.001) openShifts.push([j, (geom.d - wsArr[j] + geom.gap * 1.45) * 0.5 * oj]);
+    }
+
+    for (let i = 0; i < books.length; i++) {
+      const node = bookNodes[i];
+      const ws = wsArr[i];
+      const o = smoothstep(openVals[i]);
+      const lift = liftVals[i];
+
+      let neighborShift = 0;
+      for (const [j, extra] of openShifts) {
+        if (j !== i) neighborShift += i > j ? extra : -extra;
+      }
+
+      const u = (centers[i] - centerAtS) + neighborShift;
+      const absU = Math.abs(u);
+      if (absU < geom.U * 2.6) setFacesLoaded(node, gliding ? Math.max(node.loaded, FACES_SPINE) : FACES_ALL);
+      else if (absU > geom.U * 3.4) setFacesLoaded(node, FACES_NONE);
+      const shown = absU <= geom.U * 2.15;
+      if (shown !== node.shown) {
+        node.shown = shown;
+        node.el.style.display = shown ? '' : 'none';
+      }
+      if (!shown) continue;
+
+      const sc = scl(u);
+      const k = 1 / sc;
+      const z = P * (1 - k) + o * (geom.H * 0.13);
+      const x = xsc(u) * k;
+      const y = (geom.H * 0.5 * (1 - sc) * 0.42 + o * geom.H * 0.012 - lift * geom.H * 0.05) * k;
+
+      const rotY = (u < 0 ? -1 : 1) * Math.min(1, Math.abs(u) / geom.U) * 24 * (1 - o) - 90 * o + tiltY * o;
+      const rotX = tiltX * o;
+
+      node.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      node.el.style.zIndex = String(Math.round(3000 + z));
+
+      // 6-sided physical book geometry (recessed paper block inside matte cover boards)
+      const blockInset = 2.5;
+      const edgeWs = Math.max(8, ws - blockInset * 2);
+      const edgeD = Math.max(20, geom.d - blockInset);
+
+      node.sp.style.width = `${ws.toFixed(2)}px`;
+      node.sp.style.left = `${(-ws / 2).toFixed(2)}px`;
+      node.sp.style.transform = `translateZ(${(geom.d / 2).toFixed(2)}px)`;
+
+      node.cv.style.width = `${geom.d.toFixed(2)}px`;
+      node.cv.style.left = `${(-geom.d / 2).toFixed(2)}px`;
+      node.cv.style.transform = `rotateY(90deg) translateZ(${(ws / 2).toFixed(2)}px)`;
+
+      node.bk.style.width = `${geom.d.toFixed(2)}px`;
+      node.bk.style.left = `${(-geom.d / 2).toFixed(2)}px`;
+      node.bk.style.transform = `rotateY(-90deg) translateZ(${(ws / 2).toFixed(2)}px)`;
+
+      node.edgeFore.style.width = `${edgeWs.toFixed(2)}px`;
+      node.edgeFore.style.height = `${(geom.H - blockInset * 2).toFixed(2)}px`;
+      node.edgeFore.style.top = `${(-geom.H / 2 + blockInset).toFixed(2)}px`;
+      node.edgeFore.style.left = `${(-edgeWs / 2).toFixed(2)}px`;
+      node.edgeFore.style.transform = `rotateY(180deg) translateZ(${(geom.d / 2 - blockInset).toFixed(2)}px)`;
+
+      node.edgeTop.style.width = `${edgeWs.toFixed(2)}px`;
+      node.edgeTop.style.height = `${edgeD.toFixed(2)}px`;
+      node.edgeTop.style.left = `${(-edgeWs / 2).toFixed(2)}px`;
+      node.edgeTop.style.top = `${(-edgeD / 2).toFixed(2)}px`;
+      node.edgeTop.style.transform = `rotateX(90deg) translateZ(${(geom.H / 2 - blockInset).toFixed(2)}px)`;
+
+      node.edgeBottom.style.width = `${edgeWs.toFixed(2)}px`;
+      node.edgeBottom.style.height = `${edgeD.toFixed(2)}px`;
+      node.edgeBottom.style.left = `${(-edgeWs / 2).toFixed(2)}px`;
+      node.edgeBottom.style.top = `${(-edgeD / 2).toFixed(2)}px`;
+      node.edgeBottom.style.transform = `rotateX(-90deg) translateZ(${(geom.H / 2 - blockInset).toFixed(2)}px)`;
+
+      // Grounded 3D floor contact + soft ambient shadow directly underneath book base
+      const shW = ws * 2.25 + 28 + o * 22;
+      const shD = geom.d * 1.44;
+      const groundY = geom.H * 0.5 + lift * geom.H * 0.05 + 1.5;
+      node.bookShadow.style.width = `${shW.toFixed(1)}px`;
+      node.bookShadow.style.height = `${shD.toFixed(1)}px`;
+      node.bookShadow.style.left = `${(-shW / 2).toFixed(1)}px`;
+      node.bookShadow.style.top = `${(-shD / 2).toFixed(1)}px`;
+      node.bookShadow.style.opacity = Math.max(0.18, (0.92 - (1 - sc) * 0.36 - lift * 0.28)).toFixed(3);
+      node.bookShadow.style.transform = `translateY(${groundY.toFixed(2)}px) rotateX(90deg)`;
+
+      const spShade = Math.min(0.58, o * 0.52 + (1 - sc) * 0.32);
+      const cvShade = (1 - o) * 0.82;
+      node.sp.style.setProperty('--shade', spShade.toFixed(3));
+      node.cv.style.setProperty('--shade', cvShade.toFixed(3));
+      node.bk.style.setProperty('--shade', '0.78');
+      node.edgeFore.style.setProperty('--shade', spShade.toFixed(3));
+      node.edgeTop.style.setProperty('--shade', spShade.toFixed(3));
+      node.edgeBottom.style.setProperty('--shade', spShade.toFixed(3));
+    }
+
+    if (coverRect && !activeDrawer && openVals[targetOpenIdx] > 0.5) {
+      const ringScale = smoothstep((openVals[targetOpenIdx] - 0.5) * 2);
+      els.openRing.style.left = `${(coverRect.left + 8).toFixed(1)}px`;
+      els.openRing.style.top = `${(coverRect.bottom - 14).toFixed(1)}px`;
+      els.openRing.style.transform = `translate(-50%, -50%) scale(${ringScale.toFixed(3)})`;
+      els.openRing.style.pointerEvents = ringScale > 0.3 ? 'auto' : 'none';
+    } else {
+      els.openRing.style.transform = 'translate(-50%, -50%) scale(0)';
+      els.openRing.style.pointerEvents = 'none';
+    }
+  }
+
+  let lastCursorTf = '';
+
   function updateCursorAndLoupe(dt) {
     if (!IS_FINE_POINTER || !cursorVisible) return;
     const cAlpha = REDUCED_MOTION ? 1 : (1 - Math.exp(-18 * dt));
     cx += (mx - cx) * cAlpha;
     cyPos += (my - cyPos) * cAlpha;
-    els.cursor.style.opacity = '1';
-    els.cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cyPos.toFixed(1)}px, 0)`;
+    const cursorTf = `translate3d(${cx.toFixed(1)}px, ${cyPos.toFixed(1)}px, 0)`;
+    if (cursorTf !== lastCursorTf) {
+      lastCursorTf = cursorTf;
+      els.cursor.style.opacity = '1';
+      els.cursor.style.transform = cursorTf;
+    }
 
     const elUnder = document.elementFromPoint(mx, my);
 
@@ -1300,12 +1444,235 @@
 
     els.viewPage.classList.add('is-open');
     els.viewPage.setAttribute('aria-hidden', 'false');
+    showBook3d(book);
   }
 
   function closeViewPage() {
     viewOpen = false;
+    hideBook3d();
     els.viewPage.classList.remove('is-open');
     els.viewPage.setAttribute('aria-hidden', 'true');
+  }
+
+  /* ---------------- 3D Book on the View Page (three.js) ---------------- */
+  // three.js loads the first time a book view opens. The flat card shows until the 3D book is ready,
+  // and stays as the fallback when WebGL isn't available.
+  let THREE = null;
+  let book3d = null; // one renderer, reused for every book
+  let book3dFailed = false;
+  let book3dToken = 0;
+  const BOOK3D_YAW = 0.42; // resting turn that shows the spine next to the cover
+  const BOOK3D_PITCH = 0.08; // slight tilt that shows the top of the page block
+
+  // Stacked-paper strata for the page edges: fine warm-white lines, darker where they meet the covers.
+  function pageEdgeTexture(vertical) {
+    const n = 256;
+    const c = document.createElement('canvas');
+    c.width = vertical ? n : 4;
+    c.height = vertical ? 4 : n;
+    const ctx = c.getContext('2d');
+    for (let i = 0; i < n; i++) {
+      const v = 0.86 + Math.random() * 0.12 - (Math.min(i, n - 1 - i) < 6 ? 0.1 : 0);
+      ctx.fillStyle = `rgb(${Math.round(246 * v)}, ${Math.round(240 * v)}, ${Math.round(228 * v)})`;
+      if (vertical) ctx.fillRect(i, 0, 1, 4);
+      else ctx.fillRect(0, i, 4, 1);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  // The book as a box: 1 unit tall, width from the cover's aspect, thickness from the spine's.
+  // Front on +z, back on -z, spine on -x; the other three sides are the page block.
+  function createBook3D({ front, back, spine, spineColor, foreEdge, thickness }) {
+    const aspect = front.image.width / front.image.height;
+    const mat = (opts) => new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0, ...opts });
+    const pagesFlat = foreEdge ? null : pageEdgeTexture(false);
+    const top = foreEdge ? mat({ color: '#141416' }) : mat({ map: pagesFlat, roughness: 0.9 });
+    // BoxGeometry material order: +x, -x, +y, -y, +z, -z
+    return new THREE.Mesh(new THREE.BoxGeometry(aspect, 1, thickness), [
+      mat({ map: foreEdge || pageEdgeTexture(true), roughness: 0.9 }),
+      spine ? mat({ map: spine }) : mat({ color: spineColor }),
+      top,
+      top,
+      mat({ map: front }),
+      mat({ map: back }),
+    ]);
+  }
+
+  async function ensureBook3d() {
+    if (book3d || book3dFailed) return book3d;
+    try {
+      THREE = THREE || await import('./vendor/three-book.min.js');
+      const canvas = document.createElement('canvas');
+      canvas.className = 'view-book-3d';
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const scene = new THREE.Scene();
+      scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+      const key = new THREE.DirectionalLight(0xffffff, 1.9);
+      key.position.set(-1.2, 1.6, 3);
+      scene.add(key);
+      // The canvas overhangs the card by 10% top and bottom, so 1.2 units fill its height.
+      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 20);
+      camera.position.z = 0.6 / Math.tan((15 * Math.PI) / 180);
+      book3d = {
+        renderer, scene, camera, canvas, mesh: null, raf: 0, last: 0,
+        yaw: 0, pitch: 0, tYaw: 0, tPitch: 0, baseYaw: BOOK3D_YAW, drag: null, dragged: false
+      };
+      wireBook3d(book3d);
+    } catch (_) {
+      book3dFailed = true;
+    }
+    return book3d;
+  }
+
+  function sizeBook3d(b) {
+    const w = b.canvas.clientWidth;
+    const h = b.canvas.clientHeight;
+    if (!w || !h) return;
+    b.renderer.setSize(w, h, false);
+    b.camera.aspect = w / h;
+    b.camera.updateProjectionMatrix();
+  }
+
+  function wireBook3d(b) {
+    const { canvas } = b;
+    new ResizeObserver(() => {
+      sizeBook3d(b);
+      if (b.mesh) b.renderer.render(b.scene, b.camera);
+    }).observe(canvas);
+
+    canvas.addEventListener('pointerdown', (e) => {
+      b.drag = { x: e.clientX, yaw: b.yaw };
+      b.dragged = false;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      if (b.drag) {
+        const dx = e.clientX - b.drag.x;
+        if (Math.abs(dx) > 4) b.dragged = true;
+        b.tYaw = b.drag.yaw + dx * 0.012;
+      } else {
+        // Lean gently toward the pointer.
+        b.tYaw = b.baseYaw + ((e.clientX - r.left) / r.width - 0.5) * 0.44;
+      }
+      b.tPitch = BOOK3D_PITCH + ((e.clientY - r.top) / r.height - 0.5) * 0.2;
+      kickBook3d();
+    });
+    const endDrag = () => {
+      if (!b.drag) return;
+      b.drag = null;
+      // Settle on whichever cover ended up facing the viewer.
+      setBook3dSide(Math.cos(b.yaw) >= 0 ? 'front' : 'back');
+    };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('pointerleave', () => {
+      if (b.drag) return;
+      b.tYaw = b.baseYaw;
+      b.tPitch = BOOK3D_PITCH;
+      kickBook3d();
+    });
+
+    // The canvas sits inside the "open book" button: a drag, or a click beside the book, shouldn't open it.
+    const ray = new THREE.Raycaster();
+    els.btnOpenBookFromView.addEventListener('click', (e) => {
+      if (!b.mesh || !els.viewBookCard.classList.contains('is-3d')) return;
+      const r = canvas.getBoundingClientRect();
+      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), b.camera);
+      const missed = e.detail > 0 && !ray.intersectObject(b.mesh).length; // detail 0 = keyboard
+      if (b.dragged || missed) e.stopImmediatePropagation();
+      b.dragged = false;
+    }, true);
+  }
+
+  function setBook3dSide(side) {
+    if (!book3d) return;
+    const base = side === 'back' ? Math.PI - BOOK3D_YAW : BOOK3D_YAW;
+    // Same pose, nearest full turn, so the book never spins the long way round.
+    book3d.baseYaw = base + Math.round((book3d.yaw - base) / (2 * Math.PI)) * 2 * Math.PI;
+    book3d.tYaw = book3d.baseYaw;
+    book3d.tPitch = BOOK3D_PITCH;
+    els.viewBookCard.dataset.side = side;
+    els.viewSideTabs.querySelectorAll('.sym-btn').forEach((t) => t.classList.toggle('active', t.dataset.side === side));
+    kickBook3d();
+  }
+
+  // Draws only while the book is moving.
+  function kickBook3d() {
+    if (!book3d || book3d.raf) return;
+    book3d.last = performance.now();
+    book3d.raf = requestAnimationFrame(frameBook3d);
+  }
+
+  function frameBook3d(now) {
+    const b = book3d;
+    const dt = Math.min(0.05, (now - b.last) / 1000);
+    b.last = now;
+    const rate = REDUCED_MOTION ? 1 : 1 - Math.exp(-(b.drag ? 28 : 6.5) * dt);
+    b.yaw = ease(b.yaw, b.tYaw, rate, 1e-4);
+    b.pitch = ease(b.pitch, b.tPitch, rate, 1e-4);
+    if (b.mesh) b.mesh.rotation.set(b.pitch, b.yaw, 0);
+    b.renderer.render(b.scene, b.camera);
+    b.raf = b.yaw !== b.tYaw || b.pitch !== b.tPitch ? requestAnimationFrame(frameBook3d) : 0;
+  }
+
+  async function showBook3d(book) {
+    hideBook3d();
+    const token = ++book3dToken;
+    const b = await ensureBook3d();
+    if (!b) return;
+    const loader = new THREE.TextureLoader();
+    const load = (url) => (url ? loader.loadAsync(url).catch(() => null) : null);
+    const maps = await Promise.all([
+      load(book.coverUrl), load(book.backUrl || book.coverUrl), load(book.spineUrl), load(book.foreEdgeUrl || book.edgesUrl)
+    ]);
+    const [front, back, spine, foreEdge] = maps;
+    if (token !== book3dToken || !viewOpen || !front) {
+      maps.forEach((t) => t?.dispose());
+      return;
+    }
+    const aniso = b.renderer.capabilities.getMaxAnisotropy();
+    maps.forEach((t) => {
+      if (!t) return;
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = aniso;
+    });
+    const thickness = Number(book.spineAspect) || (spine ? spine.image.width / spine.image.height : 0)
+      || Math.min(0.2, Math.max(0.05, (Number(book.pages) || 320) / 2800));
+
+    disposeBook3dMesh();
+    b.mesh = createBook3D({ front, back: back || front, spine, spineColor: book.spineBg || '#111113', foreEdge, thickness });
+    b.scene.add(b.mesh);
+    if (b.canvas.parentNode !== els.viewBookCard) els.viewBookCard.appendChild(b.canvas);
+    els.viewBookCard.classList.add('is-3d');
+    sizeBook3d(b);
+    // Start square-on, matching the flat card it replaces, then turn to the resting pose.
+    b.yaw = 0;
+    b.pitch = 0;
+    setBook3dSide(els.viewBookCard.dataset.side || 'front');
+  }
+
+  function disposeBook3dMesh() {
+    const m = book3d?.mesh;
+    if (!m) return;
+    book3d.scene.remove(m);
+    m.geometry.dispose();
+    new Set(m.material.map((x) => x.map).filter(Boolean)).forEach((t) => t.dispose());
+    m.material.forEach((x) => x.dispose());
+    book3d.mesh = null;
+  }
+
+  function hideBook3d() {
+    book3dToken++;
+    els.viewBookCard.classList.remove('is-3d');
+    if (!book3d) return;
+    cancelAnimationFrame(book3d.raf);
+    book3d.raf = 0;
+    book3d.drag = null;
+    disposeBook3dMesh();
   }
 
   /* ---------------- Slow Burn-Open Portal into Reader ---------------- */
@@ -1313,15 +1680,16 @@
     const book = books[idx];
     if (!book) return;
     if (!book.readable) {
-      showToast('Haunting Adeline is the active readable book');
+      showToast('This book is preview only');
       return;
     }
 
-    if (!bookDataCache.has(book.id)) {
-      const res = await fetch(book.bookDataUrl);
-      bookDataCache.set(book.id, await res.json());
-    }
-    bookData = bookDataCache.get(book.id);
+    // Keep the last two opened books parsed; older ones are refetched (from HTTP cache) if reopened.
+    const cached = bookDataCache.get(book.id) || await (await fetch(book.bookDataUrl)).json();
+    bookDataCache.delete(book.id);
+    bookDataCache.set(book.id, cached);
+    if (bookDataCache.size > 2) bookDataCache.delete(bookDataCache.keys().next().value);
+    bookData = cached;
 
     const total = bookData.pages.length;
     const saved = restart ? 0 : Math.max(0, Math.min(total - 1, Number(progressMap[book.id] || 0)));
@@ -2893,14 +3261,14 @@
   }
 
   function renderIndex() {
-    const q = els.indexSearch.value.trim().toLowerCase();
     els.indexList.innerHTML = '';
     books.forEach((b, idx) => {
-      if (q && ![b.title, b.author, b.series].some((v) => (v || '').toLowerCase().includes(q))) return;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'index-card';
+      btn.dataset.search = [b.title, b.author, b.series].join('\n').toLowerCase();
       const img = document.createElement('img');
+      img.loading = 'lazy';
       img.src = b.coverUrl;
       img.alt = b.title;
       const info = document.createElement('div');
@@ -2924,10 +3292,17 @@
       });
       els.indexList.appendChild(btn);
     });
+    filterIndex();
+  }
+
+  // Typing only shows/hides the cards built when the drawer opened.
+  function filterIndex() {
+    const q = els.indexSearch.value.trim().toLowerCase();
+    for (const card of els.indexList.children) card.style.display = !q || card.dataset.search.includes(q) ? '' : 'none';
   }
 
   function resetBookForm(book = null) {
-    uploadedCoverDataUrl = '';
+    uploadedCoverBlob = null;
     $('fCoverFile').value = '';
     els.candidateList.innerHTML = '';
     els.catalogStatus.textContent = '';
@@ -2949,7 +3324,7 @@
     $('fPages').value = book.pages || '';
     $('fGenre').value = book.genre || '';
     $('fSpineBg').value = book.spineBg || '#101012';
-    $('fCoverUrl').value = book.coverUrl?.startsWith('data:') ? '' : (book.coverUrl || '');
+    $('fCoverUrl').value = /^(data|blob):/.test(book.coverUrl || '') ? '' : (book.coverUrl || '');
     $('fSynopsis').value = book.synopsis || '';
   }
 
@@ -3007,7 +3382,7 @@
           c.width = Math.round(img.width * r);
           c.height = Math.round(img.height * r);
           c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          resolve(c.toDataURL('image/jpeg', 0.86));
+          c.toBlob(resolve, 'image/jpeg', 0.86);
         };
         img.src = fr.result;
       };
@@ -3321,6 +3696,7 @@
       if (!btn) return;
       els.viewBookCard.dataset.side = btn.dataset.side;
       els.viewSideTabs.querySelectorAll('.sym-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      setBook3dSide(btn.dataset.side);
       playHardcoverHoverSound();
     });
 
@@ -3680,11 +4056,11 @@
 
     els.drawerBackdrop.addEventListener('click', closeDrawer);
     document.querySelectorAll('[data-close-drawer]').forEach((b) => b.addEventListener('click', closeDrawer));
-    els.indexSearch.addEventListener('input', renderIndex);
+    els.indexSearch.addEventListener('input', filterIndex);
     els.catalogSearchForm.addEventListener('submit', (e) => { e.preventDefault(); searchCatalogues(els.catalogQuery.value); });
     $('fCoverFile').addEventListener('change', async (e) => {
       const f = e.target.files?.[0];
-      if (f) { uploadedCoverDataUrl = await compressFile(f); showToast('Cover attached'); }
+      if (f) { uploadedCoverBlob = await compressFile(f); showToast('Cover attached'); }
     });
     $('btnCancelForm').addEventListener('click', () => resetBookForm());
     els.bookForm.addEventListener('submit', (e) => {
@@ -3702,8 +4078,8 @@
         genre: $('fGenre').value.trim() || 'Fiction',
         readable: existing ? existing.readable : false,
         bookDataUrl: existing?.bookDataUrl,
-        coverUrl: uploadedCoverDataUrl || $('fCoverUrl').value.trim() || existing?.coverUrl || './covers/that-sik-luv.jpg',
-        backUrl: existing?.backUrl || uploadedCoverDataUrl || $('fCoverUrl').value.trim() || existing?.coverUrl || './covers/that-sik-luv.jpg',
+        coverUrl: $('fCoverUrl').value.trim() || existing?.coverUrl || './covers/that-sik-luv.jpg',
+        backUrl: existing?.backUrl || '',
         edgesUrl: existing?.edgesUrl || '',
         foreEdgeUrl: existing?.foreEdgeUrl || '',
         spineBg: $('fSpineBg').value || '#101012',
@@ -3711,10 +4087,12 @@
         spineAccent: '#EE1B3E',
         synopsis: $('fSynopsis').value.trim() || 'Added to Tanya’s shelf.'
       };
+      if (uploadedCoverBlob) storeCover(record, uploadedCoverBlob).catch(() => showToast('Cover could not be saved'));
+      else if (existing?._coverKey && record.coverUrl === existing.coverUrl) record._coverKey = existing._coverKey;
       let focusIdx;
       if (existingIdx >= 0) { books[existingIdx] = record; focusIdx = existingIdx; }
       else { books.push(record); focusIdx = books.length - 1; }
-      saveJSON(SHELF_KEY, books);
+      saveShelf();
       buildShelf();
       closeDrawer();
       pinnedIdx = focusIdx;
@@ -3723,8 +4101,13 @@
       showToast(`Saved "${record.title}"`);
     });
 
-    const doExport = () => {
-      const blob = new Blob([JSON.stringify({ owner: 'Tanya (মেঘনা)', books, progressMap, annotations }, null, 2)], { type: 'application/json' });
+    const doExport = async () => {
+      const exported = await Promise.all(books.map(async (b) => {
+        const out = bookForStorage(b);
+        if (b._coverKey) out.coverUrl = await blobToDataUrl(await (await fetch(b.coverUrl)).blob());
+        return out;
+      }));
+      const blob = new Blob([JSON.stringify({ owner: 'Tanya (মেঘনা)', books: exported, progressMap, annotations }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -3734,8 +4117,9 @@
       showToast('Library exported');
     };
     const doReset = () => {
-      books = structuredClone(window.DEFAULT_BOOKS);
-      saveJSON(SHELF_KEY, books);
+      books = structuredClone(defaultBooks);
+      saveJSON(SHELF_KEY, []);
+      coverDb('readwrite', (st) => st.clear()).catch(() => { });
       buildShelf();
       closeDrawer();
       showToast('Restored default shelf');
@@ -3749,8 +4133,9 @@
       try {
         const data = JSON.parse(await f.text());
         if (Array.isArray(data.books) && data.books.length) {
-          books = data.books;
-          saveJSON(SHELF_KEY, books);
+          books = mergeShelf(data.books);
+          await hydrateCovers(books);
+          saveShelf();
           if (data.progressMap) { progressMap = data.progressMap; saveJSON(PROGRESS_KEY, progressMap); }
           if (data.annotations) { annotations = data.annotations; saveJSON(NOTES_KEY, annotations); }
           buildShelf();
@@ -3765,9 +4150,11 @@
   /* ---------------- Boot ---------------- */
   initPaperNoiseTexture();
   applyTheme(loadJSON(THEME_KEY, 'dark'));
-  measureGeometry();
-  buildShelf();
-  wireEvents();
   runIntro();
-  requestAnimationFrame(tick);
+  loadShelf().then(() => {
+    measureGeometry();
+    buildShelf();
+    wireEvents();
+    requestAnimationFrame(tick);
+  });
 })();
