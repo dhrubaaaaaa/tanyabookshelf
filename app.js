@@ -80,7 +80,6 @@
     leftNumHdr: $('leftNumHdr'),
     rightChapHdr: $('rightChapHdr'),
     rightNumHdr: $('rightNumHdr'),
-    foldCast: $('foldCast'),
     flipPair: $('flipPair'),
     rBack: $('rBack'),
     rChapters: $('rChapters'),
@@ -1865,112 +1864,118 @@
     return cachedSpreadRect;
   }
 
-  function buildFlipSheet(frontLeafNode, backLeafNode, spineOnLeft) {
-    els.flipPair.innerHTML = '';
-    const sheet = document.createElement('div');
-    sheet.className = 'flip-sheet';
-    sheet.style.transformOrigin = spineOnLeft ? 'left center' : 'right center';
+  /* ---- Page curl engine (desktop spread + phone single page) ----
+     The turning sheet folds along the perpendicular bisector of (grabbed corner -> where the corner is now).
+     One rotated overflow:hidden box, whose edge sits on that fold line, clips both the still-flat part of the
+     sheet and the folded-over flap. The flap is the sheet's back reflected across the fold, which works out to
+     a plain rotation by 2θ. Per frame we only write transform/opacity on a few layers: no layout, no repaint. */
+  let flipState = null;
+  const RAD2DEG = 180 / Math.PI;
 
-    const frontFace = document.createElement('div');
-    frontFace.className = 'fold-face fold-face-front';
-    const frontShade = document.createElement('div');
-    frontShade.className = 'fold-shade';
-    frontFace.append(frontLeafNode, frontShade);
-
-    const backFace = document.createElement('div');
-    backFace.className = 'fold-face fold-face-back';
-    const backShade = document.createElement('div');
-    backShade.className = 'fold-shade';
-    backFace.append(backLeafNode, backShade);
-
-    sheet.append(frontFace, backFace);
-    els.flipPair.appendChild(sheet);
-    return { sheet, frontFace, backFace, frontShade, backShade };
+  function curlEl(cls, ...kids) {
+    const el = document.createElement('div');
+    el.className = cls;
+    el.append(...kids);
+    return el;
   }
 
-  /* ---- Clean, Glitch-Free 60fps FlipHTML5 Turn Engine (Desktop & Phone) ---- */
-  let flipState = null;
+  // Back of a phone page: blank paper with the front's print faintly showing through (mirrored, like real paper).
+  function makeShowThroughLeaf(frontLeafNode) {
+    const ghost = frontLeafNode.cloneNode(true);
+    ghost.classList.add('curl-ghost');
+    return curlEl('page-leaf left', ghost);
+  }
+
+  function buildCurlSheet(state, frontLeafNode, backLeafNode) {
+    const { W, H } = state;
+    const fp = els.flipPair;
+    fp.style.setProperty('--curl-w', `${W}px`);
+    fp.style.setProperty('--curl-h', `${H}px`);
+    fp.style.setProperty('--curl-box', `${state.box}px`);
+    fp.style.setProperty('--curl-len', `${state.len}px`);
+    fp.style.setProperty('--curl-shade-w', `${Math.round(Math.min(W, H) * 0.42)}px`);
+    fp.style.setProperty('--curl-cast-w', `${Math.round(Math.min(W, H) * 0.3)}px`);
+
+    const cast = curlEl('curl-cast');
+    const shade = curlEl('curl-shade');
+    const drop = curlEl('curl-drop');
+    const back = curlEl('curl-back', drop, curlEl('curl-paper', backLeafNode, shade));
+    const space = curlEl('curl-space', curlEl('curl-front', frontLeafNode), back);
+    const clip = curlEl('curl-clip', space);
+    fp.replaceChildren(curlEl('curl-cast-clip', cast), clip);
+    Object.assign(state, { clip, space, back, drop, shade, cast });
+  }
+
+  function teardownFlipLayer() {
+    els.flipPair.classList.remove('is-flipping', 'is-single');
+    els.flipPair.replaceChildren();
+    flipState = null;
+    flipping = false;
+  }
 
   function cancelActiveFlip() {
     if (!flipState) return;
     if (flipState.rafId) cancelAnimationFrame(flipState.rafId);
-    els.flipPair.classList.remove('is-flipping', 'is-single', 'is-animating');
-    els.flipPair.style.transform = '';
-    els.flipPair.style.opacity = '';
-    els.flipPair.innerHTML = '';
-    if (els.foldCast) {
-      els.foldCast.classList.remove('is-animating', 'is-reverse');
-      els.foldCast.style.opacity = '0';
-      els.foldCast.style.transform = '';
-    }
-    flipState = null;
-    flipping = false;
+    teardownFlipLayer();
+  }
+
+  // Corner position for turn amount q, nudged v px vertically, kept within reach of both spine ends.
+  function bindCorner(state, q, v) {
+    const { W, H, diag, sx, cx, cy } = state;
+    let px = cx + 2 * (sx - cx) * q;
+    let py = cy + v;
+    let ux = px - sx, uy = py - cy, d = Math.hypot(ux, uy);
+    if (d > W) { px = sx + (ux * W) / d; py = cy + (uy * W) / d; }
+    const oy = H - cy;
+    ux = px - sx; uy = py - oy; d = Math.hypot(ux, uy);
+    if (d > diag) { px = sx + (ux * diag) / d; py = oy + (uy * diag) / d; }
+    return [px, py];
   }
 
   function applyFlipPose(state, pRaw) {
     const p = Math.max(0, Math.min(1, pRaw));
     state.progress = p;
-    const cornerOffset = (state.vy - 0.5) * 2;
-    const spineOnLeft = state.dir > 0 || !state.spread;
+    const { W, H, sx, cx, cy, box, len } = state;
+    const q = state.reverse ? 1 - p : p; // how far the sheet itself has turned
+    const arc = Math.sin(Math.PI * q);
 
-    if (state.spread) {
-      const arch = Math.sin(p * Math.PI);
-      const angle = spineOnLeft ? (-180 * p) : (180 * p);
-      const dirSign = spineOnLeft ? -1 : 1;
-      const rx = cornerOffset * 1.4 * arch;
-      const rz = dirSign * cornerOffset * 1.2 * arch;
+    // 1) Corner position: slides to the far side in a gentle arc plus the finger's (softly capped) vertical drag.
+    //    That vertical offset fades out as the sheet passes upright; with a flat fold, keeping it would swing
+    //    the far corner well outside the book. Smooth by construction, so the fold never jumps between frames.
+    const rise = cy > 0 ? -1 : 1;
+    const reach = H * 0.22;
+    const fade = Math.cos(Math.min(1, q / 0.8) * Math.PI / 2) ** 2;
+    let v = (rise * state.lift * arc + reach * Math.tanh(state.dy / reach)) * fade;
+    v = rise < 0 ? Math.min(0, v) : Math.max(0, v);
+    const [px, py] = bindCorner(state, q, v);
 
-      // Exact half-turn culling guarantees crisp text and zero 90-deg Z-fighting
-      const showBack = p >= 0.5;
-      state.frontFace.style.visibility = showBack ? 'hidden' : 'visible';
-      state.backFace.style.visibility = showBack ? 'visible' : 'hidden';
+    // 2) Fold line through the midpoint; unit normal n points at the turned-away side.
+    let nx = cx - px, ny = cy - py;
+    const nl = Math.hypot(nx, ny);
+    if (nl < 0.5) { nx = cx > sx ? 1 : -1; ny = 0; } else { nx /= nl; ny /= nl; }
+    const mx = (cx + px) / 2, my = (cy + py) / 2;
+    const deg = Math.atan2(ny, nx) * RAD2DEG;
+    // Point on the fold nearest the page centre, so the shadow strips always span the page.
+    const t = (W / 2 - mx) * -ny + (H / 2 - my) * nx;
+    const fx = mx - ny * t, fy = my + nx * t;
 
-      const sXf = `rotateX(${rx.toFixed(2)}deg) rotateY(${angle.toFixed(3)}deg) rotateZ(${rz.toFixed(2)}deg)`;
-      state.sheet.style.webkitTransform = sXf;
-      state.sheet.style.transform = sXf;
+    // 3) Clip box: right edge on the fold, body on the spine side. curl-space undoes it back to page coords.
+    state.clip.style.transform = `translate(${mx}px,${my}px) rotate(${deg}deg) translate(${-box}px,${-box / 2}px)`;
+    state.space.style.transform = `translate(${box}px,${box / 2}px) rotate(${-deg}deg) translate(${-mx}px,${-my}px)`;
 
-      const shadeOp = (0.58 * arch).toFixed(3);
-      state.frontShade.style.opacity = shadeOp;
-      state.backShade.style.opacity = shadeOp;
-      els.flipPair.style.opacity = '1';
+    // 4) Flap: back page placed at the reflection of (W,0), rotated by 2θ. Shade/cast hug the fold line.
+    const k = 2 * ((W - mx) * nx - my * ny);
+    state.back.style.transform = `translate(${W - k * nx}px,${-k * ny}px) rotate(${2 * deg}deg)`;
+    state.shade.style.transform = `translate(${W - fx}px,${fy}px) rotate(${180 - deg}deg) translate(0,${-len / 2}px)`;
+    state.cast.style.transform = `translate(${fx}px,${fy}px) rotate(${deg}deg) translate(0,${-len / 2}px) scaleX(${(0.4 + 0.6 * arc).toFixed(3)})`;
 
-      if (els.foldCast) {
-        const isRev = !spineOnLeft;
-        els.foldCast.classList.toggle('is-reverse', isRev);
-        const edgePct = spineOnLeft ? (1 - p) * 100 : p * 100;
-        const leftTarget = spineOnLeft ? (edgePct - 42) : edgePct;
-        const shiftX = (leftTarget / 42) * 100;
-        els.foldCast.style.opacity = (0.48 * arch).toFixed(3);
-        els.foldCast.style.transform = `translate3d(${shiftX.toFixed(1)}%, 0, 0)`;
-      }
-    } else {
-      // Crisp mobile single-page FlipHTML5 curl + slide (never clips or drops frames)
-      const visP = state.dir > 0 ? p : (1 - p);
-      const arch = Math.sin(visP * Math.PI);
-      const angle = -22 * visP;
-      const slidePct = -100 * visP;
-      const fade = visP > 0.82 ? Math.max(0, 1 - (visP - 0.82) / 0.18) : 1;
-
-      state.frontFace.style.visibility = 'visible';
-      state.backFace.style.visibility = 'hidden';
-
-      const sXf = `translate3d(${slidePct.toFixed(2)}%, 0, 0) rotateY(${angle.toFixed(3)}deg)`;
-      state.sheet.style.webkitTransform = sXf;
-      state.sheet.style.transform = sXf;
-
-      state.frontShade.style.opacity = (0.52 * arch).toFixed(3);
-      els.flipPair.style.opacity = fade.toFixed(3);
-
-      if (els.foldCast) {
-        els.foldCast.classList.remove('is-reverse');
-        const castX = ((1 - visP) * 90) / 42 * 100;
-        els.foldCast.style.opacity = (0.42 * (1 - visP * 0.65)).toFixed(3);
-        els.foldCast.style.transform = `translate3d(${castX.toFixed(1)}%, 0, 0)`;
-      }
-    }
+    const depth = Math.min(1, arc * 1.8).toFixed(3);
+    state.shade.style.opacity = depth;
+    state.cast.style.opacity = depth;
+    state.drop.style.opacity = depth;
   }
 
-  function prepareFlip(dir, vy = 0.5, keepSpeaking = false) {
+  function prepareFlip(dir, vy = 0.5, keepSpeaking = false, interactive = false) {
     if (!bookData) return null;
     if (flipState) cancelActiveFlip();
 
@@ -1995,7 +2000,13 @@
     }
     flipping = true;
 
+    const rect = getSpreadRect();
+    const W = spread ? rect.width / 2 : rect.width;
+    const H = rect.height;
+    const diag = Math.hypot(W, H);
     const clampedVy = Math.max(0.06, Math.min(0.94, vy));
+    const leftward = spread && dir < 0; // spread "back": left page turns right, spine on its right edge
+    const reverse = !spread && dir < 0; // phone "back": previous page un-curls, i.e. forward curl played backwards
     const state = {
       dir,
       spread,
@@ -2003,58 +2014,43 @@
       nextPage,
       vy: clampedVy,
       progress: 0,
-      sheet: null,
-      frontFace: null,
-      backFace: null,
-      frontShade: null,
-      backShade: null,
-      rafId: 0
+      rafId: 0,
+      W,
+      H,
+      diag,
+      box: Math.ceil(diag * 3 + 64),
+      len: Math.ceil(diag + 4),
+      sx: leftward ? W : 0,
+      cx: leftward ? 0 : W,
+      cy: clampedVy < 0.5 ? 0 : H,
+      reverse,
+      lift: H * (interactive ? 0.12 : 0.2),
+      dy: 0,
+      // Finger travel for a full turn: corner tracks the finger, or the fold does when un-curling on a phone.
+      travel: reverse ? W : 2 * W
     };
 
-    els.flipPair.classList.remove('is-single');
-    const pivotY = (24 + clampedVy * 52).toFixed(1);
+    els.flipPair.classList.toggle('is-single', !spread);
+    els.flipPair.style.width = spread ? '50%' : '100%';
+    els.flipPair.style.left = spread && dir > 0 ? '50%' : '0';
 
-    if (spread) {
-      els.flipPair.style.width = '50%';
-      els.flipPair.style.right = 'auto';
-
-      if (dir > 0) {
-        const frontLeaf = cloneCleanLeaf(els.pageRight, 'right');
-        const backLeaf = makeRenderedLeafNode(nextPage, 'left');
-        renderLeafElement(els.pageRight, nextPage + 1 < total ? nextPage + 1 : -1, 'right');
-
-        els.flipPair.style.left = '50%';
-        els.flipPair.style.transformOrigin = `left ${pivotY}%`;
-        Object.assign(state, buildFlipSheet(frontLeaf, backLeaf, true));
-      } else {
-        const frontLeaf = cloneCleanLeaf(els.pageLeft, 'left');
-        const backLeaf = makeRenderedLeafNode(nextPage + 1 < total ? nextPage + 1 : -1, 'right');
-        renderLeafElement(els.pageLeft, nextPage, 'left');
-
-        els.flipPair.style.left = '0';
-        els.flipPair.style.transformOrigin = `right ${pivotY}%`;
-        Object.assign(state, buildFlipSheet(frontLeaf, backLeaf, false));
-      }
+    if (spread && dir > 0) {
+      const frontLeaf = cloneCleanLeaf(els.pageRight, 'right');
+      const backLeaf = makeRenderedLeafNode(nextPage, 'left');
+      renderLeafElement(els.pageRight, nextPage + 1 < total ? nextPage + 1 : -1, 'right');
+      buildCurlSheet(state, frontLeaf, backLeaf);
+    } else if (spread) {
+      const frontLeaf = cloneCleanLeaf(els.pageLeft, 'left');
+      const backLeaf = makeRenderedLeafNode(nextPage + 1 < total ? nextPage + 1 : -1, 'right');
+      renderLeafElement(els.pageLeft, nextPage, 'left');
+      buildCurlSheet(state, frontLeaf, backLeaf);
     } else {
-      els.flipPair.classList.add('is-single');
-      els.flipPair.style.left = '0';
-      els.flipPair.style.width = '100%';
-      els.flipPair.style.right = 'auto';
-      els.flipPair.style.transformOrigin = `left ${pivotY}%`;
-
-      const blankBack = makeRenderedLeafNode(-1, 'left');
-      if (dir > 0) {
-        const frontLeaf = cloneCleanLeaf(els.pageLeft, 'left');
-        renderLeafElement(els.pageLeft, nextPage, 'left');
-        Object.assign(state, buildFlipSheet(frontLeaf, blankBack, true));
-      } else {
-        const frontLeaf = makeRenderedLeafNode(nextPage, 'left');
-        Object.assign(state, buildFlipSheet(frontLeaf, blankBack, true));
-      }
+      const frontLeaf = dir > 0 ? cloneCleanLeaf(els.pageLeft, 'left') : makeRenderedLeafNode(nextPage, 'left');
+      if (dir > 0) renderLeafElement(els.pageLeft, nextPage, 'left');
+      buildCurlSheet(state, frontLeaf, makeShowThroughLeaf(frontLeaf));
     }
 
-    els.flipPair.classList.add('is-flipping', 'is-animating');
-    els.foldCast?.classList.add('is-animating');
+    els.flipPair.classList.add('is-flipping');
     applyFlipPose(state, 0);
     flipState = state;
     return state;
@@ -2091,20 +2087,15 @@
       }
     }
 
-    els.flipPair.classList.remove('is-flipping', 'is-single', 'is-animating');
-    els.flipPair.style.transform = '';
-    els.flipPair.style.opacity = '';
-    els.flipPair.innerHTML = '';
-    if (els.foldCast) {
-      els.foldCast.classList.remove('is-animating', 'is-reverse');
-      els.foldCast.style.opacity = '0';
-      els.foldCast.style.transform = '';
-    }
-    flipState = null;
-    flipping = false;
+    teardownFlipLayer();
   }
 
-  function animateFlipFromCurrent(commit, durationMs = 520, skipPeelAudio = false) {
+  // Turns from rest (buttons, keys, a held-still release) gather speed then settle;
+  // a flick carries on from the finger's momentum.
+  const easeTurn = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+  const easeFlick = (t) => 1 - (1 - t) * (1 - t);
+
+  function animateFlipFromCurrent(commit, durationMs = 520, skipPeelAudio = false, ease = easeTurn) {
     const state = flipState;
     if (!state) return;
     if (state.rafId) cancelAnimationFrame(state.rafId);
@@ -2115,6 +2106,7 @@
     }
 
     const fromP = state.progress;
+    const fromDy = state.dy;
     const toP = commit ? 1 : 0;
     const dist = Math.abs(toP - fromP);
     if (dist < 0.005) {
@@ -2122,18 +2114,16 @@
       return;
     }
 
-    const dur = Math.max(200, Math.min(durationMs, durationMs * dist));
+    const dur = Math.max(280, Math.min(durationMs, durationMs * dist));
     if (commit) playSlowPageFlipSound(dur / 1000, skipPeelAudio);
 
     const startT = performance.now();
-    // FlipHTML5-style quintic/cubic book-page ease without bounce or stutter
-    const easeBook = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
     const stepFrame = (now) => {
       if (flipState !== state) return;
-      const elapsed = now - startT;
-      const t = Math.min(1, elapsed / dur);
-      applyFlipPose(state, fromP + (toP - fromP) * easeBook(t));
+      const t = Math.min(1, (now - startT) / dur);
+      const e = ease(t);
+      state.dy = fromDy * (1 - e); // let the corner settle back onto the page edge
+      applyFlipPose(state, fromP + (toP - fromP) * e);
 
       if (t < 1) {
         state.rafId = requestAnimationFrame(stepFrame);
@@ -2171,7 +2161,7 @@
     const state = prepareFlip(delta > 0 ? 1 : -1, vy, autoAdvance);
     if (!state) return;
     state.autoAdvance = autoAdvance;
-    animateFlipFromCurrent(true, spread ? 540 : 420, false);
+    animateFlipFromCurrent(true, spread ? 640 : 500, false);
   }
 
   function closeReaderToView() {
@@ -3752,7 +3742,7 @@
               capturedPointerId = e.pointerId;
             } catch (_) { capturedPointerId = null; }
           }
-          const st = prepareFlip(interactiveFlipDir, vy);
+          const st = prepareFlip(interactiveFlipDir, vy, false, true);
           if (!st) {
             interactiveFlipActive = false;
             return;
@@ -3763,10 +3753,9 @@
 
       if (interactiveFlipActive && flipState) {
         e.preventDefault?.();
-        flipState.vy = vy;
-        const travelSpan = Math.max(160, spreadRect.width * (flipState.spread ? 0.56 : 0.72));
-        const rawP = flipState.dir > 0 ? (-dx / travelSpan) : (dx / travelSpan);
-        applyFlipPose(flipState, Math.max(0.01, Math.min(0.985, rawP)));
+        flipState.dy = dy;
+        const rawP = (flipState.dir > 0 ? -dx : dx) / flipState.travel;
+        applyFlipPose(flipState, Math.max(0.005, Math.min(0.985, rawP)));
       }
     }, { passive: false });
 
@@ -3802,8 +3791,9 @@
         const flickCommit =
           (flipState.dir > 0 && pageVelX < -0.32 && flipState.progress > 0.06) ||
           (flipState.dir < 0 && pageVelX > 0.32 && flipState.progress > 0.06);
-        const commit = flipState.progress > 0.22 || flickCommit;
-        animateFlipFromCurrent(commit, commit ? 420 : 280, true);
+        const commit = flipState.progress > (flipState.spread ? 0.22 : 0.16) || flickCommit;
+        const flung = Math.abs(pageVelX) > 0.32;
+        animateFlipFromCurrent(commit, commit ? (flipState.spread ? 640 : 500) : 420, true, flung ? easeFlick : easeTurn);
         return;
       }
 

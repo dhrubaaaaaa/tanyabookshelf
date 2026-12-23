@@ -1653,36 +1653,8 @@ html[data-theme="dark"] .page-body .doc-icon img {
   cursor: pointer !important;
 }
 
-/* Clean Hardware-Composited FlipHTML5 3D Turning Page + Clipped Cast Shadow */
-.fold-cast-clip {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 14;
-  border-radius: 2px;
-}
-
-.fold-cast {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 42%;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(90deg, rgba(14, 10, 6, 0.34) 0%, rgba(14, 10, 6, 0.12) 50%, transparent 100%);
-  will-change: auto;
-}
-
-.fold-cast.is-reverse {
-  background: linear-gradient(270deg, rgba(14, 10, 6, 0.34) 0%, rgba(14, 10, 6, 0.12) 50%, transparent 100%);
-}
-
-.fold-cast.is-animating {
-  will-change: transform, opacity;
-}
-
+/* Page curl. The sheet is folded along a moving line; JS only writes transform/opacity each frame,
+   so a page turn never triggers layout or repaint and runs entirely on the GPU compositor. */
 .flip-pair {
   position: absolute;
   top: 0;
@@ -1690,19 +1662,13 @@ html[data-theme="dark"] .page-body .doc-icon img {
   width: 50%;
   pointer-events: none;
   z-index: 20;
-  -webkit-perspective: 2200px;
-  perspective: 2200px;
   touch-action: none;
   display: none;
-  will-change: auto;
+  contain: layout style;
 }
 
 .flip-pair.is-flipping {
   display: block;
-}
-
-.flip-pair.is-animating {
-  will-change: opacity;
 }
 
 .flip-pair.is-single {
@@ -1711,69 +1677,121 @@ html[data-theme="dark"] .page-body .doc-icon img {
   overflow: hidden;
 }
 
-.flip-sheet {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  -webkit-transform-style: preserve-3d;
-  transform-style: preserve-3d;
+/* Shadow the lifted flap casts on the page being revealed (kept inside that page) */
+.curl-cast-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 
-.flip-pair.is-animating .flip-sheet {
+.curl-clip,
+.curl-space,
+.curl-front,
+.curl-back,
+.curl-shade,
+.curl-cast {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.curl-clip {
+  width: var(--curl-box);
+  height: var(--curl-box);
+  overflow: hidden;
   will-change: transform;
 }
 
-.fold-face {
-  position: absolute;
-  inset: 0;
-  background-color: var(--page-bg);
-  background-image: var(--page-sheen, none);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+.curl-space,
+.curl-front,
+.curl-back {
+  width: var(--curl-w);
+  height: var(--curl-h);
+}
+
+.curl-space,
+.curl-back {
+  will-change: transform;
+}
+
+/* Each face is its own stacking context, otherwise .page-leaf's z-index lifts the flat front over the flap */
+.curl-front {
+  z-index: 0;
+}
+
+.curl-back {
+  z-index: 1;
+}
+
+.curl-front,
+.curl-paper {
   overflow: hidden;
-  box-shadow: 0 10px 28px -8px rgba(10, 7, 4, 0.32);
+  background-color: var(--page-bg);
 }
 
-.fold-face-front {
-  -webkit-transform: rotateY(0deg);
-  transform: rotateY(0deg);
-}
-
-.fold-face-back {
-  -webkit-transform: rotateY(180deg);
-  transform: rotateY(180deg);
-}
-
-.fold-shade {
+.curl-paper,
+.curl-drop {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 5;
+}
+
+/* Soft drop shadow of the flap onto the flat part of the page / the facing page */
+.curl-drop {
+  box-shadow: 0 2px 22px rgba(10, 7, 4, 0.26);
+  will-change: opacity;
+}
+
+.curl-shade,
+.curl-cast {
+  height: var(--curl-len);
+  will-change: transform, opacity;
+}
+
+/* Rounded-bend highlight on the flap, right along the fold */
+.curl-shade {
+  z-index: 3;
+  width: var(--curl-shade-w);
   background: linear-gradient(90deg,
-      rgba(16, 11, 6, 0.24) 0%,
-      rgba(255, 255, 255, 0.14) 22%,
-      rgba(16, 11, 6, 0.04) 55%,
-      rgba(255, 255, 255, 0.12) 86%,
-      rgba(16, 11, 6, 0.18) 100%);
+      rgba(20, 14, 8, 0.16) 0%,
+      var(--fold-sheen) 8%,
+      rgba(255, 255, 255, 0) 34%,
+      rgba(20, 14, 8, 0.07) 64%,
+      rgba(20, 14, 8, 0) 100%);
 }
 
-.fold-face-back .fold-shade {
-  background: linear-gradient(270deg,
-      rgba(16, 11, 6, 0.24) 0%,
-      rgba(255, 255, 255, 0.14) 22%,
-      rgba(16, 11, 6, 0.04) 55%,
-      rgba(255, 255, 255, 0.12) 86%,
-      rgba(16, 11, 6, 0.18) 100%);
+.curl-cast {
+  width: var(--curl-cast-w);
+  background: linear-gradient(90deg,
+      rgba(14, 10, 6, 0.34) 0%,
+      rgba(14, 10, 6, 0.14) 28%,
+      rgba(14, 10, 6, 0) 100%);
 }
 
-.fold-face .page-leaf {
+/* Phone: the back of the sheet shows the front's print faintly, mirrored */
+.curl-ghost {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(-1);
+  opacity: 0.08;
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+
+.curl-ghost::before {
+  content: none;
+}
+
+.curl-front .page-leaf,
+.curl-paper .page-leaf {
   width: 100%;
   height: 100%;
   transition: none;
 }
 
-.fold-face .rw {
+.curl-front .rw,
+.curl-paper .rw {
   transition: none;
 }
 
