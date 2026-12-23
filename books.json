@@ -214,5 +214,29 @@
     "spineText": "#e62336",
     "spineAccent": "#e62336",
     "synopsis": "They were eleven when they sent a killer to prison. Twenty-two years after Naomi Shaw survived a brutal attack in the woods, fresh tragedy forces her back to Chester to uncover the truth they swore to hide."
+  },
+  {
+    "id": "the-shining",
+    "title": "The Shining",
+    "author": "Stephen King",
+    "series": "Standalone Horror Classic",
+    "year": 1977,
+    "pages": 510,
+    "publisher": "Doubleday",
+    "isbn13": "9780863185779",
+    "genre": "Psychological Horror",
+    "readable": true,
+    "bookDataUrl": "./book-data/the-shining-book.json",
+    "coverUrl": "./covers/the-shining.jpg",
+    "backUrl": "./covers/the-shining-back.jpg",
+    "spineUrl": "./covers/the-shining-spine.jpg",
+    "spineAspect": 0.0932,
+    "edgesUrl": "",
+    "foreEdgeUrl": "",
+    "sourceUrl": "",
+    "spineBg": "#0a0a0c",
+    "spineText": "#f5f5f5",
+    "spineAccent": "#EE1B3E",
+    "synopsis": "Jack Torrance's new job at the Overlook Hotel is the perfect chance for a fresh start. As the off-season caretaker at the atmospheric old hotel, he'll have plenty of time to spend reconnecting with his family and working on his writing. But as the harsh winter weather sets in, the idyllic location feels ever more remote... and more sinister. And the only one to notice the strange and terrible forces gathering around the Overlook is Danny Torrance, a uniquely gifted five-year-old."
   }
 ]

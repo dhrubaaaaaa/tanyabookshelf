@@ -50,5 +50,6 @@
 
 <p class="note">Covers stay full resolution. The shelf only loads images for books near the screen, so a big catalog doesn't slow the first load.</p>
 <p class="note">Quick option: the <b>＋ Add Book</b> button in the nav. Books added there are saved only in that browser (details in localStorage, uploaded covers in IndexedDB) and are always <code>readable:false</code> (cover and details only, no reader).</p>
-<p class="note">The PDF → JSON extraction script is not in this repo. Copy the format of an existing <code>book-data/*-book.json</code> file.</p>
+<p class="note">Use the standalone Python extractor right in this repo (setup once with <code>uv pip install --python .venv/bin/python -r scripts/requirements-extract.txt</code>):<br>
+<code>.venv/bin/python scripts/extract_book.py "/path/to/Book.pdf" --title "Book Title" --author "Author" --cover "/path/to/cover.jpg" --back "/path/to/back.jpg" --spine "/path/to/spine.jpg" --add</code></p>
 </html>

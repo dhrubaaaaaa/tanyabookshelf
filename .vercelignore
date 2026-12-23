@@ -6,3 +6,4 @@ push-config.json
 whatsapp-config.json
 *.log
 .DS_Store
+scripts/
