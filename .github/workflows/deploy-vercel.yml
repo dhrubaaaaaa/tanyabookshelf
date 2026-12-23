@@ -1,0 +1,62 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Force fresh build (skip Vercel build cache)"
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: vercel-production-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    name: Deploy main to Vercel
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sanity check client script & JSON catalog
+        run: |
+          node --check app.js
+          python3 -c "import json; json.load(open('books.json'))"
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel production environment
+        run: vercel pull --yes --environment=production
+
+      - name: Build production output
+        run: vercel build --prod
+
+      - name: Deploy prebuilt output to Vercel
+        id: deploy
+        run: |
+          FORCE_FLAG=""
+          if [ "${{ inputs.force }}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+          DEPLOY_URL=$(vercel deploy --prebuilt --prod --yes $FORCE_FLAG)
+          echo "url=${DEPLOY_URL}" >> "$GITHUB_OUTPUT"
+          echo "### Deployed to Vercel" >> "$GITHUB_STEP_SUMMARY"
+          echo "Production URL: ${DEPLOY_URL}" >> "$GITHUB_STEP_SUMMARY"

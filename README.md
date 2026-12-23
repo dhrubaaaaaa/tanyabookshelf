@@ -82,3 +82,13 @@ Quick auto-detect mode (reads title/author from PDF metadata or `Title - Author.
 | `--add` | Insert or update the entry in `books.json` with `"readable": true` |
 
 Run `.venv/bin/python scripts/extract_book.py --help` to view all options.
+
+## Deploying to Vercel (GitHub Actions)
+
+The workflow at [.github/workflows/deploy-vercel.yml](./.github/workflows/deploy-vercel.yml) deploys `main` to Vercel production on every push to `main` and adds a manual **Run workflow** trigger button under GitHub **Actions → Deploy to Vercel**.
+
+Add these three repository secrets in GitHub (**Settings → Secrets and variables → Actions**):
+
+- `VERCEL_TOKEN` — Vercel personal or team API token
+- `VERCEL_ORG_ID` — Team/Org ID from `.vercel/project.json`
+- `VERCEL_PROJECT_ID` — Project ID from `.vercel/project.json`
