@@ -296,6 +296,6 @@ class ArchivalHandler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), ArchivalHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), ArchivalHandler)
     print(f"Serving Tanya (মেঘনা) shelf + Neural TTS on http://127.0.0.1:{PORT}/")
     server.serve_forever()
