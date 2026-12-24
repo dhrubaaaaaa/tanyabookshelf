@@ -1,0 +1,6235 @@
+{
+  "generatedAt": "2026-12-24T19:15:49.384348+00:00",
+  "books": [
+    {
+      "id": "adeline",
+      "file": "book-data/adeline-book.json",
+      "pageCount": 666,
+      "chapterCount": 52,
+      "errors": 0,
+      "warnings": 0,
+      "info": 374,
+      "flaggedPages": [
+        9,
+        13,
+        16,
+        18,
+        21,
+        22,
+        23,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        36,
+        37,
+        39,
+        40,
+        44,
+        46,
+        50,
+        51,
+        52,
+        57,
+        60,
+        62,
+        65,
+        68,
+        71,
+        75,
+        76,
+        79,
+        80,
+        83,
+        87,
+        88,
+        89,
+        91,
+        92,
+        93,
+        94,
+        95,
+        97,
+        99,
+        100,
+        101,
+        104,
+        106,
+        107,
+        108,
+        110,
+        111,
+        112,
+        120,
+        123,
+        124,
+        126,
+        128,
+        131,
+        132,
+        133,
+        135,
+        139,
+        142,
+        143,
+        144,
+        145,
+        148,
+        149,
+        150,
+        152,
+        153,
+        154,
+        158,
+        161,
+        167,
+        168,
+        169,
+        171,
+        172,
+        174,
+        175,
+        176,
+        178,
+        179,
+        181,
+        183,
+        184,
+        188,
+        194,
+        195,
+        196,
+        197,
+        199,
+        201,
+        202,
+        203,
+        205,
+        207,
+        209,
+        212,
+        215,
+        217,
+        218,
+        219,
+        220,
+        224,
+        225,
+        227,
+        228,
+        229,
+        230,
+        231,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        243,
+        247,
+        252,
+        253,
+        256,
+        257,
+        264,
+        265,
+        267,
+        270,
+        273,
+        275,
+        276,
+        277,
+        278,
+        280,
+        281,
+        282,
+        285,
+        286,
+        287,
+        291,
+        294,
+        295,
+        296,
+        297,
+        299,
+        300,
+        301,
+        302,
+        307,
+        309,
+        311,
+        312,
+        316,
+        319,
+        320,
+        322,
+        323,
+        325,
+        326,
+        327,
+        329,
+        330,
+        333,
+        335,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        348,
+        351,
+        352,
+        353,
+        355,
+        356,
+        357,
+        358,
+        362,
+        363,
+        364,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        378,
+        379,
+        380,
+        381,
+        386,
+        387,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        402,
+        403,
+        405,
+        406,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        415,
+        416,
+        418,
+        420,
+        422,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        433,
+        438,
+        439,
+        442,
+        443,
+        444,
+        448,
+        449,
+        452,
+        453,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        465,
+        468,
+        470,
+        471,
+        472,
+        473,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        483,
+        484,
+        486,
+        489,
+        490,
+        491,
+        493,
+        494,
+        497,
+        500,
+        501,
+        503,
+        505,
+        506,
+        507,
+        510,
+        511,
+        514,
+        516,
+        517,
+        518,
+        522,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        533,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        545,
+        549,
+        550,
+        551,
+        552,
+        553,
+        554,
+        558,
+        559,
+        560,
+        561,
+        562,
+        563,
+        564,
+        565,
+        566,
+        568,
+        570,
+        571,
+        572,
+        573,
+        574,
+        576,
+        577,
+        578,
+        579,
+        580,
+        581,
+        584,
+        586,
+        587,
+        588,
+        589,
+        590,
+        594,
+        595,
+        596,
+        597,
+        598,
+        601,
+        602,
+        604,
+        607,
+        608,
+        610,
+        611,
+        613,
+        614,
+        615,
+        618,
+        620,
+        621,
+        623,
+        626,
+        627,
+        630,
+        631,
+        632,
+        633,
+        635,
+        636,
+        637,
+        638,
+        640,
+        642,
+        643,
+        645,
+        647,
+        648,
+        651,
+        653,
+        654,
+        655,
+        656,
+        657,
+        659,
+        665
+      ],
+      "bookIssues": [],
+      "pageIssues": {
+        "9": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "13": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1771 chars)"
+          }
+        ],
+        "16": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1530 chars)"
+          }
+        ],
+        "18": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1587 chars)"
+          }
+        ],
+        "21": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1729 chars)"
+          }
+        ],
+        "22": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1681 chars)"
+          }
+        ],
+        "23": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1442 chars)"
+          }
+        ],
+        "28": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1401 chars)"
+          }
+        ],
+        "29": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1812 chars)"
+          }
+        ],
+        "30": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1769 chars)"
+          }
+        ],
+        "31": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1688 chars)"
+          }
+        ],
+        "33": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1637 chars)"
+          }
+        ],
+        "34": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1702 chars)"
+          }
+        ],
+        "36": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1702 chars)"
+          }
+        ],
+        "37": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1890 chars)"
+          }
+        ],
+        "39": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1580 chars)"
+          }
+        ],
+        "40": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1438 chars)"
+          }
+        ],
+        "44": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "46": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1509 chars)"
+          }
+        ],
+        "50": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1574 chars)"
+          }
+        ],
+        "51": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1527 chars)"
+          }
+        ],
+        "52": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1669 chars)"
+          }
+        ],
+        "57": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "60": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1687 chars)"
+          }
+        ],
+        "62": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1721 chars)"
+          }
+        ],
+        "65": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1550 chars)"
+          }
+        ],
+        "68": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1556 chars)"
+          }
+        ],
+        "71": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "75": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1686 chars)"
+          }
+        ],
+        "76": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1748 chars)"
+          }
+        ],
+        "79": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1705 chars)"
+          }
+        ],
+        "80": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1557 chars)"
+          }
+        ],
+        "83": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "87": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1519 chars)"
+          }
+        ],
+        "88": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1552 chars)"
+          }
+        ],
+        "89": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1642 chars)"
+          }
+        ],
+        "91": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1538 chars)"
+          }
+        ],
+        "92": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1609 chars)"
+          }
+        ],
+        "93": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1581 chars)"
+          }
+        ],
+        "94": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1769 chars)"
+          }
+        ],
+        "95": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1424 chars)"
+          }
+        ],
+        "97": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1837 chars)"
+          }
+        ],
+        "99": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1359 chars)"
+          }
+        ],
+        "100": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1471 chars)"
+          }
+        ],
+        "101": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1736 chars)"
+          }
+        ],
+        "104": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "106": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1541 chars)"
+          }
+        ],
+        "107": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1819 chars)"
+          }
+        ],
+        "108": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1640 chars)"
+          }
+        ],
+        "110": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1460 chars)"
+          }
+        ],
+        "111": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1519 chars)"
+          }
+        ],
+        "112": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1600 chars)"
+          }
+        ],
+        "120": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "123": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1657 chars)"
+          }
+        ],
+        "124": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1682 chars)"
+          }
+        ],
+        "126": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1633 chars)"
+          }
+        ],
+        "128": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1650 chars)"
+          }
+        ],
+        "131": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1804 chars)"
+          }
+        ],
+        "132": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1564 chars)"
+          }
+        ],
+        "133": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1634 chars)"
+          }
+        ],
+        "135": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "139": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1495 chars)"
+          }
+        ],
+        "142": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1725 chars)"
+          }
+        ],
+        "143": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1333 chars)"
+          }
+        ],
+        "144": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1435 chars)"
+          }
+        ],
+        "145": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1500 chars)"
+          }
+        ],
+        "148": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1390 chars)"
+          }
+        ],
+        "149": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1811 chars)"
+          }
+        ],
+        "150": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1328 chars)"
+          }
+        ],
+        "152": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1641 chars)"
+          }
+        ],
+        "153": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1535 chars)"
+          }
+        ],
+        "154": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1566 chars)"
+          }
+        ],
+        "158": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1640 chars)"
+          }
+        ],
+        "161": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1495 chars)"
+          }
+        ],
+        "167": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1822 chars)"
+          }
+        ],
+        "168": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1760 chars)"
+          }
+        ],
+        "169": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1667 chars)"
+          }
+        ],
+        "171": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1703 chars)"
+          }
+        ],
+        "172": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1532 chars)"
+          }
+        ],
+        "174": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1587 chars)"
+          }
+        ],
+        "175": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1709 chars)"
+          }
+        ],
+        "176": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1421 chars)"
+          }
+        ],
+        "178": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1368 chars)"
+          }
+        ],
+        "179": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1460 chars)"
+          }
+        ],
+        "181": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1505 chars)"
+          }
+        ],
+        "183": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1665 chars)"
+          }
+        ],
+        "184": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1413 chars)"
+          }
+        ],
+        "188": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "194": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1580 chars)"
+          }
+        ],
+        "195": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1360 chars)"
+          }
+        ],
+        "196": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1695 chars)"
+          }
+        ],
+        "197": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1734 chars)"
+          }
+        ],
+        "199": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1775 chars)"
+          }
+        ],
+        "201": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1736 chars)"
+          }
+        ],
+        "202": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1948 chars)"
+          }
+        ],
+        "203": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1603 chars)"
+          }
+        ],
+        "205": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1719 chars)"
+          }
+        ],
+        "207": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1649 chars)"
+          }
+        ],
+        "209": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "212": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1534 chars)"
+          }
+        ],
+        "215": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1676 chars)"
+          }
+        ],
+        "217": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1523 chars)"
+          }
+        ],
+        "218": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1458 chars)"
+          }
+        ],
+        "219": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1411 chars)"
+          }
+        ],
+        "220": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1675 chars)"
+          }
+        ],
+        "224": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1597 chars)"
+          }
+        ],
+        "225": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1704 chars)"
+          }
+        ],
+        "227": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1675 chars)"
+          }
+        ],
+        "228": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1581 chars)"
+          }
+        ],
+        "229": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1921 chars)"
+          }
+        ],
+        "230": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1659 chars)"
+          }
+        ],
+        "231": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1574 chars)"
+          }
+        ],
+        "233": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1821 chars)"
+          }
+        ],
+        "234": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1604 chars)"
+          }
+        ],
+        "235": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1616 chars)"
+          }
+        ],
+        "236": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1539 chars)"
+          }
+        ],
+        "237": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1614 chars)"
+          }
+        ],
+        "238": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1469 chars)"
+          }
+        ],
+        "239": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1596 chars)"
+          }
+        ],
+        "243": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "247": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1553 chars)"
+          }
+        ],
+        "252": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1672 chars)"
+          }
+        ],
+        "253": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1417 chars)"
+          }
+        ],
+        "256": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1810 chars)"
+          }
+        ],
+        "257": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1676 chars)"
+          }
+        ],
+        "264": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1577 chars)"
+          }
+        ],
+        "265": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1436 chars)"
+          }
+        ],
+        "267": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1640 chars)"
+          }
+        ],
+        "270": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1349 chars)"
+          }
+        ],
+        "273": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1339 chars)"
+          }
+        ],
+        "275": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1602 chars)"
+          }
+        ],
+        "276": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1549 chars)"
+          }
+        ],
+        "277": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1798 chars)"
+          }
+        ],
+        "278": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1855 chars)"
+          }
+        ],
+        "280": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1776 chars)"
+          }
+        ],
+        "281": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1591 chars)"
+          }
+        ],
+        "282": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1505 chars)"
+          }
+        ],
+        "285": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1514 chars)"
+          }
+        ],
+        "286": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1532 chars)"
+          }
+        ],
+        "287": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1550 chars)"
+          }
+        ],
+        "291": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1654 chars)"
+          }
+        ],
+        "294": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1663 chars)"
+          }
+        ],
+        "295": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1762 chars)"
+          }
+        ],
+        "296": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1587 chars)"
+          }
+        ],
+        "297": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1413 chars)"
+          }
+        ],
+        "299": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1520 chars)"
+          }
+        ],
+        "300": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1502 chars)"
+          }
+        ],
+        "301": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1591 chars)"
+          }
+        ],
+        "302": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1391 chars)"
+          }
+        ],
+        "307": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1797 chars)"
+          }
+        ],
+        "309": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1417 chars)"
+          }
+        ],
+        "311": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1765 chars)"
+          }
+        ],
+        "312": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1591 chars)"
+          }
+        ],
+        "316": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "319": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1769 chars)"
+          }
+        ],
+        "320": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1618 chars)"
+          }
+        ],
+        "322": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1655 chars)"
+          }
+        ],
+        "323": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1412 chars)"
+          }
+        ],
+        "325": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1706 chars)"
+          }
+        ],
+        "326": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1340 chars)"
+          }
+        ],
+        "327": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1317 chars)"
+          }
+        ],
+        "329": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "330": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1348 chars)"
+          }
+        ],
+        "333": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1392 chars)"
+          }
+        ],
+        "335": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1687 chars)"
+          }
+        ],
+        "339": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1571 chars)"
+          }
+        ],
+        "340": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1561 chars)"
+          }
+        ],
+        "341": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1530 chars)"
+          }
+        ],
+        "342": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1651 chars)"
+          }
+        ],
+        "343": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1645 chars)"
+          }
+        ],
+        "344": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1495 chars)"
+          }
+        ],
+        "345": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1504 chars)"
+          }
+        ],
+        "346": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1887 chars)"
+          }
+        ],
+        "348": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1379 chars)"
+          }
+        ],
+        "351": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1369 chars)"
+          }
+        ],
+        "352": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1544 chars)"
+          }
+        ],
+        "353": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1594 chars)"
+          }
+        ],
+        "355": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1739 chars)"
+          }
+        ],
+        "356": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1783 chars)"
+          }
+        ],
+        "357": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1787 chars)"
+          }
+        ],
+        "358": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1698 chars)"
+          }
+        ],
+        "362": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1596 chars)"
+          }
+        ],
+        "363": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1420 chars)"
+          }
+        ],
+        "364": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1417 chars)"
+          }
+        ],
+        "367": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1420 chars)"
+          }
+        ],
+        "368": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1803 chars)"
+          }
+        ],
+        "369": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1491 chars)"
+          }
+        ],
+        "370": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1739 chars)"
+          }
+        ],
+        "371": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1504 chars)"
+          }
+        ],
+        "372": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1473 chars)"
+          }
+        ],
+        "373": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1456 chars)"
+          }
+        ],
+        "374": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1728 chars)"
+          }
+        ],
+        "375": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1416 chars)"
+          }
+        ],
+        "378": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1719 chars)"
+          }
+        ],
+        "379": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1559 chars)"
+          }
+        ],
+        "380": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1494 chars)"
+          }
+        ],
+        "381": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1835 chars)"
+          }
+        ],
+        "386": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1611 chars)"
+          }
+        ],
+        "387": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1728 chars)"
+          }
+        ],
+        "390": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1429 chars)"
+          }
+        ],
+        "391": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1465 chars)"
+          }
+        ],
+        "392": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1534 chars)"
+          }
+        ],
+        "393": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1500 chars)"
+          }
+        ],
+        "394": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1474 chars)"
+          }
+        ],
+        "395": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1728 chars)"
+          }
+        ],
+        "396": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1750 chars)"
+          }
+        ],
+        "397": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1443 chars)"
+          }
+        ],
+        "398": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1513 chars)"
+          }
+        ],
+        "399": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1825 chars)"
+          }
+        ],
+        "402": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1783 chars)"
+          }
+        ],
+        "403": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1695 chars)"
+          }
+        ],
+        "405": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "406": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1327 chars)"
+          }
+        ],
+        "408": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1678 chars)"
+          }
+        ],
+        "409": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1612 chars)"
+          }
+        ],
+        "410": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1739 chars)"
+          }
+        ],
+        "411": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1704 chars)"
+          }
+        ],
+        "412": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1553 chars)"
+          }
+        ],
+        "413": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "415": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1668 chars)"
+          }
+        ],
+        "416": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1836 chars)"
+          }
+        ],
+        "418": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1532 chars)"
+          }
+        ],
+        "420": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1547 chars)"
+          }
+        ],
+        "422": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1490 chars)"
+          }
+        ],
+        "426": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1673 chars)"
+          }
+        ],
+        "427": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1583 chars)"
+          }
+        ],
+        "428": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1583 chars)"
+          }
+        ],
+        "429": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1721 chars)"
+          }
+        ],
+        "430": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1508 chars)"
+          }
+        ],
+        "431": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1364 chars)"
+          }
+        ],
+        "433": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1716 chars)"
+          }
+        ],
+        "438": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1733 chars)"
+          }
+        ],
+        "439": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1505 chars)"
+          }
+        ],
+        "442": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1641 chars)"
+          }
+        ],
+        "443": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1610 chars)"
+          }
+        ],
+        "444": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1677 chars)"
+          }
+        ],
+        "448": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1522 chars)"
+          }
+        ],
+        "449": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1588 chars)"
+          }
+        ],
+        "452": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1483 chars)"
+          }
+        ],
+        "453": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1445 chars)"
+          }
+        ],
+        "455": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1708 chars)"
+          }
+        ],
+        "456": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1454 chars)"
+          }
+        ],
+        "457": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1476 chars)"
+          }
+        ],
+        "458": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1603 chars)"
+          }
+        ],
+        "459": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1715 chars)"
+          }
+        ],
+        "460": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1562 chars)"
+          }
+        ],
+        "461": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1835 chars)"
+          }
+        ],
+        "465": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1610 chars)"
+          }
+        ],
+        "468": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1446 chars)"
+          }
+        ],
+        "470": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1569 chars)"
+          }
+        ],
+        "471": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1704 chars)"
+          }
+        ],
+        "472": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1484 chars)"
+          }
+        ],
+        "473": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1751 chars)"
+          }
+        ],
+        "476": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1345 chars)"
+          }
+        ],
+        "477": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1719 chars)"
+          }
+        ],
+        "478": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1381 chars)"
+          }
+        ],
+        "479": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1571 chars)"
+          }
+        ],
+        "480": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1437 chars)"
+          }
+        ],
+        "481": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1634 chars)"
+          }
+        ],
+        "483": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1579 chars)"
+          }
+        ],
+        "484": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1605 chars)"
+          }
+        ],
+        "486": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1564 chars)"
+          }
+        ],
+        "489": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1664 chars)"
+          }
+        ],
+        "490": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1598 chars)"
+          }
+        ],
+        "491": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1502 chars)"
+          }
+        ],
+        "493": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1695 chars)"
+          }
+        ],
+        "494": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1552 chars)"
+          }
+        ],
+        "497": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "500": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1660 chars)"
+          }
+        ],
+        "501": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1623 chars)"
+          }
+        ],
+        "503": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1681 chars)"
+          }
+        ],
+        "505": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1714 chars)"
+          }
+        ],
+        "506": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1914 chars)"
+          }
+        ],
+        "507": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1725 chars)"
+          }
+        ],
+        "510": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1534 chars)"
+          }
+        ],
+        "511": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1613 chars)"
+          }
+        ],
+        "514": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1548 chars)"
+          }
+        ],
+        "516": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1887 chars)"
+          }
+        ],
+        "517": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1603 chars)"
+          }
+        ],
+        "518": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1819 chars)"
+          }
+        ],
+        "522": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "524": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1536 chars)"
+          }
+        ],
+        "525": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1546 chars)"
+          }
+        ],
+        "526": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1845 chars)"
+          }
+        ],
+        "527": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1676 chars)"
+          }
+        ],
+        "528": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1581 chars)"
+          }
+        ],
+        "529": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1681 chars)"
+          }
+        ],
+        "533": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1829 chars)"
+          }
+        ],
+        "535": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1796 chars)"
+          }
+        ],
+        "536": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1551 chars)"
+          }
+        ],
+        "537": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1705 chars)"
+          }
+        ],
+        "538": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1525 chars)"
+          }
+        ],
+        "539": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1704 chars)"
+          }
+        ],
+        "540": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1432 chars)"
+          }
+        ],
+        "541": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1640 chars)"
+          }
+        ],
+        "542": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1727 chars)"
+          }
+        ],
+        "543": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1549 chars)"
+          }
+        ],
+        "545": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1623 chars)"
+          }
+        ],
+        "549": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1426 chars)"
+          }
+        ],
+        "550": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1393 chars)"
+          }
+        ],
+        "551": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1562 chars)"
+          }
+        ],
+        "552": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1702 chars)"
+          }
+        ],
+        "553": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1492 chars)"
+          }
+        ],
+        "554": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1661 chars)"
+          }
+        ],
+        "558": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1700 chars)"
+          }
+        ],
+        "559": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1688 chars)"
+          }
+        ],
+        "560": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1546 chars)"
+          }
+        ],
+        "561": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1691 chars)"
+          }
+        ],
+        "562": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1582 chars)"
+          }
+        ],
+        "563": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1571 chars)"
+          }
+        ],
+        "564": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1540 chars)"
+          }
+        ],
+        "565": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1862 chars)"
+          }
+        ],
+        "566": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1801 chars)"
+          }
+        ],
+        "568": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1358 chars)"
+          }
+        ],
+        "570": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1605 chars)"
+          }
+        ],
+        "571": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1620 chars)"
+          }
+        ],
+        "572": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1726 chars)"
+          }
+        ],
+        "573": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1552 chars)"
+          }
+        ],
+        "574": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1544 chars)"
+          }
+        ],
+        "576": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1747 chars)"
+          }
+        ],
+        "577": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1810 chars)"
+          }
+        ],
+        "578": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1677 chars)"
+          }
+        ],
+        "579": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1393 chars)"
+          }
+        ],
+        "580": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1596 chars)"
+          }
+        ],
+        "581": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1865 chars)"
+          }
+        ],
+        "584": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "586": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1616 chars)"
+          }
+        ],
+        "587": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1657 chars)"
+          }
+        ],
+        "588": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1645 chars)"
+          }
+        ],
+        "589": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1732 chars)"
+          }
+        ],
+        "590": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1553 chars)"
+          }
+        ],
+        "594": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1744 chars)"
+          }
+        ],
+        "595": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1506 chars)"
+          }
+        ],
+        "596": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1693 chars)"
+          }
+        ],
+        "597": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1694 chars)"
+          }
+        ],
+        "598": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1651 chars)"
+          }
+        ],
+        "601": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1763 chars)"
+          }
+        ],
+        "602": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1582 chars)"
+          }
+        ],
+        "604": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1665 chars)"
+          }
+        ],
+        "607": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1634 chars)"
+          }
+        ],
+        "608": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1407 chars)"
+          }
+        ],
+        "610": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1807 chars)"
+          }
+        ],
+        "611": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1529 chars)"
+          }
+        ],
+        "613": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1479 chars)"
+          }
+        ],
+        "614": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1493 chars)"
+          }
+        ],
+        "615": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1659 chars)"
+          }
+        ],
+        "618": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1913 chars)"
+          }
+        ],
+        "620": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1652 chars)"
+          }
+        ],
+        "621": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1647 chars)"
+          }
+        ],
+        "623": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "626": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1635 chars)"
+          }
+        ],
+        "627": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1436 chars)"
+          }
+        ],
+        "630": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1661 chars)"
+          }
+        ],
+        "631": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1650 chars)"
+          }
+        ],
+        "632": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1567 chars)"
+          }
+        ],
+        "633": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1769 chars)"
+          }
+        ],
+        "635": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1877 chars)"
+          }
+        ],
+        "636": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1653 chars)"
+          }
+        ],
+        "637": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1809 chars)"
+          }
+        ],
+        "638": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1498 chars)"
+          }
+        ],
+        "640": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1718 chars)"
+          }
+        ],
+        "642": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1442 chars)"
+          }
+        ],
+        "643": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1603 chars)"
+          }
+        ],
+        "645": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1472 chars)"
+          }
+        ],
+        "647": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1489 chars)"
+          }
+        ],
+        "648": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1541 chars)"
+          }
+        ],
+        "651": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1617 chars)"
+          }
+        ],
+        "653": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1604 chars)"
+          }
+        ],
+        "654": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1511 chars)"
+          }
+        ],
+        "655": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1705 chars)"
+          }
+        ],
+        "656": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1623 chars)"
+          }
+        ],
+        "657": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1603 chars)"
+          }
+        ],
+        "659": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1681 chars)"
+          }
+        ],
+        "665": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ]
+      }
+    },
+    {
+      "id": "agad",
+      "file": "book-data/agad-book.json",
+      "pageCount": 243,
+      "chapterCount": 59,
+      "errors": 0,
+      "warnings": 0,
+      "info": 14,
+      "flaggedPages": [
+        9,
+        48,
+        60,
+        72,
+        73,
+        90,
+        91,
+        124,
+        143,
+        149,
+        154,
+        201,
+        204,
+        226
+      ],
+      "bookIssues": [],
+      "pageIssues": {
+        "9": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2250 chars)"
+          }
+        ],
+        "48": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1661 chars)"
+          }
+        ],
+        "60": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1923 chars)"
+          }
+        ],
+        "72": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1892 chars)"
+          }
+        ],
+        "73": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1537 chars)"
+          }
+        ],
+        "90": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1392 chars)"
+          }
+        ],
+        "91": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1489 chars)"
+          }
+        ],
+        "124": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2915 chars)"
+          }
+        ],
+        "143": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1987 chars)"
+          }
+        ],
+        "149": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2493 chars)"
+          }
+        ],
+        "154": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1430 chars)"
+          }
+        ],
+        "201": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1918 chars)"
+          }
+        ],
+        "204": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1995 chars)"
+          }
+        ],
+        "226": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2057 chars)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "agggtm",
+      "file": "book-data/agggtm-book.json",
+      "pageCount": 323,
+      "chapterCount": 88,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "flaggedPages": [],
+      "bookIssues": [],
+      "pageIssues": {}
+    },
+    {
+      "id": "coworker",
+      "file": "book-data/coworker-book.json",
+      "pageCount": 306,
+      "chapterCount": 66,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "flaggedPages": [],
+      "bookIssues": [],
+      "pageIssues": {}
+    },
+    {
+      "id": "ggbb",
+      "file": "book-data/ggbb-book.json",
+      "pageCount": 301,
+      "chapterCount": 52,
+      "errors": 0,
+      "warnings": 0,
+      "info": 1,
+      "flaggedPages": [
+        15
+      ],
+      "bookIssues": [],
+      "pageIssues": {
+        "15": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1642 chars)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inmate",
+      "file": "book-data/inmate-book.json",
+      "pageCount": 307,
+      "chapterCount": 57,
+      "errors": 0,
+      "warnings": 0,
+      "info": 231,
+      "flaggedPages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        22,
+        24,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        35,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        63,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        89,
+        91,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        100,
+        101,
+        102,
+        104,
+        106,
+        107,
+        109,
+        110,
+        111,
+        113,
+        117,
+        118,
+        120,
+        121,
+        122,
+        123,
+        124,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        140,
+        141,
+        142,
+        143,
+        144,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        164,
+        165,
+        166,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        191,
+        192,
+        193,
+        194,
+        195,
+        197,
+        198,
+        199,
+        200,
+        202,
+        203,
+        204,
+        205,
+        206,
+        208,
+        209,
+        210,
+        211,
+        212,
+        214,
+        218,
+        221,
+        222,
+        223,
+        226,
+        227,
+        228,
+        229,
+        230,
+        232,
+        233,
+        234,
+        235,
+        236,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        259,
+        260,
+        261,
+        262,
+        264,
+        265,
+        267,
+        268,
+        269,
+        273,
+        275,
+        276,
+        278,
+        280,
+        281,
+        282,
+        283,
+        284,
+        286,
+        288,
+        290,
+        291,
+        293,
+        294,
+        295,
+        296,
+        298,
+        300,
+        302,
+        305
+      ],
+      "bookIssues": [],
+      "pageIssues": {
+        "5": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "6": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1509 chars)"
+          }
+        ],
+        "7": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2391 chars)"
+          }
+        ],
+        "8": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2017 chars)"
+          }
+        ],
+        "9": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1842 chars)"
+          }
+        ],
+        "10": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2079 chars)"
+          }
+        ],
+        "11": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1655 chars)"
+          }
+        ],
+        "13": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2239 chars)"
+          }
+        ],
+        "14": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1964 chars)"
+          }
+        ],
+        "15": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2142 chars)"
+          }
+        ],
+        "16": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2023 chars)"
+          }
+        ],
+        "18": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "19": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1869 chars)"
+          }
+        ],
+        "20": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2099 chars)"
+          }
+        ],
+        "22": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2262 chars)"
+          }
+        ],
+        "24": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "26": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2174 chars)"
+          }
+        ],
+        "27": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1919 chars)"
+          }
+        ],
+        "28": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2157 chars)"
+          }
+        ],
+        "29": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2132 chars)"
+          }
+        ],
+        "31": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "32": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1680 chars)"
+          }
+        ],
+        "33": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2242 chars)"
+          }
+        ],
+        "34": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1932 chars)"
+          }
+        ],
+        "35": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1815 chars)"
+          }
+        ],
+        "37": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "38": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1794 chars)"
+          }
+        ],
+        "39": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2038 chars)"
+          }
+        ],
+        "41": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "42": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1645 chars)"
+          }
+        ],
+        "43": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1956 chars)"
+          }
+        ],
+        "45": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "46": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1539 chars)"
+          }
+        ],
+        "47": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2245 chars)"
+          }
+        ],
+        "48": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2023 chars)"
+          }
+        ],
+        "49": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1892 chars)"
+          }
+        ],
+        "50": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1952 chars)"
+          }
+        ],
+        "51": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1836 chars)"
+          }
+        ],
+        "52": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2164 chars)"
+          }
+        ],
+        "54": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "56": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2046 chars)"
+          }
+        ],
+        "57": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1935 chars)"
+          }
+        ],
+        "58": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "59": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "60": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1521 chars)"
+          }
+        ],
+        "61": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2120 chars)"
+          }
+        ],
+        "63": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "65": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1418 chars)"
+          }
+        ],
+        "66": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1494 chars)"
+          }
+        ],
+        "67": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "68": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "69": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1679 chars)"
+          }
+        ],
+        "70": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2191 chars)"
+          }
+        ],
+        "72": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1918 chars)"
+          }
+        ],
+        "74": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "75": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1696 chars)"
+          }
+        ],
+        "76": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2055 chars)"
+          }
+        ],
+        "77": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1989 chars)"
+          }
+        ],
+        "78": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2154 chars)"
+          }
+        ],
+        "79": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1931 chars)"
+          }
+        ],
+        "80": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1714 chars)"
+          }
+        ],
+        "82": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "83": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1925 chars)"
+          }
+        ],
+        "84": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2051 chars)"
+          }
+        ],
+        "86": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "87": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1543 chars)"
+          }
+        ],
+        "88": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1979 chars)"
+          }
+        ],
+        "89": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1965 chars)"
+          }
+        ],
+        "91": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "93": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1864 chars)"
+          }
+        ],
+        "94": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1872 chars)"
+          }
+        ],
+        "95": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2047 chars)"
+          }
+        ],
+        "96": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1758 chars)"
+          }
+        ],
+        "97": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2225 chars)"
+          }
+        ],
+        "98": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1924 chars)"
+          }
+        ],
+        "100": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "101": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1593 chars)"
+          }
+        ],
+        "102": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1911 chars)"
+          }
+        ],
+        "104": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "106": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1966 chars)"
+          }
+        ],
+        "107": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1924 chars)"
+          }
+        ],
+        "109": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "110": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1908 chars)"
+          }
+        ],
+        "111": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1911 chars)"
+          }
+        ],
+        "113": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "117": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "118": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1621 chars)"
+          }
+        ],
+        "120": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "121": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1545 chars)"
+          }
+        ],
+        "122": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1771 chars)"
+          }
+        ],
+        "123": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1703 chars)"
+          }
+        ],
+        "124": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2025 chars)"
+          }
+        ],
+        "127": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "128": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1428 chars)"
+          }
+        ],
+        "129": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1964 chars)"
+          }
+        ],
+        "130": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1911 chars)"
+          }
+        ],
+        "131": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1967 chars)"
+          }
+        ],
+        "132": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2063 chars)"
+          }
+        ],
+        "133": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1549 chars)"
+          }
+        ],
+        "134": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "135": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1687 chars)"
+          }
+        ],
+        "136": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1966 chars)"
+          }
+        ],
+        "137": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1948 chars)"
+          }
+        ],
+        "138": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1843 chars)"
+          }
+        ],
+        "140": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "141": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1679 chars)"
+          }
+        ],
+        "142": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1498 chars)"
+          }
+        ],
+        "143": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2033 chars)"
+          }
+        ],
+        "144": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2104 chars)"
+          }
+        ],
+        "146": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "147": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1634 chars)"
+          }
+        ],
+        "148": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2007 chars)"
+          }
+        ],
+        "149": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2053 chars)"
+          }
+        ],
+        "150": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1696 chars)"
+          }
+        ],
+        "151": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "152": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1904 chars)"
+          }
+        ],
+        "153": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1955 chars)"
+          }
+        ],
+        "154": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2176 chars)"
+          }
+        ],
+        "156": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "157": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1344 chars)"
+          }
+        ],
+        "158": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1922 chars)"
+          }
+        ],
+        "159": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1712 chars)"
+          }
+        ],
+        "160": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "161": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1720 chars)"
+          }
+        ],
+        "162": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1830 chars)"
+          }
+        ],
+        "164": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "165": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1951 chars)"
+          }
+        ],
+        "166": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1989 chars)"
+          }
+        ],
+        "168": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "169": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1597 chars)"
+          }
+        ],
+        "170": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2063 chars)"
+          }
+        ],
+        "171": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1380 chars)"
+          }
+        ],
+        "172": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "173": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1646 chars)"
+          }
+        ],
+        "174": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2089 chars)"
+          }
+        ],
+        "175": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1984 chars)"
+          }
+        ],
+        "177": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "178": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1910 chars)"
+          }
+        ],
+        "179": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2281 chars)"
+          }
+        ],
+        "180": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1910 chars)"
+          }
+        ],
+        "181": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "182": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1858 chars)"
+          }
+        ],
+        "183": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2056 chars)"
+          }
+        ],
+        "184": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1946 chars)"
+          }
+        ],
+        "185": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2104 chars)"
+          }
+        ],
+        "186": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "187": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "188": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1641 chars)"
+          }
+        ],
+        "189": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1728 chars)"
+          }
+        ],
+        "191": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "192": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1624 chars)"
+          }
+        ],
+        "193": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1902 chars)"
+          }
+        ],
+        "194": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2020 chars)"
+          }
+        ],
+        "195": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1865 chars)"
+          }
+        ],
+        "197": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "198": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1674 chars)"
+          }
+        ],
+        "199": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2010 chars)"
+          }
+        ],
+        "200": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1892 chars)"
+          }
+        ],
+        "202": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "203": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1540 chars)"
+          }
+        ],
+        "204": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2137 chars)"
+          }
+        ],
+        "205": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2103 chars)"
+          }
+        ],
+        "206": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2013 chars)"
+          }
+        ],
+        "208": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "209": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1571 chars)"
+          }
+        ],
+        "210": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1868 chars)"
+          }
+        ],
+        "211": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2214 chars)"
+          }
+        ],
+        "212": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2111 chars)"
+          }
+        ],
+        "214": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "218": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "221": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2015 chars)"
+          }
+        ],
+        "222": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1766 chars)"
+          }
+        ],
+        "223": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2160 chars)"
+          }
+        ],
+        "226": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "227": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1876 chars)"
+          }
+        ],
+        "228": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1807 chars)"
+          }
+        ],
+        "229": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1992 chars)"
+          }
+        ],
+        "230": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2134 chars)"
+          }
+        ],
+        "232": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "233": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1865 chars)"
+          }
+        ],
+        "234": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1728 chars)"
+          }
+        ],
+        "235": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "236": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "238": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2028 chars)"
+          }
+        ],
+        "239": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2164 chars)"
+          }
+        ],
+        "240": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1412 chars)"
+          }
+        ],
+        "241": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "242": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1993 chars)"
+          }
+        ],
+        "243": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1720 chars)"
+          }
+        ],
+        "245": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "246": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1806 chars)"
+          }
+        ],
+        "247": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2173 chars)"
+          }
+        ],
+        "248": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2055 chars)"
+          }
+        ],
+        "249": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "250": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "251": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1713 chars)"
+          }
+        ],
+        "252": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1673 chars)"
+          }
+        ],
+        "253": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1858 chars)"
+          }
+        ],
+        "254": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1936 chars)"
+          }
+        ],
+        "255": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1446 chars)"
+          }
+        ],
+        "256": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "259": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1752 chars)"
+          }
+        ],
+        "260": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1445 chars)"
+          }
+        ],
+        "261": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "262": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1775 chars)"
+          }
+        ],
+        "264": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2033 chars)"
+          }
+        ],
+        "265": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2177 chars)"
+          }
+        ],
+        "267": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "268": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1561 chars)"
+          }
+        ],
+        "269": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1961 chars)"
+          }
+        ],
+        "273": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "275": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2042 chars)"
+          }
+        ],
+        "276": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1906 chars)"
+          }
+        ],
+        "278": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2207 chars)"
+          }
+        ],
+        "280": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "281": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1875 chars)"
+          }
+        ],
+        "282": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2065 chars)"
+          }
+        ],
+        "283": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2210 chars)"
+          }
+        ],
+        "284": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2070 chars)"
+          }
+        ],
+        "286": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "288": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2210 chars)"
+          }
+        ],
+        "290": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "291": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1504 chars)"
+          }
+        ],
+        "293": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1575 chars)"
+          }
+        ],
+        "294": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2071 chars)"
+          }
+        ],
+        "295": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1911 chars)"
+          }
+        ],
+        "296": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2153 chars)"
+          }
+        ],
+        "298": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "300": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (2056 chars)"
+          }
+        ],
+        "302": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1419 chars)"
+          }
+        ],
+        "305": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1759 chars)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "teacher",
+      "file": "book-data/teacher-book.json",
+      "pageCount": 303,
+      "chapterCount": 88,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "flaggedPages": [],
+      "bookIssues": [],
+      "pageIssues": {}
+    },
+    {
+      "id": "the-shining",
+      "file": "book-data/the-shining-book.json",
+      "pageCount": 510,
+      "chapterCount": 64,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "flaggedPages": [],
+      "bookIssues": [],
+      "pageIssues": {}
+    },
+    {
+      "id": "toxic",
+      "file": "book-data/toxic-book.json",
+      "pageCount": 200,
+      "chapterCount": 34,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "flaggedPages": [],
+      "bookIssues": [],
+      "pageIssues": {}
+    },
+    {
+      "id": "ward-d",
+      "file": "book-data/ward-d-book.json",
+      "pageCount": 340,
+      "chapterCount": 61,
+      "errors": 0,
+      "warnings": 0,
+      "info": 141,
+      "flaggedPages": [
+        9,
+        10,
+        11,
+        12,
+        17,
+        18,
+        21,
+        22,
+        23,
+        26,
+        27,
+        29,
+        31,
+        32,
+        36,
+        37,
+        40,
+        41,
+        42,
+        47,
+        48,
+        49,
+        50,
+        53,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        65,
+        69,
+        70,
+        71,
+        72,
+        76,
+        77,
+        82,
+        83,
+        87,
+        88,
+        89,
+        90,
+        93,
+        94,
+        95,
+        96,
+        99,
+        102,
+        103,
+        104,
+        105,
+        108,
+        110,
+        111,
+        115,
+        116,
+        117,
+        118,
+        122,
+        123,
+        124,
+        125,
+        129,
+        130,
+        131,
+        136,
+        138,
+        139,
+        143,
+        144,
+        148,
+        149,
+        150,
+        153,
+        155,
+        160,
+        166,
+        170,
+        171,
+        173,
+        174,
+        181,
+        182,
+        188,
+        189,
+        193,
+        194,
+        195,
+        199,
+        202,
+        203,
+        205,
+        209,
+        210,
+        217,
+        218,
+        225,
+        228,
+        232,
+        236,
+        246,
+        247,
+        251,
+        255,
+        256,
+        261,
+        262,
+        263,
+        264,
+        267,
+        268,
+        269,
+        272,
+        279,
+        280,
+        281,
+        282,
+        290,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        307,
+        310,
+        312,
+        318,
+        323,
+        324,
+        325,
+        326,
+        333,
+        334,
+        335,
+        336,
+        337
+      ],
+      "bookIssues": [],
+      "pageIssues": {
+        "9": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1536 chars)"
+          }
+        ],
+        "10": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1430 chars)"
+          }
+        ],
+        "11": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1484 chars)"
+          }
+        ],
+        "12": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1444 chars)"
+          }
+        ],
+        "17": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1486 chars)"
+          }
+        ],
+        "18": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1422 chars)"
+          }
+        ],
+        "21": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1391 chars)"
+          }
+        ],
+        "22": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1411 chars)"
+          }
+        ],
+        "23": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1533 chars)"
+          }
+        ],
+        "26": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1383 chars)"
+          }
+        ],
+        "27": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1398 chars)"
+          }
+        ],
+        "29": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1342 chars)"
+          }
+        ],
+        "31": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1329 chars)"
+          }
+        ],
+        "32": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1455 chars)"
+          }
+        ],
+        "36": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1437 chars)"
+          }
+        ],
+        "37": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1372 chars)"
+          }
+        ],
+        "40": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1549 chars)"
+          }
+        ],
+        "41": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1393 chars)"
+          }
+        ],
+        "42": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1402 chars)"
+          }
+        ],
+        "47": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1434 chars)"
+          }
+        ],
+        "48": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1444 chars)"
+          }
+        ],
+        "49": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1408 chars)"
+          }
+        ],
+        "50": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1496 chars)"
+          }
+        ],
+        "53": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1338 chars)"
+          }
+        ],
+        "54": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1411 chars)"
+          }
+        ],
+        "57": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1467 chars)"
+          }
+        ],
+        "58": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1461 chars)"
+          }
+        ],
+        "59": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1435 chars)"
+          }
+        ],
+        "60": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1449 chars)"
+          }
+        ],
+        "61": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1429 chars)"
+          }
+        ],
+        "65": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1377 chars)"
+          }
+        ],
+        "69": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1501 chars)"
+          }
+        ],
+        "70": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1333 chars)"
+          }
+        ],
+        "71": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1360 chars)"
+          }
+        ],
+        "72": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1349 chars)"
+          }
+        ],
+        "76": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1494 chars)"
+          }
+        ],
+        "77": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1384 chars)"
+          }
+        ],
+        "82": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1456 chars)"
+          }
+        ],
+        "83": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1455 chars)"
+          }
+        ],
+        "87": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1395 chars)"
+          }
+        ],
+        "88": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1515 chars)"
+          }
+        ],
+        "89": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1454 chars)"
+          }
+        ],
+        "90": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1303 chars)"
+          }
+        ],
+        "93": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1396 chars)"
+          }
+        ],
+        "94": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1399 chars)"
+          }
+        ],
+        "95": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1396 chars)"
+          }
+        ],
+        "96": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1438 chars)"
+          }
+        ],
+        "99": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1452 chars)"
+          }
+        ],
+        "102": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1431 chars)"
+          }
+        ],
+        "103": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1377 chars)"
+          }
+        ],
+        "104": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1313 chars)"
+          }
+        ],
+        "105": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1350 chars)"
+          }
+        ],
+        "108": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1368 chars)"
+          }
+        ],
+        "110": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1414 chars)"
+          }
+        ],
+        "111": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1502 chars)"
+          }
+        ],
+        "115": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1348 chars)"
+          }
+        ],
+        "116": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1534 chars)"
+          }
+        ],
+        "117": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1339 chars)"
+          }
+        ],
+        "118": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1532 chars)"
+          }
+        ],
+        "122": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1303 chars)"
+          }
+        ],
+        "123": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1338 chars)"
+          }
+        ],
+        "124": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1533 chars)"
+          }
+        ],
+        "125": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1307 chars)"
+          }
+        ],
+        "129": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1309 chars)"
+          }
+        ],
+        "130": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1450 chars)"
+          }
+        ],
+        "131": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1454 chars)"
+          }
+        ],
+        "136": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1320 chars)"
+          }
+        ],
+        "138": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1500 chars)"
+          }
+        ],
+        "139": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1509 chars)"
+          }
+        ],
+        "143": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1424 chars)"
+          }
+        ],
+        "144": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1388 chars)"
+          }
+        ],
+        "148": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1318 chars)"
+          }
+        ],
+        "149": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1490 chars)"
+          }
+        ],
+        "150": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1510 chars)"
+          }
+        ],
+        "153": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1474 chars)"
+          }
+        ],
+        "155": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1429 chars)"
+          }
+        ],
+        "160": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1482 chars)"
+          }
+        ],
+        "166": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1481 chars)"
+          }
+        ],
+        "170": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1483 chars)"
+          }
+        ],
+        "171": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1364 chars)"
+          }
+        ],
+        "173": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1376 chars)"
+          }
+        ],
+        "174": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1570 chars)"
+          }
+        ],
+        "181": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1377 chars)"
+          }
+        ],
+        "182": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1354 chars)"
+          }
+        ],
+        "188": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1374 chars)"
+          }
+        ],
+        "189": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1319 chars)"
+          }
+        ],
+        "193": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1487 chars)"
+          }
+        ],
+        "194": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1346 chars)"
+          }
+        ],
+        "195": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1420 chars)"
+          }
+        ],
+        "199": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1470 chars)"
+          }
+        ],
+        "202": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1424 chars)"
+          }
+        ],
+        "203": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1327 chars)"
+          }
+        ],
+        "205": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1392 chars)"
+          }
+        ],
+        "209": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1347 chars)"
+          }
+        ],
+        "210": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1434 chars)"
+          }
+        ],
+        "217": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1390 chars)"
+          }
+        ],
+        "218": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1450 chars)"
+          }
+        ],
+        "225": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1349 chars)"
+          }
+        ],
+        "228": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1528 chars)"
+          }
+        ],
+        "232": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1449 chars)"
+          }
+        ],
+        "236": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1429 chars)"
+          }
+        ],
+        "246": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1433 chars)"
+          }
+        ],
+        "247": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1539 chars)"
+          }
+        ],
+        "251": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1451 chars)"
+          }
+        ],
+        "255": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1437 chars)"
+          }
+        ],
+        "256": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1453 chars)"
+          }
+        ],
+        "261": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1432 chars)"
+          }
+        ],
+        "262": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1405 chars)"
+          }
+        ],
+        "263": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1519 chars)"
+          }
+        ],
+        "264": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1358 chars)"
+          }
+        ],
+        "267": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1408 chars)"
+          }
+        ],
+        "268": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1461 chars)"
+          }
+        ],
+        "269": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1463 chars)"
+          }
+        ],
+        "272": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1466 chars)"
+          }
+        ],
+        "279": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1500 chars)"
+          }
+        ],
+        "280": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1447 chars)"
+          }
+        ],
+        "281": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1353 chars)"
+          }
+        ],
+        "282": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1382 chars)"
+          }
+        ],
+        "290": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1547 chars)"
+          }
+        ],
+        "294": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1456 chars)"
+          }
+        ],
+        "295": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1530 chars)"
+          }
+        ],
+        "296": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1510 chars)"
+          }
+        ],
+        "297": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1455 chars)"
+          }
+        ],
+        "298": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1509 chars)"
+          }
+        ],
+        "299": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1427 chars)"
+          }
+        ],
+        "300": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1426 chars)"
+          }
+        ],
+        "301": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1393 chars)"
+          }
+        ],
+        "302": [
+          {
+            "kind": "empty_page",
+            "severity": "info",
+            "detail": "Page HTML is empty"
+          }
+        ],
+        "307": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1360 chars)"
+          }
+        ],
+        "310": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1369 chars)"
+          }
+        ],
+        "312": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1407 chars)"
+          }
+        ],
+        "318": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1413 chars)"
+          }
+        ],
+        "323": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1389 chars)"
+          }
+        ],
+        "324": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1595 chars)"
+          }
+        ],
+        "325": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1396 chars)"
+          }
+        ],
+        "326": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1435 chars)"
+          }
+        ],
+        "333": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1554 chars)"
+          }
+        ],
+        "334": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1512 chars)"
+          }
+        ],
+        "335": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1444 chars)"
+          }
+        ],
+        "336": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1506 chars)"
+          }
+        ],
+        "337": [
+          {
+            "kind": "wall_of_text",
+            "severity": "info",
+            "detail": "Long collapsed dialogue paragraph (1441 chars)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "woods",
+      "file": "book-data/woods-book.json",
+      "pageCount": 289,
+      "chapterCount": 44,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0,
+      "flaggedPages": [],
+      "bookIssues": [],
+      "pageIssues": {}
+    }
+  ]
+}
