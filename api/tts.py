@@ -7,10 +7,10 @@ import re
 import edge_tts
 
 VOICE_MAP = {
-    "female-young": ("en-US-AvaMultilingualNeural", "+0Hz", "+0%"),
-    "female-mature": ("en-GB-SoniaNeural", "-2Hz", "-3%"),
-    "male-normal": ("en-US-AndrewMultilingualNeural", "+0Hz", "+0%"),
-    "male-heavy": ("en-US-BrianMultilingualNeural", "-8Hz", "-6%"),
+    "female-young": ("en-US-AvaNeural", "+2Hz", "+2%"),
+    "female-mature": ("en-US-MichelleNeural", "-3Hz", "-3%"),
+    "male-normal": ("en-US-AndrewNeural", "+0Hz", "+0%"),
+    "male-heavy": ("en-US-ChristopherNeural", "-12Hz", "-6%"),
 }
 
 

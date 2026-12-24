@@ -209,7 +209,7 @@
   let flipping = false;
   let readerFontSize = 17;
   let soundEnabled = true;
-  let magEnabled = true;
+  let magEnabled = false;
   let selectingText = false;
 
   // Cursor & tilt
@@ -1367,6 +1367,7 @@
       const leaf = elUnder?.closest?.('.page-leaf');
       if (leaf) updateMagnifierAt(mx, my, leaf);
     }
+    if (readerOpen) showToast(`Magnifier zoom ${magZoom.toFixed(1)}×`);
   }
 
   function refreshMagnifierMirror(leaf) {
@@ -2857,7 +2858,10 @@
 
     speechWatchdog = setTimeout(doneToNext, Math.max(9000, estDurMs * 1.7 + 3000));
     if (item.words.length) highlightSingleWord(item.pageNum, item.words[0]);
-    window.speechSynthesis.speak(utt);
+    setTimeout(() => {
+      if (finished || !speaking || speechPaused || runId !== speechRunId) return;
+      window.speechSynthesis.speak(utt);
+    }, 40);
   }
 
   function stopSpeech(resetUi = true) {
@@ -2873,6 +2877,7 @@
       currentAudio.onended = null;
       currentAudio.onerror = null;
       currentAudio.pause();
+      currentAudio.src = '';
       currentAudio = null;
     }
     if (window.speechSynthesis) window.speechSynthesis.cancel();
@@ -2900,7 +2905,9 @@
       speechPaused = false;
       els.vPlayBtn.textContent = 'PAUSE';
       if (currentAudio) {
-        currentAudio.play().catch(() => { });
+        currentAudio.play().catch(() => {
+          if (speaking && !speechPaused) speakNextChunk(speechRunId);
+        });
       } else if (window.speechSynthesis?.paused) {
         window.speechSynthesis.resume();
       } else {
@@ -3006,7 +3013,10 @@
         syncRafId = requestAnimationFrame(syncWordLoop);
       };
 
+      let audioFinished = false;
       const finishToNext = () => {
+        if (audioFinished) return;
+        audioFinished = true;
         clearTimeout(speechWatchdog);
         speechWatchdog = null;
         cancelAnimationFrame(syncRafId);
@@ -3031,7 +3041,21 @@
       audio.onerror = finishToNext;
 
       if (item.words.length) highlightSingleWord(item.pageNum, item.words[0]);
-      await audio.play();
+      try {
+        await audio.play();
+      } catch (playErr) {
+        if (!speaking || speechPaused || runId !== speechRunId || playErr?.name === 'AbortError') {
+          audio.pause();
+          audio.src = '';
+          return;
+        }
+        throw playErr;
+      }
+      if (!speaking || speechPaused || runId !== speechRunId) {
+        audio.pause();
+        audio.src = '';
+        return;
+      }
     } catch (_) {
       if (!speaking || speechPaused || runId !== speechRunId) return;
       // Offline / API unavailable: switch smoothly to consistent built-in browser single-voice fallback so audio is ALWAYS available
@@ -3824,8 +3848,15 @@
           els.selBar.classList.add('show');
           const barW = els.selBar.offsetWidth || 320;
           const barH = els.selBar.offsetHeight || 40;
+          const isTouch = window.innerWidth <= 768 || window.matchMedia?.('(pointer: coarse)').matches;
           els.selBar.style.left = `${Math.max(10, Math.min(window.innerWidth - barW - 10, rect.left + rect.width / 2 - barW / 2))}px`;
-          els.selBar.style.top = `${Math.max(58, rect.top - barH - 8)}px`;
+          if (isTouch) {
+            const belowTop = rect.bottom + 14;
+            const maxTop = window.innerHeight - barH - 76;
+            els.selBar.style.top = `${Math.max(58, Math.min(maxTop, belowTop))}px`;
+          } else {
+            els.selBar.style.top = `${Math.max(58, rect.top - barH - 8)}px`;
+          }
           return;
         }
         const tgtEl = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement ? e.target.parentElement : null);
@@ -3862,6 +3893,19 @@
     });
 
     syncActiveColorSwatches();
+    let selChangeTimer = null;
+    document.addEventListener('selectionchange', () => {
+      if (!readerOpen) return;
+      clearTimeout(selChangeTimer);
+      selChangeTimer = setTimeout(() => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.toString().trim()) return;
+        const anchorNode = sel.anchorNode;
+        const bodyEl = anchorNode?.nodeType === 1 ? anchorNode.closest?.('.page-body') : anchorNode?.parentElement?.closest?.('.page-body');
+        if (!bodyEl) return;
+        document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+      }, 220);
+    });
     els.actUnderline.addEventListener('click', () => saveAnnotation('underline'));
     els.actHighlight.addEventListener('click', () => saveAnnotation('highlight'));
     els.hlSwatches.addEventListener('click', (e) => {
@@ -3973,8 +4017,8 @@
       if (readerOpen) {
         if (e.key === 'ArrowLeft') { e.preventDefault(); flipToPage(-1, true); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); flipToPage(1, true); }
-        else if (e.key === '=' || e.key === '+' || e.code === 'NumpadAdd') { e.preventDefault(); adjustMagZoom(0.2); }
-        else if (e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract') { e.preventDefault(); adjustMagZoom(-0.2); }
+        else if (e.key === '=' || e.key === '+' || e.code === 'Equal' || e.code === 'NumpadAdd') { e.preventDefault(); adjustMagZoom(0.2); }
+        else if (e.key === '-' || e.key === '_' || e.code === 'Minus' || e.code === 'NumpadSubtract') { e.preventDefault(); adjustMagZoom(-0.2); }
         else if (e.code === 'Space' && !e.repeat) {
           e.preventDefault();
           togglePauseSpeech();

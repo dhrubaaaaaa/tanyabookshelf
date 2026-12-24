@@ -238,5 +238,29 @@
     "spineText": "#f5f5f5",
     "spineAccent": "#EE1B3E",
     "synopsis": "Jack Torrance's new job at the Overlook Hotel is the perfect chance for a fresh start. As the off-season caretaker at the atmospheric old hotel, he'll have plenty of time to spend reconnecting with his family and working on his writing. But as the harsh winter weather sets in, the idyllic location feels ever more remote... and more sinister. And the only one to notice the strange and terrible forces gathering around the Overlook is Danny Torrance, a uniquely gifted five-year-old."
+  },
+  {
+    "id": "toxic",
+    "title": "Toxic",
+    "author": "Nicole Blanchard",
+    "series": "Standalone Edition",
+    "year": 2026,
+    "pages": 200,
+    "publisher": "Personal Edition",
+    "isbn13": "",
+    "genre": "Dark Romance",
+    "readable": true,
+    "bookDataUrl": "./book-data/toxic-book.json",
+    "coverUrl": "./covers/toxic.jpg",
+    "backUrl": "./covers/toxic-back.jpg",
+    "spineUrl": "./covers/toxic-spine.jpg",
+    "spineAspect": 0.0768,
+    "edgesUrl": "",
+    "foreEdgeUrl": "",
+    "sourceUrl": "",
+    "spineBg": "#101216",
+    "spineText": "#f4f0e9",
+    "spineAccent": "#EE1B3E",
+    "synopsis": "Trapped in an abusive marriage, a prison nurse makes a dangerous mistake when she begins falling for a brutal, heartless inmate—the only man who notices the bruises on her skin. His forbidden touch becomes her addiction, and his kisses her obsession. When she uncovers the chilling truth behind why he is in prison, she tries to escape, only to be hunted down and made his prisoner."
   }
 ]
