@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "tools/**"
+      - "scripts/**"
+      - "docs/**"
+      - "README.md"
   workflow_dispatch:
     inputs:
       force:
@@ -39,6 +44,10 @@ jobs:
         run: |
           node --check app.js
           python3 -c "import json; json.load(open('books.json'))"
+
+      - name: Exclude local tooling folders from Vercel bundle
+        run: |
+          rm -rf tools scripts docs
 
       - name: Install Vercel CLI
         run: npm install --global vercel@latest

@@ -1485,7 +1485,7 @@ a {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--rose-red);
-  margin-top: 12px;
+  margin: 12px 0 12px;
 }
 
 .page-body .chap-title,

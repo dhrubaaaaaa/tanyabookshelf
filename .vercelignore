@@ -8,3 +8,5 @@ whatsapp-config.json
 .DS_Store
 .github/
 scripts/
+tools/
+docs/
