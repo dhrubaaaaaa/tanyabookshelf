@@ -1441,7 +1441,16 @@
     els.vBackImg.src = book.backUrl || book.coverUrl;
 
     if (els.vSpineImg) {
+      els.vSpineImg.onload = null;
       if (book.spineUrl) {
+        if (!book.spineAspect && !book._naturalSpineAspect) {
+          els.vSpineImg.onload = () => {
+            if (viewBookIdx !== idx || !els.vSpineImg.naturalWidth || !els.vSpineImg.naturalHeight) return;
+            book._naturalSpineAspect = els.vSpineImg.naturalWidth / els.vSpineImg.naturalHeight;
+            const r = Math.max(0.068, Math.min(0.22, book._naturalSpineAspect));
+            els.viewBookCard.style.setProperty('--v-sp-ratio', r.toFixed(4));
+          };
+        }
         els.vSpineImg.src = book.spineUrl;
         els.vSpineImg.style.display = 'block';
         els.vSpineFace.style.backgroundColor = book.spineBg || '#101012';
@@ -1462,9 +1471,8 @@
       }
     }
 
-    const cardH = (els.viewBookCard.offsetHeight || Math.min(window.innerWidth * 0.72, 310) * 1.5);
-    const spRatio = Math.max(0.085, Math.min(0.20, Number(book.spineAspect || book._naturalSpineAspect || 0.13)));
-    els.viewBookCard.style.setProperty('--v-depth', `${(cardH * spRatio).toFixed(1)}px`);
+    const spRatio = Math.max(0.068, Math.min(0.22, Number(book.spineAspect || book._naturalSpineAspect || 0.13)));
+    els.viewBookCard.style.setProperty('--v-sp-ratio', spRatio.toFixed(4));
     applyViewRotation(-3, -12);
 
     els.vAuthor.textContent = `${book.author.toUpperCase()} · ${book.series || book.genre}`;
