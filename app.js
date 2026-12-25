@@ -131,20 +131,12 @@
     drawerChapters: $('drawerChapters'),
     drawerAnnotations: $('drawerAnnotations'),
     drawerIndex: $('drawerIndex'),
-    drawerAdd: $('drawerAdd'),
     drawerOrder: $('drawerOrder'),
     drawerMenu: $('drawerMenu'),
     chaptersList: $('chaptersList'),
     annotationsList: $('annotationsList'),
     indexSearch: $('indexSearch'),
     indexList: $('indexList'),
-    catalogSearchForm: $('catalogSearchForm'),
-    catalogQuery: $('catalogQuery'),
-    catalogStatus: $('catalogStatus'),
-    candidateList: $('candidateList'),
-    bookForm: $('bookForm'),
-    addDrawerTitle: $('addDrawerTitle'),
-    btnOrderFromAdd: $('btnOrderFromAdd'),
     pushStatusTag: $('pushStatusTag'),
     btnEditPushConfig: $('btnEditPushConfig'),
     pushSetupForm: $('pushSetupForm'),
@@ -231,7 +223,6 @@
   let geom = { W: 1440, H: 400, cyPx: 360, wsBase: 68, d: 210, gap: 14, U: 520, XS: [] };
   let activeDrawer = null;
   let toastTimer = null;
-  let uploadedCoverBlob = null;
   let pendingSelection = null;
 
   /* ---------------- Realistic Foley Book Audio Engine ---------------- */
@@ -1295,13 +1286,18 @@
 
   function updateCursorAndLoupe(dt) {
     if (!IS_FINE_POINTER || !cursorVisible) return;
+    if (activeDrawer) {
+      els.cursor.style.opacity = '0';
+      els.magLoupe.classList.remove('is-active');
+      return;
+    }
     const cAlpha = REDUCED_MOTION ? 1 : (1 - Math.exp(-18 * dt));
     cx += (mx - cx) * cAlpha;
     cyPos += (my - cyPos) * cAlpha;
     const cursorTf = `translate3d(${cx.toFixed(1)}px, ${cyPos.toFixed(1)}px, 0)`;
+    els.cursor.style.opacity = '1';
     if (cursorTf !== lastCursorTf) {
       lastCursorTf = cursorTf;
-      els.cursor.style.opacity = '1';
       els.cursor.style.transform = cursorTf;
     }
 
@@ -3138,95 +3134,6 @@
     for (const card of els.indexList.children) card.style.display = !q || card.dataset.search.includes(q) ? '' : 'none';
   }
 
-  function resetBookForm(book = null) {
-    uploadedCoverBlob = null;
-    $('fCoverFile').value = '';
-    els.candidateList.innerHTML = '';
-    els.catalogStatus.textContent = '';
-
-    if (!book) {
-      els.addDrawerTitle.textContent = 'Add Book';
-      els.bookForm.reset();
-      $('fId').value = '';
-      $('fSpineBg').value = '#101012';
-      return;
-    }
-
-    els.addDrawerTitle.textContent = `Edit · ${book.title}`;
-    $('fId').value = book.id;
-    $('fTitle').value = book.title || '';
-    $('fAuthor').value = book.author || '';
-    $('fSeries').value = book.series || '';
-    $('fYear').value = book.year || '';
-    $('fPages').value = book.pages || '';
-    $('fGenre').value = book.genre || '';
-    $('fSpineBg').value = book.spineBg || '#101012';
-    $('fCoverUrl').value = /^(data|blob):/.test(book.coverUrl || '') ? '' : (book.coverUrl || '');
-    $('fSynopsis').value = book.synopsis || '';
-  }
-
-  async function searchCatalogues(query) {
-    const q = query.trim();
-    if (!q) return;
-    els.catalogStatus.textContent = 'SEARCHING OPEN LIBRARY...';
-    els.candidateList.innerHTML = '';
-    try {
-      const res = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=5`);
-      const data = await res.json();
-      const docs = (data.docs || []).filter((d) => d.cover_i);
-      if (!docs.length) {
-        els.catalogStatus.textContent = 'NO EDITION COVERS FOUND — ENTER BELOW.';
-        return;
-      }
-      els.catalogStatus.textContent = `FOUND ${docs.length} EDITIONS:`;
-      docs.forEach((doc) => {
-        const coverUrl = `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg`;
-        const row = document.createElement('div');
-        row.className = 'index-card';
-        const img = document.createElement('img');
-        img.src = coverUrl;
-        img.alt = doc.title;
-        const meta = document.createElement('div');
-        meta.innerHTML = `<strong style="font-size:13px;">${doc.title}</strong><div style="font-size:11px;color:var(--muted);">${(doc.author_name || [])[0] || ''} · ${doc.first_publish_year || ''}</div>`;
-        const useBtn = document.createElement('button');
-        useBtn.type = 'button';
-        useBtn.className = 'sym-btn wide lbl';
-        useBtn.textContent = 'USE';
-        useBtn.addEventListener('click', () => {
-          $('fTitle').value = doc.title || '';
-          $('fAuthor').value = (doc.author_name || [])[0] || '';
-          $('fYear').value = doc.first_publish_year || '';
-          $('fPages').value = doc.number_of_pages_median || '';
-          $('fCoverUrl').value = coverUrl;
-          showToast('Loaded edition');
-        });
-        row.append(img, meta, useBtn);
-        els.candidateList.appendChild(row);
-      });
-    } catch (_) {
-      els.catalogStatus.textContent = 'CATALOGUE OFFLINE — ENTER MANUALLY.';
-    }
-  }
-
-  function compressFile(file) {
-    return new Promise((resolve) => {
-      const fr = new FileReader();
-      fr.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const r = Math.min(640 / img.width, 960 / img.height, 1);
-          const c = document.createElement('canvas');
-          c.width = Math.round(img.width * r);
-          c.height = Math.round(img.height * r);
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          c.toBlob(resolve, 'image/jpeg', 0.86);
-        };
-        img.src = fr.result;
-      };
-      fr.readAsDataURL(file);
-    });
-  }
-
   /* ---------------- Wire Events ---------------- */
   function wireEvents() {
     window.addEventListener('resize', () => {
@@ -3485,8 +3392,7 @@
     });
 
     els.navIndex.addEventListener('click', () => openDrawer(els.drawerIndex));
-    els.navAdd.addEventListener('click', () => { resetBookForm(); openDrawer(els.drawerAdd); });
-    els.btnOrderFromAdd?.addEventListener('click', openOrderDrawer);
+    els.navAdd.addEventListener('click', openOrderDrawer);
     els.menuOrderBook?.addEventListener('click', openOrderDrawer);
     els.navMenu.addEventListener('click', () => openDrawer(els.drawerMenu));
 
@@ -3519,8 +3425,10 @@
         if (res.ok) {
           const data = await res.json();
           pushSent = Boolean(data.pushSent);
+        } else {
+          throw new Error(await res.text());
         }
-      } catch (_) { /* ignore */ }
+      } catch (error) { console.error("failed to send book order!!", error) }
 
       orderRecord.pushSent = pushSent;
       orders.push(orderRecord);
@@ -4065,49 +3973,6 @@
     els.drawerBackdrop.addEventListener('click', closeDrawer);
     document.querySelectorAll('[data-close-drawer]').forEach((b) => b.addEventListener('click', closeDrawer));
     els.indexSearch.addEventListener('input', filterIndex);
-    els.catalogSearchForm.addEventListener('submit', (e) => { e.preventDefault(); searchCatalogues(els.catalogQuery.value); });
-    $('fCoverFile').addEventListener('change', async (e) => {
-      const f = e.target.files?.[0];
-      if (f) { uploadedCoverBlob = await compressFile(f); showToast('Cover attached'); }
-    });
-    $('btnCancelForm').addEventListener('click', () => resetBookForm());
-    els.bookForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const editId = $('fId').value;
-      const existingIdx = editId ? books.findIndex((b) => b.id === editId) : -1;
-      const existing = existingIdx >= 0 ? books[existingIdx] : null;
-      const record = {
-        id: existing ? existing.id : `book-${Date.now()}`,
-        title: $('fTitle').value.trim(),
-        author: $('fAuthor').value.trim(),
-        series: $('fSeries').value.trim() || 'Personal Edition',
-        year: Number($('fYear').value) || new Date().getFullYear(),
-        pages: Number($('fPages').value) || 400,
-        genre: $('fGenre').value.trim() || 'Fiction',
-        readable: existing ? existing.readable : false,
-        bookDataUrl: existing?.bookDataUrl,
-        coverUrl: $('fCoverUrl').value.trim() || existing?.coverUrl || './covers/that-sik-luv.jpg',
-        backUrl: existing?.backUrl || '',
-        edgesUrl: existing?.edgesUrl || '',
-        foreEdgeUrl: existing?.foreEdgeUrl || '',
-        spineBg: $('fSpineBg').value || '#101012',
-        spineText: '#f0ece3',
-        spineAccent: '#EE1B3E',
-        synopsis: $('fSynopsis').value.trim() || 'Added to Tanya’s shelf.'
-      };
-      if (uploadedCoverBlob) storeCover(record, uploadedCoverBlob).catch(() => showToast('Cover could not be saved'));
-      else if (existing?._coverKey && record.coverUrl === existing.coverUrl) record._coverKey = existing._coverKey;
-      let focusIdx;
-      if (existingIdx >= 0) { books[existingIdx] = record; focusIdx = existingIdx; }
-      else { books.push(record); focusIdx = books.length - 1; }
-      saveShelf();
-      buildShelf();
-      closeDrawer();
-      pinnedIdx = focusIdx;
-      hoveredIdx = focusIdx;
-      T = clampTarget(focusIdx);
-      showToast(`Saved "${record.title}"`);
-    });
 
     const doExport = async () => {
       const exported = await Promise.all(books.map(async (b) => {

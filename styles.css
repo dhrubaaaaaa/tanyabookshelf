@@ -189,6 +189,27 @@ body {
     cursor: none !important;
   }
 
+  body.custom-cursor-ready .drawer-backdrop.open,
+  body.custom-cursor-ready .drawer.open,
+  body.custom-cursor-ready .drawer.open * {
+    cursor: auto !important;
+  }
+
+  body.custom-cursor-ready .drawer.open button,
+  body.custom-cursor-ready .drawer.open a,
+  body.custom-cursor-ready .drawer.open select,
+  body.custom-cursor-ready .drawer.open input[type="color"],
+  body.custom-cursor-ready .drawer.open input[type="file"] {
+    cursor: pointer !important;
+  }
+
+  body.custom-cursor-ready .drawer.open input[type="text"],
+  body.custom-cursor-ready .drawer.open input[type="number"],
+  body.custom-cursor-ready .drawer.open input[type="url"],
+  body.custom-cursor-ready .drawer.open textarea {
+    cursor: text !important;
+  }
+
   body.custom-cursor-ready .page-body,
   body.custom-cursor-ready .page-body * {
     cursor: text !important;

@@ -67,7 +67,7 @@
           <rect x="9" y="9" width="5" height="5" />
         </svg>
       </button>
-      <button type="button" class="sym-btn" id="navAdd" title="Add Book" aria-label="Add Book">
+      <button type="button" class="sym-btn" id="navAdd" title="Order Book" aria-label="Order Book">
         <svg viewBox="0 0 16 16">
           <path d="M8 2v12M2 8h12" />
         </svg>
@@ -581,55 +581,6 @@
     </div>
   </aside>
 
-  <!-- Add / Edit Book Drawer -->
-  <aside class="drawer" id="drawerAdd" aria-hidden="true" aria-label="Add or edit book">
-    <div class="drawer-head">
-      <div>
-        <span class="lbl" style="color:var(--rose-red);">PERSONAL SHELF</span>
-        <h2 class="drawer-title" id="addDrawerTitle">Add Book</h2>
-      </div>
-      <button type="button" class="sym-btn" data-close-drawer aria-label="Close">
-        <svg viewBox="0 0 16 16">
-          <path d="M4 4l8 8M12 4l-8 8" />
-        </svg>
-      </button>
-    </div>
-    <div class="drawer-body">
-      <form id="catalogSearchForm" style="display:flex;gap:8px;">
-        <input type="text" id="catalogQuery" placeholder="Search Open Library / Google Books..."
-          style="flex:1;background:var(--bg);border:1px solid var(--border);padding:8px 10px;color:var(--fg);">
-        <button type="submit" class="sym-btn wide active lbl">FIND</button>
-      </form>
-      <div class="lbl" id="catalogStatus" style="color:var(--muted);"></div>
-      <div id="candidateList" style="display:grid;gap:8px;"></div>
-
-      <form id="bookForm" class="field-grid">
-        <input type="hidden" id="fId">
-        <div class="field full"><label for="fTitle">Title *</label><input id="fTitle" required></div>
-        <div class="field"><label for="fAuthor">Author *</label><input id="fAuthor" required></div>
-        <div class="field"><label for="fSeries">Series</label><input id="fSeries"></div>
-        <div class="field"><label for="fYear">Year *</label><input type="number" id="fYear" required></div>
-        <div class="field"><label for="fPages">Pages</label><input type="number" id="fPages"></div>
-        <div class="field"><label for="fGenre">Genre</label><input id="fGenre"></div>
-        <div class="field"><label for="fSpineBg">Spine Color</label><input type="color" id="fSpineBg" value="#0e0e10"
-            style="height:38px;padding:2px;"></div>
-        <div class="field full"><label for="fCoverUrl">Cover URL</label><input type="url" id="fCoverUrl"></div>
-        <div class="field full"><label for="fCoverFile">Upload Cover Photo</label><input type="file" id="fCoverFile"
-            accept="image/*"></div>
-        <div class="field full"><label for="fSynopsis">Synopsis</label><textarea id="fSynopsis"></textarea></div>
-        <div class="field full" style="display:flex;flex-direction:row;gap:8px;">
-          <button type="submit" class="sym-btn wide active lbl" style="flex:1;">SAVE</button>
-          <button type="button" class="sym-btn wide lbl" id="btnCancelForm">CLEAR</button>
-        </div>
-        <div class="field full" style="border-top:1px solid var(--border);padding-top:14px;display:grid;gap:8px;">
-          <span class="lbl" style="color:var(--rose-red);">WANT THIS BOOK ADDED TO READ?</span>
-          <button type="button" class="sym-btn wide active lbl" id="btnOrderFromAdd" style="width:100%;">ORDER
-            BOOK</button>
-        </div>
-      </form>
-    </div>
-  </aside>
-
   <!-- Order Book Drawer (Zero-Friction 1-Click Request -> Silent Phone Push via ntfy) -->
   <aside class="drawer" id="drawerOrder" aria-hidden="true" aria-label="Order a book">
     <div class="drawer-head">
@@ -663,36 +614,6 @@
       <div style="display:grid;gap:8px;margin-top:6px;">
         <span class="lbl" style="color:var(--muted);">YOUR ORDERED BOOKS</span>
         <div id="ordersList" style="display:grid;gap:8px;"></div>
-      </div>
-
-      <!-- Discreet Owner Delivery Setup (ntfy phone push — no phone number or login needed) -->
-      <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px;display:grid;gap:8px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span class="lbl" style="color:var(--muted);" id="pushStatusTag">PHONE PUSH ACTIVE ·
-            tanya-meghna-dhru-8419</span>
-          <button type="button" class="lbl" id="btnEditPushConfig" style="color:var(--rose-red);">OWNER SETUP</button>
-        </div>
-        <form id="pushSetupForm" style="display:none;gap:10px;border:1px solid var(--border);padding:12px;">
-          <p style="font-size:12px;line-height:1.45;color:var(--muted);margin:0;">
-            Install the free <strong>ntfy</strong> app on your phone and subscribe to topic
-            <strong>tanya-meghna-dhru-8419</strong> (<a href="https://ntfy.sh/tanya-meghna-dhru-8419" target="_blank"
-              rel="noopener" style="color:var(--rose-red);text-decoration:underline;">open live feed</a>).
-          </p>
-          <div class="field full">
-            <label for="pushTopicInput">ntfy Topic *</label>
-            <input id="pushTopicInput" required value="tanya-meghna-dhru-8419"
-              placeholder="e.g. tanya-meghna-dhru-8419">
-          </div>
-          <div class="field full">
-            <label for="pushServerInput">ntfy Server URL</label>
-            <input id="pushServerInput" value="https://ntfy.sh" placeholder="https://ntfy.sh">
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button type="submit" class="sym-btn wide active lbl" id="btnSavePushConfig" style="flex:1;">SAVE
-              TOPIC</button>
-            <button type="button" class="sym-btn wide lbl" id="btnTestPushConfig">TEST PUSH</button>
-          </div>
-        </form>
       </div>
     </div>
   </aside>
