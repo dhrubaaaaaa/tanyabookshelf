@@ -1074,10 +1074,11 @@ a {
 .view-book-card {
   position: relative;
   --v-w: min(72vw, 310px);
+  --v-sp-ratio: 0.13;
+  --v-depth: calc(var(--v-w) * 1.5 * var(--v-sp-ratio));
   width: var(--v-w);
   aspect-ratio: 2 / 3;
   transform-style: preserve-3d;
-  --v-depth: 48px;
   --v-rx: -3deg;
   --v-ry: -12deg;
   transform: rotateX(var(--v-rx)) rotateY(var(--v-ry));
@@ -1117,6 +1118,7 @@ a {
 
 .view-face-spine {
   left: 50%;
+  right: auto;
   width: var(--v-depth);
   margin-left: calc(var(--v-depth) / -2);
   transform: rotateY(-90deg) translateZ(calc(var(--v-w) / 2));
@@ -1126,6 +1128,7 @@ a {
 
 .view-face-fore {
   left: 50%;
+  right: auto;
   width: calc(var(--v-depth) - 4px);
   margin-left: calc((var(--v-depth) - 4px) / -2);
   top: 3px;
