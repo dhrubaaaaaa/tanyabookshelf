@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "bookId": "the-shining",
+  "title": "The Shining",
+  "defaultFadeMs": 3000,
+  "easeInMs": 2600,
+  "easeOutMs": 2600,
+  "defaultGain": 0.45,
+  "duckGain": 0.28,
+  "stems": {
+    "aud1": {
+      "src": "./soundscapes/audio/the-shining/aud1.opus_00001.opus",
+      "label": "Quiet Interior",
+      "gain": 0.72
+    },
+    "aud2": {
+      "src": "./soundscapes/audio/the-shining/aud2.opus_00001.opus",
+      "label": "Empty Overlook",
+      "gain": 0.85
+    },
+    "aud3": {
+      "src": "./soundscapes/audio/the-shining/aud3.opus_00001.opus",
+      "label": "Slow-Burn Dread",
+      "gain": 0.88
+    },
+    "aud4": {
+      "src": "./soundscapes/audio/the-shining/aud4.opus_00001.opus",
+      "label": "Mountain Wind",
+      "gain": 0.86
+    },
+    "aud5": {
+      "src": "./soundscapes/audio/the-shining/aud5.opus_00001.opus",
+      "label": "Climax Tension",
+      "gain": 0.94
+    },
+    "aud6": {
+      "src": "./soundscapes/audio/the-shining/aud6.opus_00001.opus",
+      "label": "1945 Ballroom",
+      "gain": 0.82
+    },
+    "aud7": {
+      "src": "./soundscapes/audio/the-shining/aud7.opus_00001.opus",
+      "label": "Warm Sanctuary",
+      "gain": 0.78
+    }
+  },
+  "cues": [
+    { "fromPage": 0,   "stem": "aud1", "fadeMs": 2600 },
+    { "fromPage": 18,  "stem": "aud2", "fadeMs": 3200 },
+    { "fromPage": 30,  "stem": "aud3", "fadeMs": 3200 },
+    { "fromPage": 66,  "stem": "aud4", "fadeMs": 3000 },
+    { "fromPage": 72,  "stem": "aud2", "fadeMs": 3000 },
+    { "fromPage": 112, "stem": "aud4", "fadeMs": 3000 },
+    { "fromPage": 134, "stem": "aud3", "fadeMs": 3200 },
+    { "fromPage": 154, "stem": "aud1", "fadeMs": 2800 },
+    { "fromPage": 172, "stem": "aud2", "fadeMs": 3200 },
+    { "fromPage": 200, "stem": "aud1", "fadeMs": 2800 },
+    { "fromPage": 212, "stem": "aud3", "fadeMs": 3200 },
+    { "fromPage": 228, "stem": "aud4", "fadeMs": 3000 },
+    { "fromPage": 244, "stem": "aud3", "fadeMs": 3200 },
+    { "fromPage": 268, "stem": "aud6", "fadeMs": 3400 },
+    { "fromPage": 277, "stem": "aud1", "fadeMs": 2800 },
+    { "fromPage": 285, "stem": "aud5", "fadeMs": 2600 },
+    { "fromPage": 291, "stem": "aud3", "fadeMs": 3200 },
+    { "fromPage": 312, "stem": "aud4", "fadeMs": 3000 },
+    { "fromPage": 328, "stem": "aud5", "fadeMs": 2600 },
+    { "fromPage": 334, "stem": "aud1", "fadeMs": 2800 },
+    { "fromPage": 339, "stem": "aud6", "fadeMs": 3400 },
+    { "fromPage": 348, "stem": "aud3", "fadeMs": 3000 },
+    { "fromPage": 352, "stem": "aud7", "fadeMs": 3400 },
+    { "fromPage": 356, "stem": "aud3", "fadeMs": 2800 },
+    { "fromPage": 372, "stem": "aud5", "fadeMs": 2600 },
+    { "fromPage": 383, "stem": "aud4", "fadeMs": 3000 },
+    { "fromPage": 388, "stem": "aud6", "fadeMs": 3600 },
+    { "fromPage": 406, "stem": "aud4", "fadeMs": 3000 },
+    { "fromPage": 413, "stem": "aud2", "fadeMs": 3200 },
+    { "fromPage": 420, "stem": "aud5", "fadeMs": 2600 },
+    { "fromPage": 429, "stem": "aud3", "fadeMs": 3200 },
+    { "fromPage": 436, "stem": "aud4", "fadeMs": 3000 },
+    { "fromPage": 446, "stem": "aud2", "fadeMs": 3200 },
+    { "fromPage": 452, "stem": "aud5", "fadeMs": 2600 },
+    { "fromPage": 476, "stem": "aud3", "fadeMs": 3200 },
+    { "fromPage": 482, "stem": "aud5", "fadeMs": 2800 },
+    { "fromPage": 504, "stem": "aud7", "fadeMs": 4200 }
+  ],
+  "overrides": []
+}

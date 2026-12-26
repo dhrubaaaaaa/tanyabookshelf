@@ -21,6 +21,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 mimetypes.add_type("application/javascript", ".mjs")
 mimetypes.add_type("application/json", ".json")
 mimetypes.add_type("image/svg+xml", ".svg")
+mimetypes.add_type("audio/mpeg", ".mp3")
+mimetypes.add_type("audio/mp4", ".m4a")
+mimetypes.add_type("audio/ogg", ".ogg")
+mimetypes.add_type("audio/ogg", ".opus")
 
 VOICE_MAP = {
     "female-young": ("en-US-AvaNeural", "+2Hz", "+2%"),

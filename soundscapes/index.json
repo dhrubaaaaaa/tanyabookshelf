@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "books": {
+    "the-shining": "./soundscapes/the-shining.json"
+  }
+}
