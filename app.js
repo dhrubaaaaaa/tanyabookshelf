@@ -26,6 +26,7 @@
     stage: $('stage'),
     shelfWrap: $('shelfWrap'),
     openRing: $('openRing'),
+    soundscapeBadge: $('soundscapeBadge'),
     capTitleWrap: $('capTitleWrap'),
     capSubWrap: $('capSubWrap'),
     capMetaWrap: $('capMetaWrap'),
@@ -59,6 +60,7 @@
     vProgressSub: $('vProgressSub'),
     vProgressFill: $('vProgressFill'),
     btnStartRead: $('btnStartRead'),
+    btnStartSoundscape: $('btnStartSoundscape'),
     btnRestartRead: $('btnRestartRead'),
     // Burn portal
     burnPortal: $('burnPortal'),
@@ -152,6 +154,10 @@
     menuExport: $('menuExport'),
     menuImport: $('menuImport'),
     menuReset: $('menuReset'),
+    soundscapeLoader: $('soundscapeLoader'),
+    ssLoaderTitle: $('ssLoaderTitle'),
+    ssLoaderSub: $('ssLoaderSub'),
+    ssLoaderFill: $('ssLoaderFill'),
     statusToast: $('statusToast')
   };
 
@@ -201,6 +207,9 @@
   let flipping = false;
   let readerFontSize = 17;
   let soundEnabled = true;
+  let soundscapeIndex = { books: {} };
+  let soundScapeExp = null;
+  let soundscapeLoading = false;
   let magEnabled = false;
   let selectingText = false;
 
@@ -252,6 +261,114 @@
       audioCtx.resume().catch(() => { });
     }
     return audioCtx;
+  }
+
+  function hasSoundscape(bookId) {
+    return Boolean(bookId && soundscapeIndex?.books && soundscapeIndex.books[bookId]);
+  }
+
+  function getSoundscapeManifestUrl(bookId) {
+    return hasSoundscape(bookId) ? soundscapeIndex.books[bookId] : '';
+  }
+
+  async function loadSoundscapeIndex() {
+    try {
+      const res = await fetch('./soundscapes/index.json');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && typeof data.books === 'object') soundscapeIndex = data;
+    } catch (_) {
+      soundscapeIndex = { books: {} };
+    }
+  }
+
+  function setSoundscapeLoader(visible, { title, sub, progress } = {}) {
+    if (!els.soundscapeLoader) return;
+    if (typeof title === 'string' && els.ssLoaderTitle) els.ssLoaderTitle.textContent = title;
+    if (typeof sub === 'string' && els.ssLoaderSub) els.ssLoaderSub.textContent = sub;
+    if (typeof progress === 'number' && els.ssLoaderFill) {
+      els.ssLoaderFill.style.width = `${Math.max(4, Math.min(100, Math.round(progress * 100)))}%`;
+    }
+    els.soundscapeLoader.classList.toggle('is-open', Boolean(visible));
+    els.soundscapeLoader.setAttribute('aria-hidden', visible ? 'false' : 'true');
+  }
+
+  function syncReaderSoundscapeButton(bookId = books[readerBookIdx]?.id) {
+    if (!els.rSoundToggle) return;
+    const available = hasSoundscape(bookId);
+    els.rSoundToggle.hidden = !available;
+    const active = Boolean(soundScapeExp && !soundScapeExp.destroyed);
+    els.rSoundToggle.classList.toggle('active', active);
+    els.rSoundToggle.classList.toggle('is-loading', soundscapeLoading);
+    els.rSoundToggle.setAttribute('aria-pressed', active ? 'true' : 'false');
+    els.rSoundToggle.title = soundscapeLoading
+      ? 'Loading soundscape…'
+      : (active ? 'Turn off Background Soundscape (M)' : 'Enable Background Soundscape (M)');
+  }
+
+  function destroySoundscape(fadeMs = 320) {
+    const inst = soundScapeExp;
+    soundScapeExp = null;
+    soundscapeLoading = false;
+    if (inst) inst.destroy(fadeMs);
+    syncReaderSoundscapeButton();
+  }
+
+  async function initSoundscapeSingleton(book, leftIdx, rightIdx, leftPage, rightPage) {
+    const manifestUrl = getSoundscapeManifestUrl(book?.id);
+    if (!manifestUrl || typeof window.SoundScapeExp !== 'function') {
+      throw new Error('Soundscape is unavailable for this book.');
+    }
+    destroySoundscape(0);
+    soundscapeLoading = true;
+    syncReaderSoundscapeButton(book.id);
+
+    setSoundscapeLoader(true, {
+      title: book.title || 'Soundscape',
+      sub: 'Loading soundscape…',
+      progress: 0.06
+    });
+
+    const exp = new window.SoundScapeExp({
+      manifestUrl,
+      getAudioContext: ensureAudio,
+      ducked: speaking && !speechPaused,
+      onStateChange: (ev) => {
+        if (exp !== soundScapeExp) return;
+        if (ev.status === 'playing' && readerOpen && !soundscapeLoading) {
+          showToast(ev.label ? `Soundscape · ${ev.label}` : 'Soundscape playing');
+        } else if (ev.status === 'error') {
+          showToast(ev.message || 'Could not load scene audio');
+        }
+      }
+    });
+    soundScapeExp = exp;
+
+    try {
+      const started = await exp.init({
+        leftIdx,
+        rightIdx,
+        leftPage,
+        rightPage,
+        onProgress: ({ progress, label, stage }) => {
+          if (exp !== soundScapeExp) return;
+          setSoundscapeLoader(true, {
+            title: book.title || 'Soundscape',
+            sub: stage === 'manifest' ? 'Loading soundscape…' : `Preparing ${label}…`,
+            progress
+          });
+        }
+      });
+      if (exp !== soundScapeExp) return null;
+      soundscapeLoading = false;
+      setSoundscapeLoader(false);
+      syncReaderSoundscapeButton(book.id);
+      return started;
+    } catch (err) {
+      if (exp === soundScapeExp) destroySoundscape(0);
+      setSoundscapeLoader(false);
+      throw err;
+    }
   }
 
   function withAudio(fn) {
@@ -1276,9 +1393,18 @@
       els.openRing.style.top = `${(coverRect.bottom - 14).toFixed(1)}px`;
       els.openRing.style.transform = `translate(-50%, -50%) scale(${ringScale.toFixed(3)})`;
       els.openRing.style.pointerEvents = ringScale > 0.3 ? 'auto' : 'none';
+      if (els.soundscapeBadge) {
+        const showBadge = hasSoundscape(books[targetOpenIdx]?.id);
+        els.soundscapeBadge.style.left = `${(coverRect.left + 52).toFixed(1)}px`;
+        els.soundscapeBadge.style.top = `${(coverRect.bottom - 14).toFixed(1)}px`;
+        els.soundscapeBadge.style.transform = `translate(-50%, -50%) scale(${showBadge ? ringScale.toFixed(3) : '0'})`;
+      }
     } else {
       els.openRing.style.transform = 'translate(-50%, -50%) scale(0)';
       els.openRing.style.pointerEvents = 'none';
+      if (els.soundscapeBadge) {
+        els.soundscapeBadge.style.transform = 'translate(-50%, -50%) scale(0)';
+      }
     }
   }
 
@@ -1490,6 +1616,9 @@
       els.vProgressSub.textContent = pct > 0 ? `PAGE ${savedPage + 1} OF ${total}` : `PAGE 1 OF ${total}`;
       els.vProgressFill.style.width = `${pct}%`;
       els.btnStartRead.style.display = 'inline-flex';
+      if (els.btnStartSoundscape) {
+        els.btnStartSoundscape.hidden = !hasSoundscape(book.id);
+      }
       els.btnRestartRead.style.display = pct > 0 ? 'inline-flex' : 'none';
       els.btnOpenBookFromView.title = 'Drag to rotate 360° · Click to open';
     } else {
@@ -1498,6 +1627,7 @@
       els.vProgressSub.textContent = 'FULL READER ACTIVE ON READABLE VOLUMES';
       els.vProgressFill.style.width = '0%';
       els.btnStartRead.style.display = 'none';
+      if (els.btnStartSoundscape) els.btnStartSoundscape.hidden = true;
       els.btnRestartRead.style.display = 'none';
       els.btnOpenBookFromView.title = 'Drag to rotate 360°';
     }
@@ -1515,13 +1645,16 @@
   }
 
   /* ---------------- Slow Burn-Open Portal into Reader ---------------- */
-  async function burnOpenBookToReader(idx, restart = false) {
+  async function burnOpenBookToReader(idx, restart = false, withSoundscape = false) {
     const book = books[idx];
     if (!book) return;
     if (!book.readable) {
       showToast('This book is preview only');
       return;
     }
+
+    // Never keep a stale singleton from a previous book
+    destroySoundscape(0);
 
     // Keep the last two opened books parsed; older ones are refetched (from HTTP cache) if reopened.
     const cached = bookDataCache.get(book.id) || await (await fetch(book.bookDataUrl)).json();
@@ -1532,6 +1665,25 @@
 
     const total = bookData.pages.length;
     const saved = restart ? 0 : Math.max(0, Math.min(total - 1, Number(progressMap[book.id] || 0)));
+    const spread = isSpreadMode();
+    const startLeft = spread && saved % 2 === 1 ? Math.max(0, saved - 1) : saved;
+    const startRight = spread ? Math.min(total - 1, startLeft + 1) : startLeft;
+
+    let startedCue = null;
+    if (withSoundscape && hasSoundscape(book.id)) {
+      try {
+        startedCue = await initSoundscapeSingleton(
+          book,
+          startLeft,
+          startRight,
+          bookData.pages[startLeft],
+          bookData.pages[startRight]
+        );
+      } catch (err) {
+        showToast(err?.message || 'Soundscape audio unavailable');
+      }
+    }
+
     currentPage = saved;
     readerBookIdx = idx;
 
@@ -1549,9 +1701,11 @@
     els.reader.setAttribute('aria-hidden', 'false');
     els.rBookLbl.textContent = book.title.toUpperCase();
     els.rRange.max = String(total);
+    syncReaderSoundscapeButton(book.id);
     playBookEdgeRiffleSound();
     renderReaderSpread();
     buildChaptersList();
+    if (startedCue?.label) showToast(`Soundscape · ${startedCue.label}`);
 
     if (REDUCED_MOTION) return;
 
@@ -1811,6 +1965,10 @@
     if (b) {
       progressMap[b.id] = pageIdx;
       saveJSON(PROGRESS_KEY, progressMap);
+    }
+
+    if (soundScapeExp && !soundScapeExp.destroyed && !soundscapeLoading) {
+      soundScapeExp.updateForSpread(pageIdx, spread && pRight ? pageIdx + 1 : pageIdx, pLeft, pRight);
     }
   }
 
@@ -2172,6 +2330,8 @@
   function closeReaderToView() {
     cancelActiveFlip();
     stopSpeech(true);
+    destroySoundscape(280);
+    setSoundscapeLoader(false);
     readerOpen = false;
     els.reader.classList.remove('is-open', 'in-pages', 'voice-ready');
     els.reader.setAttribute('aria-hidden', 'true');
@@ -2890,6 +3050,7 @@
       els.vPlayBtn.textContent = 'PLAY';
       els.rVoiceToggle.classList.remove('active');
     }
+    if (soundScapeExp && !soundScapeExp.destroyed) soundScapeExp.setDucked(false);
     updateVoiceReadyState();
   }
 
@@ -2904,9 +3065,11 @@
       clearTimeout(speechWatchdog);
       if (currentAudio) currentAudio.pause();
       else if (window.speechSynthesis?.speaking) window.speechSynthesis.pause();
+      if (soundScapeExp && !soundScapeExp.destroyed) soundScapeExp.setDucked(false);
       els.vPlayBtn.textContent = 'RESUME';
     } else {
       speechPaused = false;
+      if (soundScapeExp && !soundScapeExp.destroyed) soundScapeExp.setDucked(true);
       els.vPlayBtn.textContent = 'PAUSE';
       if (currentAudio) {
         currentAudio.play().catch(() => {
@@ -3072,6 +3235,7 @@
     const runId = speechRunId;
     speaking = true;
     speechPaused = false;
+    if (soundScapeExp && !soundScapeExp.destroyed) soundScapeExp.setDucked(true);
     els.vPlayBtn.textContent = 'PAUSE';
     els.rVoiceToggle.classList.add('active');
     updateVoiceReadyState();
@@ -3545,8 +3709,9 @@
       burnOpenBookToReader(viewBookIdx, false);
     });
 
-    els.btnStartRead.addEventListener('click', () => burnOpenBookToReader(viewBookIdx, false));
-    els.btnRestartRead.addEventListener('click', () => burnOpenBookToReader(viewBookIdx, true));
+    els.btnStartRead.addEventListener('click', () => burnOpenBookToReader(viewBookIdx, false, false));
+    els.btnStartSoundscape?.addEventListener('click', () => burnOpenBookToReader(viewBookIdx, false, true));
+    els.btnRestartRead.addEventListener('click', () => burnOpenBookToReader(viewBookIdx, true, false));
 
     els.rBack.addEventListener('click', closeReaderToView);
     els.rPrevPage.addEventListener('click', () => flipToPage(-1, true, 0.5));
@@ -3566,9 +3731,35 @@
       readerFontSize = Math.min(24, readerFontSize + 1);
       els.bookSpread.style.setProperty('--reader-fs', `${readerFontSize}px`);
     });
-    els.rSoundToggle.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      els.rSoundToggle.classList.toggle('active', soundEnabled);
+    els.rSoundToggle.addEventListener('click', async () => {
+      const book = books[readerBookIdx];
+      if (!book || !hasSoundscape(book.id)) {
+        showToast('No soundscape for this book');
+        return;
+      }
+      if (soundscapeLoading) return;
+      if (soundScapeExp && !soundScapeExp.destroyed) {
+        destroySoundscape(320);
+        showToast('Soundscape off');
+        return;
+      }
+      if (!bookData) return;
+      const spread = isSpreadMode();
+      const total = bookData.pages.length;
+      const leftIdx = spread && currentPage % 2 === 1 ? Math.max(0, currentPage - 1) : currentPage;
+      const rightIdx = spread ? Math.min(total - 1, leftIdx + 1) : leftIdx;
+      try {
+        const started = await initSoundscapeSingleton(
+          book,
+          leftIdx,
+          rightIdx,
+          bookData.pages[leftIdx],
+          bookData.pages[rightIdx]
+        );
+        if (started?.label) showToast(`Soundscape · ${started.label}`);
+      } catch (err) {
+        showToast(err?.message || 'Soundscape audio unavailable');
+      }
     });
     els.rThemeToggle.addEventListener('click', () => {
       const cur = document.documentElement.getAttribute('data-theme') || 'dark';
@@ -3945,7 +4136,6 @@
         } else if (key === 'm' && !e.repeat) {
           e.preventDefault();
           els.rSoundToggle?.click();
-          showToast(soundEnabled ? 'Book SFX unmuted' : 'Book SFX muted');
         } else if (key === 'z' && !e.repeat) {
           e.preventDefault();
           els.rMagToggle?.click();
@@ -4032,7 +4222,7 @@
   initPaperNoiseTexture();
   applyTheme(loadJSON(THEME_KEY, 'dark'));
   runIntro();
-  loadShelf().then(() => {
+  Promise.all([loadShelf(), loadSoundscapeIndex()]).then(() => {
     measureGeometry();
     buildShelf();
     wireEvents();
